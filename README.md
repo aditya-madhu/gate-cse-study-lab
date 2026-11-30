@@ -90,3 +90,7 @@ All 690 question records now contain a direct discussion URL verified against th
 ## Firebase cloud synchronization
 
 See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for setup, migration, testing, and limitations. The Firebase edition retains all original question data and links.
+
+## Study workspace improvements
+
+Use **Hide sidebar** in the header and **Hide navigator** during practice for a wider question view. These layout preferences are saved on the device. The **Bookmarks** page groups existing saved questions by subject and supports topic filtering and starting a practice session. The small **ChatGPT** button opens a contextual help panel. It prepares the public question image URLs, GATE Overflow URL, answer key and available solution/theory; it does not send personal notes, account details or attempts. Open ChatGPT launches a separate window/tab with best-effort prompt prefill and clipboard fallback; an embedded live chat would require a secure backend and separate integration. Image links may require manual attachment if ChatGPT cannot retrieve them. No API key or paid API is used.
