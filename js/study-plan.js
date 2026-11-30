@@ -15,7 +15,7 @@ function tick(){
  if($('examHours').textContent!==hours)$('examHours').textContent=hours;
  const label=t.reached?'Target day reached':t.days+' days and '+t.hours+' hours remaining';
  if($('examCountdown').getAttribute('aria-label')!==label)$('examCountdown').setAttribute('aria-label',label);
- $('examMotto').textContent=t.reached?'TARGET DAY REACHED.':'EVERY HOUR COUNTS.';
+ $('examMotto').textContent=t.reached?'Target day reached.':'Prepare. Practise. Perform.';
 }
 function refresh(){
  const choice=state.examDate||'auto',target=choice==='auto'?firstDay:choice;
