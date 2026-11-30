@@ -1,0 +1,50 @@
+name: Android companion APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android-companion/**', '.github/workflows/android-companion.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_CONFIG: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON }}
+      SIGNING_KEY: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Optional Firebase config and persistent personal signing key
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ -n "$SIGNING_KEY" ]; then
+            printf '%s' "$SIGNING_KEY" | base64 --decode > "$HOME/.android/debug.keystore"
+          else
+            echo "::warning::No persistent key; signing certificate may change on next build."
+          fi
+          if [ -n "$FIREBASE_CONFIG" ]; then
+            printf '%s' "$FIREBASE_CONFIG" > android-companion/app/google-services.json
+          else
+            echo "::warning::Setup-only APK: Google sign-in will not work without Firebase configuration."
+          fi
+      - name: Test and build APK
+        working-directory: android-companion
+        run: gradle --no-daemon testDebugUnitTest assembleDebug
+      - name: Public signing fingerprints
+        working-directory: android-companion
+        run: gradle --no-daemon signingReport
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-study-lab-android-apk
+          path: android-companion/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
