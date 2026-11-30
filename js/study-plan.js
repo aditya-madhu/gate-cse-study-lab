@@ -26,7 +26,7 @@ function refresh(){
  const summary=$('planSummary');
  if(summary){const done=subjects.reduce((n,s)=>n+PLAN_FIELDS.filter(([f])=>state.milestones[s]?.[f]===true).length,0);summary.textContent=done+' / '+subjects.length*PLAN_FIELDS.length+' study milestones complete · Tick each manually. Saved automatically.';}
 }
-$('examDate').onchange=e=>{if(!EXAM_DATES.includes(e.target.value))return;state.examDate=e.target.value;save();refresh();};
+$('examDate').onchange=e=>{if(!EXAM_DATES.includes(e.target.value))return;state.examDate=e.target.value;save();refresh();window.GateActivity?.refresh();};
 app.addEventListener('change',e=>{
  const el=e.target;if(!el.matches('input[data-plan-subject][data-plan-field]'))return;
  const s=el.dataset.planSubject,f=el.dataset.planField;if(!subjects.includes(s)||!PLAN_FIELDS.some(([k])=>k===f))return;
