@@ -77,3 +77,26 @@ html[data-theme=dark]{--exam-red:#ff727c;--exam-tint:#202936;--exam-line:#3e3946
 .exam-meta{border-color:var(--line)}
 @media(max-width:720px){.exam-countdown{padding:10px 12px;gap:8px}.exam-digits{gap:13px}.exam-clock #examDays{font-size:64px}.exam-days-label{font-size:16px}.exam-hours-label{font-size:13px}.exam-title,.exam-subtitle,.exam-motto{font-size:10px}.exam-kicker{gap:3px 8px}}
 @media(max-width:350px){.exam-clock #examDays{font-size:52px}.exam-digits{gap:10px}.exam-motto{overflow-wrap:anywhere}}
+
+/* Focus reminders and device-local statistics */
+#focusToggle[aria-pressed="true"]{color:var(--good);border-color:var(--good);background:var(--goodsoft)}
+.focus-strip{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-bottom:16px}
+.focus-strip>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.focus-strip strong{color:var(--good);font-size:12px}.focus-strip.focus-off strong{color:var(--muted)}
+.focus-dialog{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--line);border-bottom:4px solid var(--exam-red);border-radius:16px;background:var(--panel);color:var(--ink);padding:22px;box-shadow:0 20px 80px #0006}
+.focus-dialog[open]{display:grid;gap:14px}
+.focus-dialog::backdrop{background:#060a13bb}
+.focus-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.focus-kicker{font-size:11px;font-weight:850;letter-spacing:1.2px;color:var(--exam-red)}
+.focus-modal-head button{padding:5px 10px}
+#focusReminderTitle{text-align:center}
+.focus-countdown{display:flex;align-items:center;justify-content:center;gap:15px}
+.focus-countdown>strong{font-size:clamp(64px,12vw,96px);font-weight:900;line-height:1;letter-spacing:-.065em;color:var(--exam-red);font-variant-numeric:tabular-nums}
+.focus-countdown>div{display:grid;gap:4px}.focus-countdown b{font-size:18px}.focus-countdown span{font-size:14px;color:var(--muted)}
+#focusQuote{margin:0;border-top:1px solid var(--line);padding-top:14px;font-size:16px;line-height:1.6;text-align:center;font-style:italic}
+#focusAway{text-align:center}
+#focusDisable{font-size:12px;color:var(--muted);background:transparent}
+.focus-option{display:flex;align-items:flex-start;gap:12px;padding:10px;border:1px solid var(--line);border-radius:9px}
+.focus-option input{appearance:auto;width:19px;height:19px;flex:none;padding:0;margin:2px 0 0;accent-color:var(--good)}
+.focus-option span{display:grid;gap:3px}.focus-option small{color:var(--muted);font-size:12px}
+@media(max-width:720px){.top{flex-wrap:wrap}.top .row{justify-content:flex-start}.focus-strip{padding:9px 11px}.focus-dialog{padding:17px}}

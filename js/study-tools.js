@@ -58,6 +58,7 @@ function showHelp(q){
    const url='https://chatgpt.com/?q='+encodeURIComponent(prompt);
    // Very long URLs can be rejected; clipboard preserves the full context in that case.
    const safeUrl=url.length<=14000?url:'https://chatgpt.com/';
+   window.GateFocus?.allowStudyExit();
    window.open(safeUrl,'_blank','popup,width=520,height=780,noopener,noreferrer');
    copyText(prompt).then(ok=>{if(helpQuestion!==q)return;$('helpStatus').textContent=(safeUrl===url?'ChatGPT opened with the prepared context where supported. Review the prompt and send it.':'This solution is too long for a reliable prefill link. ChatGPT opened normally.')+(ok?' Full context also copied as a fallback.':' If needed, use Copy prepared question & solution.');});
  };
