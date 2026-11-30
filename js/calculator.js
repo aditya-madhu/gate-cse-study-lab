@@ -10,7 +10,8 @@ function launchOfficial(){
  // Open synchronously during the click so browsers can allow the popup.
  // Isolate its opener before loading the external site.
  let popup=null;
- try{popup=window.open('about:blank','_blank','popup=yes,width=760,height=620,resizable=yes,scrollbars=yes');if(!popup)return false;popup.opener=null;window.GateFocus?.allowStudyExit();popup.location.replace(OFFICIAL);try{popup.focus();}catch{}return true;}catch{try{popup?.close();}catch{}return false;}
+ window.GateFocus?.allowStudyExit('calculator');
+ try{popup=window.open('about:blank','_blank','popup=yes,width=760,height=620,resizable=yes,scrollbars=yes');if(!popup)return false;popup.opener=null;popup.location.replace(OFFICIAL);try{popup.focus();}catch{}return true;}catch{try{popup?.close();}catch{}return false;}
 }
 function mountChoices(root){
  root.innerHTML='<div class="stack">'+officialMarkup()+'<details class="offline-calc" '+(navigator.onLine?'':'open')+'><summary>Built-in scientific calculator (offline fallback)</summary><div data-offline-calculator></div></details></div>';

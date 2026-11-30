@@ -18,18 +18,18 @@ function score(mock,questions,check){
 }
 function current(){return state.mocks[active];}
 function touch(m){m.updated=Math.max(Date.now(),m.updated+1);save();}
-function finish(m){if(m.submitted)return;m.submitted=true;touch(m);}
+function finish(m){if(m.submitted)return;m.submitted=true;touch(m);window.GateFocus?.syncFullscreen();}
 function expired(m){return Date.now()>=m.deadline;}
 function begin(full){
  const list=generate(Q,state.records,full,subject,Number(length));if(!list.length){toast('Not enough source-tagged questions.');return;}
  if(!full&&list.length<Number(length)&&!confirm('Only '+list.length+' tagged questions available. Start this shorter test?'))return;
- active=crypto.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);const now=Date.now();state.mocks[active]={ids:list.map(q=>q.id),answers:{},review:{},index:0,started:now,deadline:now+(full?180:Math.ceil(list.length*180/65))*60000,updated:now,submitted:false,label:full?'Full-length PYQ simulation':'Sectional practice mock'};save();render();
+ active=crypto.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);const now=Date.now();state.mocks[active]={ids:list.map(q=>q.id),answers:{},review:{},index:0,started:now,deadline:now+(full?180:Math.ceil(list.length*180/65))*60000,updated:now,submitted:false,label:full?'Full-length PYQ simulation':'Sectional practice mock'};save();window.GateFocus?.syncFullscreen(true);render();
 }
 function timerText(m){const n=Math.max(0,Math.ceil((m.deadline-Date.now())/1000));return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');}
 function home(){
  const all=Object.entries(state.mocks).sort((a,b)=>b[1].started-a[1].started);
  app.innerHTML='<div class="stack"><section class="panel stack official-mocks"><div class="between"><div><h2>Official GATE 2027 mock tests</h2><p class="small muted">IIT Madras · Computer Science &amp; Information Technology</p></div><span class="tag">Official website</span></div><p>Familiarize yourself with the official exam interface. Open the relevant CS row on the official mock-test list and click its link.</p><div class="row"><a class="official-mock-link" href="https://gate2027.iitm.ac.in/mock_test_links#:~:text=CS-1" target="_blank" rel="noopener noreferrer">CS-1 mock · official listing ↗</a><a class="official-mock-link" href="https://gate2027.iitm.ac.in/mock_test_links#:~:text=CS-2" target="_blank" rel="noopener noreferrer">CS-2 mock · official listing ↗</a></div><a class="small" href="https://gate2027.iitm.ac.in/mock_test_links" target="_blank" rel="noopener noreferrer">All official mock-test links ↗</a><p class="tiny muted">These external demos are not evaluated and do not generate scorecards or sync results to Study Lab. The actual exam interface may differ. Your locally generated scored mocks are below.</p></section><section class="panel stack"><h2>Full-length GATE-style mock</h2><p>65 questions · 100 marks · 180 minutes. Includes 10 General Aptitude questions (15 marks) and 55 remaining questions (85 marks).</p><p class="small muted">Generated from the existing PYQ bank, preferring unattempted questions. This is a simulation, not an official paper; topic distribution and familiarity may affect scores. Only source-tagged mark values are used.</p><button class="primary" id="fullMock">Start full-length mock</button></section><section class="panel stack"><h2>Sectional timed test</h2><div class="filtergrid">'+selectHtml('mockSubject','Subject',[['','All subjects'],...subjects.map(s=>[s,s])],subject)+selectHtml('mockLength','Questions',[['10','10'],['20','20'],['30','30']],length)+'</div><button id="sectionMock">Start sectional test</button></section><section class="panel stack"><h2>Mock history</h2><p class="small muted">Timers continue when you leave the page. Results and drafts are saved separately from normal practice.</p>'+ (all.length?all.map(([k,m])=>'<div class="between mock-history-row"><div><b>'+esc(m.label)+'</b><p class="tiny muted">'+esc(dateFmt(new Date(m.started).toISOString()))+' · '+m.ids.length+' questions · '+(m.submitted?'Submitted':expired(m)?'Time expired':'In progress')+'</p></div><button data-mock-open="'+k+'">'+(m.submitted||expired(m)?'View result':'Resume')+'</button></div>').join(''):'<p class="muted">No mocks yet.</p>')+'</section></div>';
- $('fullMock').onclick=()=>begin(true);$('sectionMock').onclick=()=>begin(false);$('mockSubject').onchange=e=>subject=e.target.value;$('mockLength').onchange=e=>length=e.target.value;app.querySelectorAll('[data-mock-open]').forEach(b=>b.onclick=()=>{active=b.dataset.mockOpen;render();});
+ $('fullMock').onclick=()=>begin(true);$('sectionMock').onclick=()=>begin(false);$('mockSubject').onchange=e=>subject=e.target.value;$('mockLength').onchange=e=>length=e.target.value;app.querySelectorAll('[data-mock-open]').forEach(b=>b.onclick=()=>{active=b.dataset.mockOpen;window.GateFocus?.syncFullscreen(true);render();});
 }
 function render(){
  const m=current();if(!m){active='';home();return;}if(expired(m))finish(m);if(m.submitted){results(m);return;}
@@ -40,7 +40,7 @@ function render(){
  app.querySelectorAll('[data-mock-choice]').forEach(b=>b.onclick=()=>{const o=b.dataset.mockChoice,arr=q.kind==='MCQ'?[o]:chosen.includes(o)?chosen.filter(x=>x!==o):[...chosen.filter(Boolean),o];update(arr.sort().join(', '));render();});
  $('mockClear').onclick=()=>{update('');render();};$('mockReview').onclick=()=>{m.review[q.id]=!m.review[q.id];touch(m);render();};
  function jump(i){m.index=i;touch(m);render();} $('mockPrev').onclick=()=>jump(m.index-1);$('mockNext').onclick=()=>jump(m.index+1);app.querySelectorAll('[data-mock-jump]').forEach(b=>b.onclick=()=>jump(Number(b.dataset.mockJump)));
- $('mockCalc').onclick=()=>window.GateCalculator.open();$('mockHome').onclick=()=>{active='';home();};
+ $('mockCalc').onclick=()=>window.GateCalculator.open();$('mockHome').onclick=()=>{active='';window.GateFocus?.syncFullscreen();home();};
  $('mockSubmit').onclick=()=>{if(confirm('Submit this test? Unanswered questions score zero.')){finish(m);render();}};
 }
 function results(m){
@@ -50,5 +50,5 @@ function results(m){
  $('mockBack').onclick=()=>{active='';home();};app.querySelectorAll('[data-mock-review]').forEach(b=>b.onclick=async()=>{const q=byId.get(b.dataset.mockReview),root=$('mockSolution');root.textContent='Loading explanation…';try{await window.GateData.loadSubject(q.subject);if(!root.isConnected)return;root.innerHTML='<div class="stack"><h3>'+esc(q.title)+'</h3><div class="question-image">'+q.images.map(src=>'<img class="qimg" src="'+esc(src)+'" alt="Question image">').join('')+'</div><div class="solution">'+esc(q.solution)+'</div>'+discussionLink(q)+'</div>';root.scrollIntoView({behavior:'smooth'});}catch(e){root.textContent=e.message;}});
 }
 setInterval(()=>{for(const m of Object.values(state.mocks||{}))if(!m.submitted&&expired(m))finish(m);if(view==='mock'&&current()&&!current().submitted){const el=$('mockTimer');if(el)el.textContent=timerText(current());}else if(view==='mock'&&current()?.submitted&&$('mockTimer'))render();},1000);
-window.GateMock={render,generate,score,clear:()=>{active='';}};
+window.GateMock={render,generate,score,isActive:()=>!!current()&&!current().submitted&&!expired(current()),clear:()=>{active='';window.GateFocus?.syncFullscreen();}};
 })();
