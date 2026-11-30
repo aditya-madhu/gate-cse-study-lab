@@ -31,3 +31,17 @@ body.question-help-open .quizgrid{grid-template-columns:minmax(0,1fr)}
 
 /* Exam countdown and manual study milestones */
 .exam-countdown{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px}.exam-clock{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.exam-clock strong{color:var(--brand);font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.3px}.exam-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.exam-meta select{font-size:12px;padding:4px 7px}.plan-heading,.plan-cell{text-align:center;white-space:nowrap}.plan-check{appearance:auto;width:20px;height:20px;padding:0;margin:0;vertical-align:middle;accent-color:var(--good);cursor:pointer}.plan-summary{margin-bottom:8px}.plan-cell:has(input:checked){background:var(--goodsoft)}
+
+/* Red urgency countdown — intentionally high contrast in both site themes. */
+.cloudbar>div:first-child{min-width:0;flex:1 1 320px}
+.exam-countdown{max-width:460px;width:100%;margin-top:12px;padding:0;border:0;gap:8px}
+.exam-clock{display:grid;justify-items:center;gap:10px;box-sizing:border-box;width:100%;padding:18px 16px 16px;background:#190d11;color:#f4b8b8;border:1px solid #66252f;border-radius:13px;box-shadow:0 4px 16px #b91d2820;text-align:center}
+.exam-title{color:#ff9292;font-size:11px;font-weight:850;letter-spacing:1.15px;line-height:1.4}
+.exam-digits{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);width:100%}
+.exam-unit{display:grid;justify-items:center;gap:4px;min-width:0}
+.exam-clock .exam-unit strong{font-size:clamp(44px,6vw,66px);line-height:1;font-weight:900;color:#ff4545;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.exam-unit span{font-size:12px;font-weight:850;letter-spacing:1.8px;color:#f4b8b8}
+.exam-colon{font-size:40px;line-height:1;font-weight:850;color:#ff4545;align-self:flex-start;margin-top:5px}
+.exam-motto{font-size:10px;font-weight:750;letter-spacing:1.5px;color:#d9a8a8}
+.exam-meta{gap:6px 8px}
+@media(max-width:420px){.exam-clock{padding:14px 8px;gap:9px}.exam-title{font-size:10px;letter-spacing:.7px}.exam-clock .exam-unit strong{font-size:46px}.exam-digits{gap:15px}.exam-colon{font-size:31px}.exam-meta select{max-width:100%}}

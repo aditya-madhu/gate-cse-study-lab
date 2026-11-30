@@ -5,12 +5,17 @@ const firstDay='2027-02-06';
 function countdownAt(target,now=Date.now()){
  const deadline=Date.parse(target+'T00:00:00+05:30');
  const total=Math.max(0,Math.floor((deadline-now)/1000));
- return {days:Math.floor(total/86400),hours:Math.floor(total%86400/3600),minutes:Math.floor(total%3600/60),seconds:total%60,reached:now>=deadline};
+ return {days:Math.floor(total/86400),hours:Math.floor(total%86400/3600),reached:now>=deadline};
 }
 function tick(){
  const choice=state.examDate||'auto',target=choice==='auto'?firstDay:choice;
  const t=countdownAt(target),pad=n=>String(n).padStart(2,'0');
- $('examCountdown').textContent=t.reached?'Target day reached':t.days+'d '+pad(t.hours)+'h '+pad(t.minutes)+'m '+pad(t.seconds)+'s left';
+ const days=pad(t.days),hours=pad(t.hours);
+ if($('examDays').textContent!==days)$('examDays').textContent=days;
+ if($('examHours').textContent!==hours)$('examHours').textContent=hours;
+ const label=t.reached?'Target day reached':t.days+' days and '+t.hours+' hours remaining';
+ if($('examCountdown').getAttribute('aria-label')!==label)$('examCountdown').setAttribute('aria-label',label);
+ $('examMotto').textContent=t.reached?'TARGET DAY REACHED.':'EVERY HOUR COUNTS.';
 }
 function refresh(){
  const choice=state.examDate||'auto',target=choice==='auto'?firstDay:choice;
@@ -28,5 +33,5 @@ app.addEventListener('change',e=>{
  (state.milestones[s]??={})[f]=el.checked;save();refresh();
 });
 window.GatePlan={refresh,countdownAt};
-refresh();setInterval(tick,1000);
+refresh();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 })();
