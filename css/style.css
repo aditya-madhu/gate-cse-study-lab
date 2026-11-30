@@ -100,3 +100,16 @@ html[data-theme=dark]{--exam-red:#ff727c;--exam-tint:#202936;--exam-line:#3e3946
 .focus-option input{appearance:auto;width:19px;height:19px;flex:none;padding:0;margin:2px 0 0;accent-color:var(--good)}
 .focus-option span{display:grid;gap:3px}.focus-option small{color:var(--muted);font-size:12px}
 @media(max-width:720px){.top{flex-wrap:wrap}.top .row{justify-content:flex-start}.focus-strip{padding:9px 11px}.focus-dialog{padding:17px}}
+
+/* Prominent per-question stopwatch, compatible with both themes. */
+.quiz-toolbar{position:sticky;top:6px;z-index:8;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.question-stopwatch{--stop-ink:var(--brand);--stop-bg:var(--brandsoft);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--stop-bg);color:var(--stop-ink);padding:7px 10px}
+.question-stopwatch[data-level="caution"]{--stop-ink:var(--review);--stop-bg:var(--reviewsoft);border-color:var(--review)}
+.question-stopwatch[data-level="overtime"]{--stop-ink:var(--bad);--stop-bg:var(--badsoft);border-color:var(--bad)}
+.question-stopwatch[data-level="finished"]{--stop-ink:var(--good);--stop-bg:var(--goodsoft)}
+.stopwatch-icon{font-size:23px;line-height:1;font-weight:700}
+.stopwatch-caption{display:block;font-size:9px;line-height:1.1;letter-spacing:.8px;font-weight:800;white-space:nowrap}
+.question-stopwatch .timer{display:block;font-size:29px;line-height:1.1;letter-spacing:-.8px;font-weight:850;color:var(--stop-ink);font-variant-numeric:tabular-nums}
+.stopwatch-hint{font-size:10px;line-height:1.2;font-weight:700;max-width:85px}
+@media(min-width:1051px){#quizNavigator.sticky{top:105px}}
+@media(max-width:720px){.quiz-toolbar{top:4px;padding:7px 8px;gap:6px}.quiz-toolbar>.row{gap:6px}.quiz-toolbar button{padding:6px 8px;font-size:11px}.question-stopwatch{padding:5px 8px;gap:5px}.question-stopwatch .timer{font-size:24px}.stopwatch-icon{font-size:19px}.stopwatch-caption{font-size:8px}.stopwatch-hint{font-size:9px;max-width:65px}}
