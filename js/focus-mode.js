@@ -93,7 +93,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)startAway(D
 function exemptLink(e){
  if(e.defaultPrevented)return;
  const a=e.target.closest?.('a[href]');
- if(a){try{const u=new URL(a.href,location.href),h=u.hostname.toLowerCase();const allowed=h==='gateoverflow.in'||h.endsWith('.gateoverflow.in')||h==='chatgpt.com'||h.endsWith('.chatgpt.com')||(u.origin===location.origin&&a.closest('#helpImages'));if(allowed&&(a.target==='_blank'||e.ctrlKey||e.metaKey||e.button===1)&&!a.hasAttribute('download'))allowStudyExit();}catch{}}
+ if(a){try{const u=new URL(a.href,location.href),h=u.hostname.toLowerCase();const officialCalculator=(h==='www.tcsion.com'||h==='tcsion.com')&&u.pathname==='/OnlineAssessment/ScientificCalculator/Calculator.html'&&u.protocol==='https:';const officialMocks=h==='gate2027.iitm.ac.in'&&u.pathname.replace(/\/$/,'')==='/mock_test_links'&&u.protocol==='https:';const allowed=officialCalculator||officialMocks||h==='gateoverflow.in'||h.endsWith('.gateoverflow.in')||h==='chatgpt.com'||h.endsWith('.chatgpt.com')||(u.origin===location.origin&&a.closest('#helpImages'));if(allowed&&(a.target==='_blank'||e.ctrlKey||e.metaKey||e.button===1)&&!a.hasAttribute('download'))allowStudyExit();}catch{}}
  if(e.target.closest?.('#cloudLogin'))allowAuthExit();
 }
 document.addEventListener('click',exemptLink,true);

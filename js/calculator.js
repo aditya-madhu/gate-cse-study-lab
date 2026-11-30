@@ -2,6 +2,22 @@
 (()=>{
 'use strict';
 let degrees=true,memory=0,ans=0;
+const OFFICIAL='https://www.tcsion.com/OnlineAssessment/ScientificCalculator/Calculator.html';
+function officialMarkup(){
+ return '<section class="official-calc stack"><div><span class="tag">TCS iON · original demo</span><h2>GATE virtual calculator</h2><p class="small muted">Practise the original mouse-operated scientific calculator. Opens in a separate compact window when your browser permits it; internet required.</p></div><button type="button" class="primary" data-official-calc>Open original TCS iON calculator ↗</button><p class="tiny muted" role="status" data-calc-status></p><a href="'+OFFICIAL+'" target="_blank" rel="noopener noreferrer">Open directly in a new tab if the popup is blocked ↗</a></section>';
+}
+function launchOfficial(){
+ // Open synchronously during the click so browsers can allow the popup.
+ // Isolate its opener before loading the external site.
+ let popup=null;
+ try{popup=window.open('about:blank','_blank','popup=yes,width=760,height=620,resizable=yes,scrollbars=yes');if(!popup)return false;popup.opener=null;window.GateFocus?.allowStudyExit();popup.location.replace(OFFICIAL);try{popup.focus();}catch{}return true;}catch{try{popup?.close();}catch{}return false;}
+}
+function mountChoices(root){
+ root.innerHTML='<div class="stack">'+officialMarkup()+'<details class="offline-calc" '+(navigator.onLine?'':'open')+'><summary>Built-in scientific calculator (offline fallback)</summary><div data-offline-calculator></div></details></div>';
+ const status=root.querySelector('[data-calc-status]');
+ root.querySelector('[data-official-calc]').onclick=()=>{status.textContent=launchOfficial()?'Opened the TCS iON calculator window. Return here when finished.':'Popup could not open. Use the direct link below or the built-in calculator.';};
+ mount(root.querySelector('[data-offline-calculator]'));
+}
 function evaluate(source,deg=true,previous=0,mem=0){
  const input=source.replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-').replaceAll('π','pi').replaceAll('√','sqrt');
  const tokens=input.match(/\d*\.?\d+(?:e[+-]?\d+)?|[A-Za-z]+|[()+\-*/^!,%]/gi)||[];
@@ -26,7 +42,7 @@ function mount(root){
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();solve();}};
  root.querySelectorAll('[data-calc-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.calcKey;if(k==='=')solve();else if(k==='AC'){input.value='';result.textContent='0';}else if(k==='DEL'){input.value=input.value.slice(0,-1);}else if(k==='MC'){memory=0;result.textContent='Memory cleared';}else if(k==='M+'||k==='M-'){const v=solve();if(v!==null){memory+=k==='M+'?v:-v;result.textContent='M = '+memory;}}else if(k==='MR'){input.value+='mem';}else input.value+=k;});
 }
-function open(){let d=$('gateCalcDialog');if(!d){d=document.createElement('dialog');d.id='gateCalcDialog';d.className='calc-dialog';d.innerHTML='<div class="between"><span class="small muted">EXAM TOOL</span><button id="gateCalcClose" aria-label="Close calculator">✕</button></div><div id="gateCalcBody"></div>';document.body.append(d);$('gateCalcClose').onclick=()=>d.close();}mount($('gateCalcBody'));if(!d.open)d.showModal();}
-function renderPage(){app.innerHTML='<section class="panel" id="calcPage"></section>';mount($('calcPage'));}
-window.GateCalculator={open,renderPage,evaluate};
+function open(){let d=$('gateCalcDialog');if(!d){d=document.createElement('dialog');d.id='gateCalcDialog';d.className='calc-dialog';d.innerHTML='<div class="between"><span class="small muted">EXAM TOOL</span><button id="gateCalcClose" aria-label="Close calculator">✕</button></div><div id="gateCalcBody"></div>';document.body.append(d);$('gateCalcClose').onclick=()=>d.close();}mountChoices($('gateCalcBody'));if(!d.open)d.showModal();}
+function renderPage(){app.innerHTML='<section class="panel" id="calcPage"></section>';mountChoices($('calcPage'));}
+window.GateCalculator={open,renderPage,evaluate,launchOfficial};
 })();
