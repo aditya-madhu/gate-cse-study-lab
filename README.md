@@ -1,0 +1,88 @@
+# GATE CSE Study Lab
+
+An interactive, dependency-free static practice website containing the same 690 selected PYQs from the 13 existing study guides. No additional questions or newly written solutions are included in this migration.
+
+## Features
+
+- MCQ, MSQ and numerical answer checking with instant feedback and explanations.
+- Subject, topic, subtopic and status filters, practice sessions, revision and Practice Until Correct.
+- Separate latest result and full historical attempt log, including marks and approximate elapsed time.
+- Bookmarks, review flags, notes, dark/light theme, and JSON backup/restore.
+- LocalStorage progress with the original storage key, stable question IDs and original backup format.
+- Small question index at startup; subject explanations and individual question images load when needed.
+
+## Run locally
+
+This version uses separate JSON files and therefore needs an HTTP origin. Do not open `index.html` by double-clicking it. From the project folder, run:
+
+```sh
+python -m http.server 8000
+```
+
+On Windows, use `py -m http.server 8000` if that is how Python is installed. Visit <http://localhost:8000/>. No package installation or build step is required. Keep the original standalone HTML for fully offline, double-click use.
+
+## Deploy on GitHub Pages
+
+1. Create an empty repository named `gate-cse-study-lab` on GitHub. Use a public repository if your plan requires it for Pages, and only publish material you have permission to redistribute.
+2. Extract the ZIP and open a terminal inside the folder containing `index.html` (not its parent).
+3. Run the commands below, replacing `YOUR_USERNAME` with your GitHub username. If Git prompts for credentials, authenticate through GitHub or Git Credential Manager.
+
+```sh
+git init
+git add .
+git commit -m "Deploy GATE CSE Study Lab"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/gate-cse-study-lab.git
+git push -u origin main
+```
+
+4. In the repository, go to **Settings → Pages**. Select **Deploy from a branch**, branch **main**, folder **/ (root)**, and save.
+5. After the deployment succeeds, open `https://YOUR_USERNAME.github.io/gate-cse-study-lab/` (or the URL shown in Pages settings).
+
+Use Git or GitHub Desktop rather than individually uploading the hundreds of question images through the website. The `.nojekyll` file enables direct static serving. All runtime resource paths are relative, so a repository subpath works without configuration.
+
+## Migrate existing progress
+
+1. Open the original standalone Study Lab in the browser where you have solved questions.
+2. Go to **Backup & settings → Export progress JSON**.
+3. Open the hosted Study Lab, then choose **Restore progress JSON** and select the exported file.
+4. Confirm that attempts, notes, bookmarks and review flags are present.
+
+LocalStorage is scoped to the website origin and browser profile; existing local-file progress will not migrate automatically. Restoring replaces current progress, so back up the hosted record first if it already has attempts. No cloud sync or login is implemented. Do not commit personal backup JSON files to the repository.
+
+## Project structure
+
+```text
+gate-cse-study-lab/
+├── index.html
+├── .nojekyll
+├── .gitignore
+├── README.md
+├── css/
+│   └── style.css
+├── js/
+│   ├── app.js                 # bootstrap
+│   ├── data-loader.js         # index + lazy subject data
+│   ├── storage.js             # progress, history, scoring statistics
+│   ├── dashboard.js           # dashboard and subject breakdown
+│   ├── quiz.js                # filters, quiz, feedback, revision
+│   ├── history-settings.js    # history and backup/restore
+│   └── navigation.js          # event handlers and startup
+├── data/
+│   ├── index.json             # question metadata, answer keys, image paths
+│   └── [13 subject JSON files] # explanations and theory keyed by stable ID
+└── assets/questions/
+    └── [13 subject folders]   # 737 original WebP images
+```
+
+The data index contains all question metadata for global progress and filtering. Subject explanations load the first time a question from that subject is opened, and images are requested as the question is displayed. The hosted version needs network access to retrieve uncached files; it is not a service-worker offline app.
+
+## Verification and content limitations
+
+All 690 reconstructed data records and 737 image byte streams were compared to the original standalone HTML. They match exactly. JavaScript syntax was checked. Browser tests with simulated HTTP asset delivery and LocalStorage passed lazy loading, all subject data loads, answer-key self-checks, repeat attempts, flags and notes, Practice Until Correct, history preservation and JSON export/restore. The sandbox blocked direct HTTP browser navigation, so a live GitHub Pages deployment and real-origin persistence were not tested here.
+
+This project preserves the original collection: 210 worked PYQ explanations and 480 concept-based explanations with discussion links where available. Source answer keys were retained and not independently mathematically reverified. The question data and answers are downloadable client-side; this is a self-study tool, not a secure exam platform. Check the rights and redistribution terms for the original source material before making the repository public.
+
+## GATE Overflow discussion links update
+
+All 690 question records now contain a direct discussion URL verified against the hyperlink in the corresponding source PDF question header. The 150 missing URLs in TOC, Algorithms and Compiler Design were recovered; the other 540 were retained. Each question shows an **Open solution on GATE Overflow** link before answering and in the feedback section, opening a separate browser tab. Internet is required for external discussions. Links were matched to the source annotations, not live-tested against the external website. IDs, answers, solutions, question images and progress storage remain unchanged.
