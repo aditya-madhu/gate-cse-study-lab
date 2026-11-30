@@ -110,3 +110,7 @@ The sticky practice toolbar shows an automatic stopwatch for each new question. 
 ## Split workspace dashboard
 
 The dashboard prioritizes practice and the complete 13-subject checklist on the left, with the live exam countdown, accuracy and focus tools on the right. Account, sign-in/out, sync and export controls are available from the Account dropdown. Exam date controls are in the countdown card's expandable settings. Detailed performance expands to show the original aggregate statistics, historical performance and complete subject metrics. On narrower screens the rail becomes a responsive row above study actions; non-dashboard pages keep compact exam and focus tools below the main content. No progress schema, Firebase rules, question data or stopwatch logic changed.
+
+## Daily question activity
+
+The dashboard includes a daily goal ring, chronological bar chart and period metrics based on the existing saved attempt history, grouped by Indian Standard Time. Choose Today, last 7/30/90 days or all time, filter by subject and switch between daily unique questions (last result per day) and all submitted attempts. The default goal is 15 and can be changed to 1–690; it is saved to the current account and synced via the existing Firestore progress collection and included in backups. No separate activity records or new rules are required. Zero-activity days are included in period averages. Study streak counts consecutive active dates through today or yesterday if today has no activity. Existing history remains unchanged.

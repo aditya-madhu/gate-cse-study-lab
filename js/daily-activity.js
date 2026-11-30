@@ -1,0 +1,77 @@
+/* Daily activity derived from existing attempts, using Indian calendar days. */
+(()=>{
+'use strict';
+const DAY=86400000, IST=19800000;
+const dateKey=ms=>new Date(ms+IST).toISOString().slice(0,10);
+const dayStart=key=>Date.parse(key+'T00:00:00+05:30');
+let range='7',mode='unique',subject='',selectedDay='',lastDay=dateKey(Date.now());
+function aggregate(questions,records,subjectFilter='',countMode='unique',now=Date.now()){
+ const today=dateKey(now),days=new Map();
+ for(const q of questions){
+  if(subjectFilter&&q.subject!==subjectFilter)continue;
+  for(const a of records[q.id]?.attempts||[]){
+   const ms=Date.parse(a.date);if(!Number.isFinite(ms)||ms>now)continue;
+   const day=dateKey(ms);let d=days.get(day);
+   if(!d){d={day,attempts:0,attemptCorrect:0,unique:new Map()};days.set(day,d);}
+   d.attempts++;if(a.correct)d.attemptCorrect++;
+   const prev=d.unique.get(q.id);
+   if(!prev||ms>=prev.ms)d.unique.set(q.id,{ms,correct:!!a.correct});
+  }
+ }
+ const out=new Map();
+ for(const [day,d] of days){
+  const total=countMode==='attempts'?d.attempts:d.unique.size;
+  const correct=countMode==='attempts'?d.attemptCorrect:[...d.unique.values()].filter(a=>a.correct).length;
+  out.set(day,{day,total,correct,incorrect:total-correct});
+ }
+ return {today,days:out};
+}
+const emptyDay=day=>({day,total:0,correct:0,incorrect:0});
+function periodRows(result,period){
+ const today=dayStart(result.today),earliest=[...result.days.keys()].sort()[0]||result.today;
+ const start=period==='all'?dayStart(earliest):today-(Number(period)-1)*DAY;
+ const length=Math.max(1,Math.round((today-start)/DAY)+1);
+ // Show daily bars for ordinary ranges; all-time keeps one bar per recorded calendar day.
+ return Array.from({length},(_,i)=>{const key=dateKey(start+i*DAY);return result.days.get(key)||emptyDay(key);});
+}
+function fmtDay(key,weekday=false){return new Intl.DateTimeFormat('en-IN',weekday?{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'}:{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(dayStart(key));}
+function streak(result){let t=dayStart(result.today),n=0;if(!result.days.get(result.today)?.total)t-=DAY;while(result.days.get(dateKey(t))?.total){n++;t-=DAY;}return n;}
+function goal(){return state.dailyGoal||15;}
+function option(value,label,active){return '<option value="'+esc(value)+'" '+(value===active?'selected':'')+'>'+esc(label)+'</option>';}
+function refresh(){
+ const root=$('dailyActivity');if(!root)return;
+ const existing=document.activeElement;
+ // Keep a user's in-progress goal edit intact during cloud updates.
+ if(existing?.id==='activityGoal'&&root.contains(existing))return;
+ if(subject&&!subjects.includes(subject))subject='';
+ const result=aggregate(Q,state.records,subject,mode),rows=periodRows(result,range);
+ const today=result.days.get(result.today)||emptyDay(result.today),g=goal(),left=Math.max(0,g-today.total),pctGoal=Math.min(100,today.total/g*100);
+ const sum=rows.reduce((n,d)=>n+d.total,0),best=Math.max(0,...rows.map(d=>d.total)),avg=sum/rows.length;
+ const current=rows.find(d=>d.day===selectedDay)||rows[rows.length-1];
+ selectedDay=current.day;
+ const max=Math.max(1,best),width=Math.max(340,rows.length*44);
+ const step=width/rows.length,barW=Math.min(32,step*.67);
+ const bars=rows.map((d,i)=>{
+  const h=d.total/max*90,x=i*step+(step-barW)/2,active=d.day===selectedDay;
+  const label=fmtDay(d.day)+': '+d.total+' '+(mode==='unique'?'questions':'attempts')+', '+d.correct+' correct, '+d.incorrect+' incorrect';
+  return '<g class="activity-bar '+(active?'is-selected':'')+'" tabindex="0" role="button" aria-pressed="'+active+'" data-day="'+d.day+'" aria-label="'+esc(label)+'"><title>'+esc(label)+'</title><rect class="activity-hit" x="'+i*step+'" y="0" width="'+step+'" height="132" rx="4"/><rect class="activity-column '+(d.day===result.today?'is-today':'')+'" x="'+x+'" y="'+(105-Math.max(h,2))+'" width="'+barW+'" height="'+Math.max(h,2)+'" rx="4"/><text class="activity-count" x="'+(i*step+step/2)+'" y="'+(100-Math.max(h,2))+'" text-anchor="middle">'+d.total+'</text><text class="activity-date" x="'+(i*step+step/2)+'" y="122" text-anchor="middle">'+esc(d.day.slice(8))+'/'+esc(d.day.slice(5,7))+'</text></g>';
+ }).join('');
+ root.innerHTML='<div class="between activity-heading"><div><h2>Daily study activity</h2><p class="small muted">Your saved question history · IST</p></div><div class="row activity-filters"><label class="sr-only" for="activityRange">Date range</label><select id="activityRange">'+[['1','Today'],['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['all','All time']].map(([v,l])=>option(v,l,range)).join('')+'</select><label class="sr-only" for="activitySubject">Subject</label><select id="activitySubject">'+option('','All subjects',subject)+subjects.map(s=>option(s,s,subject)).join('')+'</select></div></div>'+
+ '<div class="activity-today"><div class="activity-ring" role="img" aria-label="'+today.total+' of '+g+' daily goal"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="activity-track" cx="60" cy="60" r="48"/><circle class="activity-ring-fill" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="'+pctGoal+' 100" transform="rotate(-90 60 60)"/></svg><div class="activity-ring-label"><strong>'+today.total+'/'+g+'</strong><span>TODAY</span></div></div><div class="activity-goal-copy"><h3>'+(left?left+' more to reach your goal':'Daily goal achieved!')+'</h3><p class="small muted">Today’s accuracy: '+(today.total?(100*today.correct/today.total).toFixed(1)+'%':'—')+'</p><p class="small"><span class="activity-good">'+today.correct+' correct</span> · <span class="activity-bad">'+today.incorrect+' incorrect</span></p><div class="row activity-goal-edit"><label for="activityGoal" class="small muted">Daily target</label><input id="activityGoal" type="number" min="1" max="690" step="1" value="'+g+'"><button id="activityGoalSave" type="button">Save</button></div></div></div>'+
+ '<div class="between activity-chart-head"><span class="small muted">'+(range==='all'?'All recorded days':range==='1'?'Today':'Last '+range+' days')+'</span><div><label class="sr-only" for="activityMode">Counting method</label><select id="activityMode">'+option('unique','Unique questions',mode)+option('attempts','Total attempts',mode)+'</select></div></div>'+
+ '<div class="activity-scroll"><svg class="activity-chart" viewBox="0 0 '+width+' 132" style="min-width:'+width+'px" aria-label="Daily activity bar chart"><line class="activity-axis" x1="0" y1="105" x2="'+width+'" y2="105"/>'+bars+'</svg></div>'+
+ '<div class="activity-detail" aria-live="polite"><strong>'+esc(fmtDay(current.day,true))+'</strong><span>'+current.total+' '+(mode==='unique'?'questions':'attempts')+' · '+current.correct+' correct · '+current.incorrect+' incorrect · '+(current.total?(100*current.correct/current.total).toFixed(1)+'% accuracy':'no activity')+'</span></div>'+
+ '<div class="activity-metrics"><div><strong>'+sum+'</strong><span>Period total</span></div><div><strong>'+best+'</strong><span>Best day</span></div><div><strong>'+avg.toFixed(1)+'</strong><span>Daily average</span></div><div><strong>'+streak(result)+'</strong><span>Study streak (days)</span></div></div><p class="tiny muted activity-foot">'+(mode==='unique'?'Each question counts once per day; correctness uses its last attempt that day.':'Every submitted answer counts, including retries.')+' Zero-activity days are included in averages. The goal ring uses the selected subject and counting method.</p>';
+ $('activityRange').onchange=e=>{range=e.target.value;selectedDay='';refresh();};
+ $('activitySubject').onchange=e=>{subject=e.target.value;selectedDay='';refresh();};
+ $('activityMode').onchange=e=>{mode=e.target.value;refresh();};
+ $('activityGoalSave').onclick=()=>{const n=Number($('activityGoal').value);if(!Number.isInteger(n)||n<1||n>690){toast('Enter a daily target from 1 to 690.');return;}state.dailyGoal=n;save();refresh();};
+ $('activityGoal').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('activityGoal').blur();$('activityGoalSave').click();}};
+ const pick=el=>{selectedDay=el.dataset.day;const sc=root.querySelector('.activity-scroll'),pos=sc.scrollLeft;refresh();root.querySelector('.activity-scroll').scrollLeft=pos;root.querySelector('[data-day="'+selectedDay+'"]')?.focus({preventScroll:true});};
+ root.querySelectorAll('[data-day]').forEach(el=>{el.onclick=()=>pick(el);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el);}};});
+ const sc=root.querySelector('.activity-scroll');if(rows.length>7)sc.scrollLeft=sc.scrollWidth;
+}
+window.GateActivity={refresh,aggregate,periodRows,streak};
+setInterval(()=>{const d=dateKey(Date.now());if(d!==lastDay){lastDay=d;selectedDay='';refresh();}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dateKey(Date.now())!==lastDay){lastDay=dateKey(Date.now());selectedDay='';refresh();}});
+})();
