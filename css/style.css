@@ -32,16 +32,32 @@ body.question-help-open .quizgrid{grid-template-columns:minmax(0,1fr)}
 /* Exam countdown and manual study milestones */
 .exam-countdown{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px}.exam-clock{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.exam-clock strong{color:var(--brand);font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.3px}.exam-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.exam-meta select{font-size:12px;padding:4px 7px}.plan-heading,.plan-cell{text-align:center;white-space:nowrap}.plan-check{appearance:auto;width:20px;height:20px;padding:0;margin:0;vertical-align:middle;accent-color:var(--good);cursor:pointer}.plan-summary{margin-bottom:8px}.plan-cell:has(input:checked){background:var(--goodsoft)}
 
-/* Red urgency countdown — intentionally high contrast in both site themes. */
-.cloudbar>div:first-child{min-width:0;flex:1 1 320px}
-.exam-countdown{max-width:460px;width:100%;margin-top:12px;padding:0;border:0;gap:8px}
-.exam-clock{display:grid;justify-items:center;gap:10px;box-sizing:border-box;width:100%;padding:18px 16px 16px;background:#190d11;color:#f4b8b8;border:1px solid #66252f;border-radius:13px;box-shadow:0 4px 16px #b91d2820;text-align:center}
-.exam-title{color:#ff9292;font-size:11px;font-weight:850;letter-spacing:1.15px;line-height:1.4}
-.exam-digits{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);width:100%}
-.exam-unit{display:grid;justify-items:center;gap:4px;min-width:0}
-.exam-clock .exam-unit strong{font-size:clamp(44px,6vw,66px);line-height:1;font-weight:900;color:#ff4545;letter-spacing:-2px;font-variant-numeric:tabular-nums}
-.exam-unit span{font-size:12px;font-weight:850;letter-spacing:1.8px;color:#f4b8b8}
-.exam-colon{font-size:40px;line-height:1;font-weight:850;color:#ff4545;align-self:flex-start;margin-top:5px}
-.exam-motto{font-size:10px;font-weight:750;letter-spacing:1.5px;color:#d9a8a8}
-.exam-meta{gap:6px 8px}
-@media(max-width:420px){.exam-clock{padding:14px 8px;gap:9px}.exam-title{font-size:10px;letter-spacing:.7px}.exam-clock .exam-unit strong{font-size:46px}.exam-digits{gap:15px}.exam-colon{font-size:31px}.exam-meta select{max-width:100%}}
+/* Compact, theme-aware countdown integrated into the cloud account card. */
+:root{--exam-red:#b42335;--exam-tint:#fff3f4;--exam-line:#efd1d5}
+html[data-theme=dark]{--exam-red:#ff727c;--exam-tint:#202936;--exam-line:#3e3946}
+.cloudbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px;padding:14px 16px}
+.cloud-account{min-width:0;overflow-wrap:anywhere}
+.cloud-actions{justify-content:flex-end;align-self:center}
+.cloud-actions button{padding:7px 11px}
+.exam-countdown{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px 22px;max-width:none;width:100%;margin:0;padding:12px 16px;border:1px solid var(--exam-line);border-left:4px solid var(--exam-red);border-radius:10px;background:var(--exam-tint)}
+.exam-clock{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,3vw,38px);min-width:0;flex:1 1 360px}
+.exam-intro{min-width:0}
+.exam-title{color:var(--ink);font-size:14px;font-weight:850;letter-spacing:.25px;line-height:1.3}
+.exam-subtitle{color:var(--exam-red);font-size:10px;font-weight:800;letter-spacing:1px;margin-top:3px}
+.exam-motto{font-size:10px;color:var(--muted);font-weight:650;margin-top:5px;letter-spacing:.3px}
+.exam-digits{display:flex;align-items:center;justify-content:center;gap:12px;flex:0 0 auto}
+.exam-unit{display:grid;justify-items:center;gap:3px;min-width:53px}
+.exam-clock .exam-unit strong{color:var(--exam-red);font-size:clamp(34px,4vw,46px);font-weight:900;letter-spacing:-1.8px;line-height:1;font-variant-numeric:tabular-nums}
+.exam-unit span{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1px}
+.exam-colon{font-size:28px;line-height:1;font-weight:850;color:var(--exam-red);align-self:flex-start;margin-top:3px}
+.exam-meta{display:flex;align-items:center;justify-content:flex-end;gap:5px 8px;flex-wrap:wrap;flex:0 1 260px;min-width:0;border-left:1px solid var(--exam-line);padding-left:14px}
+#examTarget{flex-basis:100%;text-align:right}
+.exam-meta select{font-size:11px;padding:4px 6px;max-width:100%}
+.exam-meta a{white-space:nowrap}
+.stack{grid-template-columns:minmax(0,1fr)}
+.stack>*{min-width:0}
+.panel,.statgrid,.grid2,.tablewrap{min-width:0;max-width:100%}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tablewrap{overflow-x:auto}
+@media(max-width:1150px){.exam-countdown{flex-wrap:wrap}.exam-clock{flex-basis:100%}.exam-meta{flex:1 1 100%;justify-content:flex-start;border-left:0;border-top:1px solid var(--exam-line);padding:8px 0 0}#examTarget{flex-basis:auto;text-align:left}}
+@media(max-width:720px){.cloudbar{grid-template-columns:minmax(0,1fr);gap:9px;padding:12px}.cloud-actions{justify-content:flex-start}.exam-countdown{padding:10px 12px;gap:9px}.exam-clock{gap:8px}.exam-title{font-size:12px}.exam-subtitle,.exam-motto{font-size:9px;letter-spacing:0}.exam-digits{gap:7px}.exam-unit{min-width:40px}.exam-clock .exam-unit strong{font-size:34px}.exam-unit span{font-size:9px}.exam-colon{font-size:22px}.grid2{grid-template-columns:minmax(0,1fr)}}
