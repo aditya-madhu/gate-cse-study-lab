@@ -48,7 +48,7 @@ function chooseSession(ranked,limit=15){
 }
 function formatSeconds(seconds){if(seconds===null)return '—';const n=Math.round(seconds);return Math.floor(n/60)+'m '+String(n%60).padStart(2,'0')+'s';}
 function refresh(){
- const root=$('weakTopics');if(!root||view!=='dashboard')return;
+ const root=$('weakTopics');if(!root||!['dashboard','weak'].includes(view))return;
  if(subjectFilter&&!subjects.includes(subjectFilter))subjectFilter='';
  // Keep controls stable on cloud refresh, while recalculating the results.
  if(!$('weakTopicSubject')){
