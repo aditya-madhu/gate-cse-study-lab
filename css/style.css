@@ -28,3 +28,6 @@ body.question-help-open .shell{margin-right:410px}
 body.question-help-open .quizgrid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:1200px){body.question-help-open .shell{margin-right:0}}
 @media(max-width:720px){.shell.sidebar-hidden{display:block}.askpanel{width:100vw}.top .row{justify-content:flex-end}}
+
+/* Exam countdown and manual study milestones */
+.exam-countdown{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px}.exam-clock{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.exam-clock strong{color:var(--brand);font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.3px}.exam-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.exam-meta select{font-size:12px;padding:4px 7px}.plan-heading,.plan-cell{text-align:center;white-space:nowrap}.plan-check{appearance:auto;width:20px;height:20px;padding:0;margin:0;vertical-align:middle;accent-color:var(--good);cursor:pointer}.plan-summary{margin-bottom:8px}.plan-cell:has(input:checked){background:var(--goodsoft)}

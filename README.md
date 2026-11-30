@@ -94,3 +94,7 @@ See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for setup, migration, testing, and li
 ## Study workspace improvements
 
 Use **Hide sidebar** in the header and **Hide navigator** during practice for a wider question view. These layout preferences are saved on the device. The **Bookmarks** page groups existing saved questions by subject and supports topic filtering and starting a practice session. The small **ChatGPT** button opens a contextual help panel. It prepares the public question image URLs, GATE Overflow URL, answer key and available solution/theory; it does not send personal notes, account details or attempts. Open ChatGPT launches a separate window/tab with best-effort prompt prefill and clipboard fallback; an embedded live chat would require a secure backend and separate integration. Image links may require manual attachment if ChatGPT cannot retrieve them. No API key or paid API is used.
+
+## GATE 2027 preparation plan
+
+The countdown below cloud status initially targets 6 February 2027 (the earliest announced GATE examination date, not a confirmed CS date), at midnight IST. Select your own date from the six announced examination days when known. The four manual subject milestones (Notes revise, PYQ, Test, Revise 2) and selected exam date are saved locally, included in JSON backups, and synced individually to the signed-in account. Older backups lacking milestone fields do not overwrite existing cloud milestones. No question IDs or answer data are changed.
