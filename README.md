@@ -86,3 +86,7 @@ This project preserves the original collection: 210 worked PYQ explanations and 
 ## GATE Overflow discussion links update
 
 All 690 question records now contain a direct discussion URL verified against the hyperlink in the corresponding source PDF question header. The 150 missing URLs in TOC, Algorithms and Compiler Design were recovered; the other 540 were retained. Each question shows an **Open solution on GATE Overflow** link before answering and in the feedback section, opening a separate browser tab. Internet is required for external discussions. Links were matched to the source annotations, not live-tested against the external website. IDs, answers, solutions, question images and progress storage remain unchanged.
+
+## Firebase cloud synchronization
+
+See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for setup, migration, testing, and limitations. The Firebase edition retains all original question data and links.
