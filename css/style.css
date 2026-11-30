@@ -113,3 +113,93 @@ html[data-theme=dark]{--exam-red:#ff727c;--exam-tint:#202936;--exam-line:#3e3946
 .stopwatch-hint{font-size:10px;line-height:1.2;font-weight:700;max-width:85px}
 @media(min-width:1051px){#quizNavigator.sticky{top:105px}}
 @media(max-width:720px){.quiz-toolbar{top:4px;padding:7px 8px;gap:6px}.quiz-toolbar>.row{gap:6px}.quiz-toolbar button{padding:6px 8px;font-size:11px}.question-stopwatch{padding:5px 8px;gap:5px}.question-stopwatch .timer{font-size:24px}.stopwatch-icon{font-size:19px}.stopwatch-caption{font-size:8px}.stopwatch-hint{font-size:9px;max-width:65px}}
+
+/* Split workspace: the active study column and a compact persistent tools rail. */
+.top{margin-bottom:18px}
+.top>.row{gap:7px}
+.top>.row>button,.profile-menu>summary{padding:8px 11px;font-size:12px}
+.profile-menu{position:relative;flex:none;z-index:15}
+.profile-menu>summary{list-style:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-weight:650;cursor:pointer}
+.profile-menu>summary::-webkit-details-marker{display:none}
+.profile-menu>summary:hover{background:var(--brandsoft);border-color:var(--brand)}
+.profile-menu>summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.profile-chevron{color:var(--muted)}
+.profile-content{position:absolute;top:calc(100% + 8px);right:0;width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 10px 32px #0003;display:grid;gap:10px}
+.profile-content .cloud-account{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.profile-content #cloudIdentity{display:block;font-size:13px;overflow-wrap:anywhere}
+.profile-content .cloud-actions{justify-content:flex-start}
+.profile-content>button{text-align:left}
+.profile-content [hidden]{display:none!important}
+.profile-content #cloudStatus[data-error="true"]{color:var(--bad)}
+.workspace-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.workspace-layout>#app{min-width:0}
+.workspace-rail{display:grid;gap:12px;min-width:0}
+html[data-view="dashboard"] .workspace-layout{grid-template-columns:minmax(0,1fr) minmax(245px,29%);gap:18px}
+html[data-view="dashboard"] .workspace-rail{position:sticky;top:14px}
+.dashboard-left{gap:14px}
+.study-hero{padding:20px;gap:14px}
+.study-kicker{font-size:10px;font-weight:850;letter-spacing:1px;color:var(--brand)}
+.study-hero h2{font-size:clamp(23px,2.8vw,30px);line-height:1.2;letter-spacing:-.8px}
+.study-context{margin-top:5px}
+.study-actions .primary{padding:10px 17px}
+.study-progress{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:14px}
+.study-progress .progress{height:8px}
+.subject-preparation{padding:16px}
+.subject-preparation .sectiontitle{margin-bottom:8px}
+.subject-preparation .sectiontitle button{padding:6px 9px;font-size:12px}
+.dashboard-table table{white-space:normal;min-width:470px}
+.dashboard-table th,.dashboard-table td{padding:9px 6px;vertical-align:middle}
+.dashboard-table th{font-size:10px;letter-spacing:0}
+.dashboard-table th:first-child,.dashboard-table td:first-child{padding-left:2px}
+.dashboard-table td:first-child{width:32%}
+.dashboard-table .linkbutton{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.dashboard-table .plan-heading{white-space:normal;line-height:1.2}
+.dashboard-table .plan-check{width:18px;height:18px}
+.subject-progress{display:grid;gap:4px;min-width:56px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.subject-progress .progress{height:5px}
+.analytics-section{padding:14px 16px}
+.analytics-section>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+.analytics-section>summary::-webkit-details-marker{display:none}
+.analytics-section>summary small{display:block;font-size:11px;font-weight:400;margin-top:3px}
+.analytics-section[open] .analytics-chevron{transform:rotate(180deg)}
+.analytics-body{margin-top:14px}
+.analytics-body .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.analytics-body .stat{padding:11px}
+.analytics-body .stat strong{font-size:22px}
+.workspace-rail .exam-countdown{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:17px;margin:0;max-width:none;border-radius:14px}
+.workspace-rail .exam-clock{display:grid;gap:8px;justify-items:center;text-align:center}
+.workspace-rail .exam-kicker{justify-content:center}
+.workspace-rail .exam-subtitle{display:none}
+.workspace-rail .exam-digits{display:grid;justify-items:center;gap:5px;width:100%}
+.workspace-rail .exam-clock #examDays{font-size:clamp(66px,7vw,98px);line-height:.95}
+.workspace-rail .exam-days-label{font-size:16px}
+.workspace-rail .exam-hours-label{font-size:13px}
+.workspace-rail .exam-motto{font-size:11px}
+.exam-settings{border-top:1px solid var(--line);padding-top:9px}
+.exam-settings>summary{font-size:11px;font-weight:650;color:var(--muted);text-align:center}
+.workspace-rail .exam-meta{display:grid;grid-template-columns:minmax(0,1fr);border:0;padding:10px 0 0;gap:5px;justify-content:stretch}
+.workspace-rail #examTarget{text-align:left}
+.workspace-rail .exam-meta select{width:100%;font-size:12px}
+.rail-accuracy{display:grid;gap:10px;padding:17px}
+.rail-number{font-size:36px;line-height:1.1;letter-spacing:-1px;color:var(--good);font-weight:850;font-variant-numeric:tabular-nums}
+.rail-results{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:12px;color:var(--muted)}
+.rail-results b{color:var(--ink)}
+.rail-quick{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:9px}
+.rail-quick button{display:flex;justify-content:space-between;align-items:center;gap:6px;border:0;background:transparent;text-align:left;padding:6px 0;font-size:12px}
+.rail-quick button:hover{color:var(--brand)}
+.rail-quick button:first-child b{color:var(--bookmark)}
+.rail-quick button:last-child b{color:var(--review)}
+.workspace-rail .focus-strip{display:grid;gap:8px;padding:13px 15px;margin:0}
+.workspace-rail .focus-strip>div{display:grid;gap:4px}
+.workspace-rail .focus-strip button{justify-self:start}
+html:not([data-view="dashboard"]) .workspace-rail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:6px}
+html:not([data-view="dashboard"]) .rail-accuracy{display:none}
+html:not([data-view="dashboard"]) .workspace-rail .exam-countdown{padding:10px 14px}
+html:not([data-view="dashboard"]) .workspace-rail .exam-clock{justify-items:start;text-align:left}
+html:not([data-view="dashboard"]) .workspace-rail .exam-digits{display:flex;justify-content:flex-start;gap:12px}
+html:not([data-view="dashboard"]) .workspace-rail .exam-clock #examDays{font-size:42px}
+html:not([data-view="dashboard"]) .workspace-rail .exam-motto{display:none}
+html:not([data-view="dashboard"]) .exam-settings>summary{text-align:left}
+@media(max-width:1150px){html[data-view="dashboard"] .workspace-layout{grid-template-columns:minmax(0,1fr) minmax(215px,28%);gap:12px}.study-hero{padding:16px}.subject-preparation{padding:12px}.workspace-rail .exam-countdown,.rail-accuracy{padding:14px}}
+@media(max-width:930px){html[data-view="dashboard"] .workspace-layout{grid-template-columns:minmax(0,1fr)}html[data-view="dashboard"] .workspace-rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr));grid-row:1;align-items:start}html[data-view="dashboard"] .workspace-rail .focus-strip{grid-column:1/-1;display:flex}html[data-view="dashboard"] .workspace-rail .exam-clock #examDays{font-size:70px}}
+@media(max-width:540px){.top>.row{width:100%;gap:5px}.top>.row>button,.profile-menu>summary{font-size:11px;padding:6px 8px}.profile-menu{margin-left:auto}.study-hero{padding:14px}.study-actions button{font-size:12px;padding:8px 10px}.workspace-rail{gap:8px}.workspace-rail .exam-countdown,.rail-accuracy{padding:12px}.rail-number{font-size:29px}.rail-results{display:grid;gap:3px}.rail-quick button{font-size:11px}.workspace-rail .exam-title{font-size:10px;letter-spacing:.4px}.workspace-rail .exam-days-label{font-size:13px}.workspace-rail .exam-motto{display:none}html[data-view="dashboard"] .workspace-rail .exam-clock #examDays{font-size:60px}html:not([data-view="dashboard"]) .workspace-rail{grid-template-columns:minmax(0,1fr)}}

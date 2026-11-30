@@ -106,3 +106,7 @@ Focus Mode defaults to on; switch it off in the header or Focus settings. When t
 ## Question stopwatch
 
 The sticky practice toolbar shows an automatic stopwatch for each new question. It begins at 00:00 when the question is rendered, keeps running through bookmark/review edits, pauses when the tab is hidden or another Study Lab view is opened, and freezes on answer submission. Each new question, navigator jump to a different question, and retry resets it. Amber after 2 minutes and red after 3 minutes are non-blocking pacing cues. Submitted attempt times use the same whole-second stopwatch value and retain the existing Firebase/backup schema. Unsubmitted elapsed time is session-local and resets on full reload or account change.
+
+## Split workspace dashboard
+
+The dashboard prioritizes practice and the complete 13-subject checklist on the left, with the live exam countdown, accuracy and focus tools on the right. Account, sign-in/out, sync and export controls are available from the Account dropdown. Exam date controls are in the countdown card's expandable settings. Detailed performance expands to show the original aggregate statistics, historical performance and complete subject metrics. On narrower screens the rail becomes a responsive row above study actions; non-dashboard pages keep compact exam and focus tools below the main content. No progress schema, Firebase rules, question data or stopwatch logic changed.
