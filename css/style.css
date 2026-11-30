@@ -247,3 +247,27 @@ html:not([data-view="dashboard"]) .exam-settings>summary{text-align:left}
 
 
 .revision-days-row{align-items:flex-end;gap:10px}.revision-days-row input{width:112px}.revision-days-row button{flex:none}
+
+/* Weak-topic recommendations use the existing light/dark palette. */
+.weak-topics{display:grid;gap:12px;padding:16px;min-width:0}
+.weak-head{align-items:flex-start}.weak-head h2{font-size:18px}
+.weak-head select{max-width:180px;font-size:12px;padding:6px 8px}
+.weak-coverage{margin-bottom:8px}
+.weak-topic-list{display:grid;gap:0}
+.weak-topic-row{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.weak-topic-name,.weak-topic-score{display:grid;gap:2px;min-width:0}
+.weak-topic-name strong{font-size:13px;overflow-wrap:anywhere}
+.weak-topic-score{text-align:right;flex:none}
+.weak-topic-score strong{font-size:17px;line-height:1.15;font-variant-numeric:tabular-nums}
+.weak-topic-score [data-level="low"]{color:var(--bad)}.weak-topic-score [data-level="medium"]{color:var(--review)}.weak-topic-score [data-level="high"]{color:var(--good)}
+.weak-meter{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.weak-meter span{display:block;height:100%;border-radius:999px}
+.weak-meter [data-level="low"]{background:var(--bad)}.weak-meter [data-level="medium"]{background:var(--review)}.weak-meter [data-level="high"]{background:var(--good)}
+.weak-evidence{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px;font-size:10px;color:var(--muted);line-height:1.4}
+.weak-actions{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.weak-actions .field{min-width:120px}.weak-actions select{padding:7px;font-size:12px}
+.weak-actions button{flex:1;min-width:180px}
+.weak-empty{display:grid;gap:7px;padding:12px;border:1px dashed var(--line);border-radius:9px}
+.weak-empty button{justify-self:start}
+.weak-method{border-top:1px solid var(--line);padding-top:8px}.weak-method summary{font-size:11px;color:var(--muted)}.weak-method p{margin-top:8px}
+@media(max-width:540px){.weak-topics{padding:12px;gap:9px}.weak-head select{max-width:145px}.weak-actions button{font-size:12px;min-width:160px}}
