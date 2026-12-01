@@ -33,6 +33,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$HOME/.android"
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
           if [ -n "$SIGNING_KEY" ]; then
             printf '%s' "$SIGNING_KEY" | base64 --decode > "$HOME/.android/debug.keystore"
           else
@@ -49,6 +50,17 @@ jobs:
       - name: Public signing fingerprints
         working-directory: android-companion
         run: gradle --no-daemon signingReport
+      - name: Verify signed APK against Firebase
+        if: env.SIGNING_KEY != '' && env.FIREBASE_CONFIG != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=android-companion/app/build/outputs/apk/debug/app-debug.apk
+          report=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$apk")
+          printf '%s\n' "$report"
+          sha1=$(awk '/Signer #1 certificate SHA-1 digest:/ {print $NF}' <<< "$report")
+          test -n "$sha1"
+          jq -e --arg sha "$sha1" 'any(.client[].oauth_client[]?; .client_type == 1 and .android_info.package_name == "com.gatestudylab.companion" and (.android_info.certificate_hash | ascii_downcase) == $sha)' android-companion/app/google-services.json
       - uses: actions/upload-artifact@v4
         with:
           name: gate-study-lab-android-apk
