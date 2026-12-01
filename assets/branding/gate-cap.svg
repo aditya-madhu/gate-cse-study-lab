@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GATE Study Lab graduation cap">
+  <rect width="64" height="64" rx="13" fill="#192335"/>
+  <g fill="none" stroke="#FF727C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 26 32 15 55 26 32 37Z"/>
+    <path d="M18 31v12Q32 53 46 43V31"/>
+    <path d="M55 26v15"/>
+  </g>
+</svg>

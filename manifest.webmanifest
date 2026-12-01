@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "GATE Study Lab",
+  "short_name": "GATE Study Lab",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#192335",
+  "theme_color": "#192335",
+  "icons": [
+    {
+      "src": "assets/branding/gate-cap.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
