@@ -35,7 +35,13 @@ jobs:
           mkdir -p "$HOME/.android"
           echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
           if [ -n "$SIGNING_KEY" ]; then
-            printf '%s' "$SIGNING_KEY" | base64 --decode > "$HOME/.android/debug.keystore"
+            umask 077
+            input=$(mktemp)
+            trap 'rm -f "$input"' EXIT
+            printf '%s' "$SIGNING_KEY" | base64 --decode > "$input"
+            alias=$(keytool -list -v -keystore "$input" -storepass android | awk '/^Alias name: / {sub(/^Alias name: /,""); a=$0} /^Entry type: PrivateKeyEntry/ {print a}')
+            test -n "$alias"
+            keytool -importkeystore -noprompt -srckeystore "$input" -srcstorepass android -srcalias "$alias" -destkeystore "$HOME/.android/debug.keystore" -deststoretype JKS -deststorepass android -destkeypass android -destalias AndroidDebugKey
           else
             echo "::warning::No persistent key; signing certificate may change on next build."
           fi
