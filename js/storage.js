@@ -7,15 +7,20 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pct=(a,b)=>b?100*a/b:0, percent=(a,b)=>pct(a,b).toFixed(2)+'%', uniq=a=>[...new Set(a)];
 const PLAN_FIELDS=[['notes','Notes revise'],['pyq','PYQ'],['test','Test'],['revise2','Revise 2']];
 const EXAM_DATES=['auto','2027-02-06','2027-02-07','2027-02-13','2027-02-14','2027-02-20','2027-02-21'];
-const empty=()=>({version:1,records:{},theme:'light',session:null,milestones:{},examDate:null,dailyGoal:null,revisionDays:null,library:{},mistakes:{},mocks:{}});
+const empty=()=>({version:1,records:{},theme:'light',session:null,milestones:{},examDate:null,dailyGoal:null,revisionDays:null,library:{},mistakes:{},mocks:{},tasks:{}});
 let storageKey=KEY;
 let state=empty(), storageError='', view='dashboard', subjectDetail='', filters={subject:'',topic:'',subtopic:'',status:'all',query:''}, selected=[], showingResult=false, timerStart=Date.now(), activeId='', toastTimer, historyFilter='';
-try{const raw=localStorage.getItem(KEY);if(raw)state=validateState(JSON.parse(raw));else localStorage.setItem(KEY,JSON.stringify(state));}catch(e){storageError='Local storage is unavailable or could not be read. Your session may not persist; export a backup before closing.';}
 const MISTAKE_TYPES=['Concept gap','Calculation error','Forgot formula','Misread question','Time pressure','Guess','Other'];
 const NOTE_TYPES=['Formula','Concept','Shortcut','Mistake','Important fact','Code snippet'];
 const validKey=k=>typeof k==='string'&&/^[A-Za-z0-9_-]{1,180}$/.test(k)&&!['__proto__','constructor','prototype'].includes(k);
 const cleanText=(s,n)=>typeof s==='string'?s.slice(0,n):'';
 function cleanExtras(o,out){
+ for(const [id,v] of Object.entries(o.tasks&&typeof o.tasks==='object'&&!Array.isArray(o.tasks)?o.tasks:{})){
+  if(!validKey(id)||!v||!Number.isFinite(v.updated)||v.updated<0)continue;
+  if(v.deleted===true){out.tasks[id]={updated:v.updated,deleted:true};continue;}
+  if(!subjects.includes(v.subject)||typeof v.title!=='string'||!v.title.trim())continue;
+  out.tasks[id]={subject:v.subject,title:cleanText(v.title.trim(),500),note:cleanText(v.note,12000),done:v.done===true,created:Number.isFinite(v.created)&&v.created>=0?v.created:v.updated,updated:v.updated,deleted:false};
+ }
  for(const [id,v] of Object.entries(o.library||{})){
   if(!validKey(id)||!v||!Number.isFinite(v.updated))continue;
   out.library[id]={updated:v.updated,deleted:!!v.deleted,title:cleanText(v.title,200),subject:subjects.includes(v.subject)?v.subject:'',topic:cleanText(v.topic,200),type:NOTE_TYPES.includes(v.type)?v.type:'Concept',formula:cleanText(v.formula,2000),body:cleanText(v.body,12000),tags:cleanText(v.tags,300),favorite:!!v.favorite,qid:byId.has(v.qid)?v.qid:''};
@@ -32,6 +37,7 @@ function cleanExtras(o,out){
  }
 }
 function validateState(o){if(!o||typeof o!=='object'||!o.records||typeof o.records!=='object'||Array.isArray(o.records))throw Error('Invalid progress data');let out=empty();out.theme=o.theme==='dark'?'dark':'light';out.examDate=EXAM_DATES.includes(o.examDate)?o.examDate:null;out.dailyGoal=Number.isInteger(o.dailyGoal)&&o.dailyGoal>=1&&o.dailyGoal<=690?o.dailyGoal:null;out.revisionDays=Number.isInteger(o.revisionDays)&&o.revisionDays>=0&&o.revisionDays<=365?o.revisionDays:null;for(const s of subjects){const r=o.milestones?.[s];if(r&&typeof r==='object'){const item={};for(const [f] of PLAN_FIELDS)if(typeof r[f]==='boolean')item[f]=r[f];if(Object.keys(item).length)out.milestones[s]=item;}}for(const [id,r] of Object.entries(o.records)){if(!byId.has(id)||!r||typeof r!=='object')continue;let attempts=Array.isArray(r.attempts)?r.attempts:[];let seen=new Set();attempts=attempts.filter(a=>a&&typeof a==='object'&&typeof a.correct==='boolean'&&typeof a.answer==='string'&&Number.isFinite(Date.parse(a.date))&&typeof a.id==='string'&&a.id.length>0&&a.id.length<=180&&!seen.has(a.id)&&(seen.add(a.id),true)).map(a=>({id:a.id,date:a.date,answer:a.answer.slice(0,200),correct:a.correct,seconds:typeof a.seconds==='number'&&Number.isFinite(a.seconds)&&a.seconds>=0?a.seconds:null,marks:typeof a.marks==='number'&&Number.isFinite(a.marks)?a.marks:null,maxMarks:typeof a.maxMarks==='number'&&Number.isFinite(a.maxMarks)?a.maxMarks:null,practiceMarks:!!a.practiceMarks}));out.records[id]={attempts,bookmarked:!!r.bookmarked,review:!!r.review,note:typeof r.note==='string'?r.note.slice(0,50000):''};}if(o.session&&Array.isArray(o.session.ids)){let ids=uniq(o.session.ids.filter(id=>byId.has(id)));if(ids.length)out.session={ids,index:Math.min(Math.max(0,Number.isInteger(o.session.index)?o.session.index:0),ids.length-1),until:!!o.session.until,label:String(o.session.label||'Saved practice').slice(0,100),done:!!o.session.done};}cleanExtras(o,out);return out;}
+try{const raw=localStorage.getItem(KEY);if(raw)state=validateState(JSON.parse(raw));else localStorage.setItem(KEY,JSON.stringify(state));}catch(e){storageError='Local storage is unavailable or could not be read. Your session may not persist; export a backup before closing.';}
 function saveLocal(){try{localStorage.setItem(storageKey,JSON.stringify(state));storageError='';}catch(e){storageError='Progress could not be saved to this browser. Export a JSON backup now to preserve your work.';} $('storageWarning').textContent=storageError;updateSide();}
 function save(){saveLocal();window.GateCloud?.changed();}
 function rec(q){return state.records[typeof q==='string'?q:q.id]||{attempts:[],bookmarked:false,review:false,note:''};}
