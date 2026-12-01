@@ -74,5 +74,6 @@ object WidgetRenderer{
    }
    m.updateAppWidget(ids,v)
   }
+  PremiumWidgetRenderer.updateAll(c,s)
  }
 }

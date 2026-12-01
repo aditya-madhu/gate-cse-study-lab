@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/premium_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/premium_green" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/premium_title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="Preparation forecast" android:textStyle="bold" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" android:textColor="#F1FFF8"/>
+        <TextView android:id="@+id/premium_settings" android:layout_width="36dp" android:layout_height="32dp" android:gravity="center" android:text="⚙" android:textSize="18sp"
+            android:contentDescription="Widget settings" android:textColor="#90E0B3"/>
+        <TextView android:id="@+id/premium_refresh" android:layout_width="36dp" android:layout_height="32dp" android:gravity="center" android:text="↻" android:textSize="20sp"
+            android:contentDescription="Refresh progress" android:textColor="#90E0B3"/>
+    </LinearLayout>
+    <ImageView android:id="@+id/premium_chart" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:scaleType="fitCenter" android:contentDescription="Preparation forecast details"/>
+    <TextView android:id="@+id/premium_stamp" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Tap to open • Sync required" android:textSize="10sp" android:maxLines="1" android:ellipsize="end" android:textColor="#B6D6C5"/>
+</LinearLayout>

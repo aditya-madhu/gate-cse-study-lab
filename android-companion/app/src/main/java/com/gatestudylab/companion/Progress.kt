@@ -1,8 +1,8 @@
 package com.gatestudylab.companion
 import java.time.*
 import kotlin.math.ceil
-data class Question(val id:String,val subject:String)
-data class Attempt(val qid:String,val id:String,val at:Instant,val correct:Boolean)
+data class Question(val id:String,val subject:String,val topic:String = "General")
+data class Attempt(val qid:String,val id:String,val at:Instant,val correct:Boolean,val seconds:Double? = null)
 data class SubjectProgress(val subject:String,val total:Int,val attempted:Int,val correct:Int)
 data class Progress(val total:Int,val attempted:Int,val correct:Int,val todayNew:Int,val todayUnique:Int,val streak:Int,val daysLeft:Long,val hoursLeft:Long,val goal:Int,val subjects:List<SubjectProgress>,val date:LocalDate){
  val remaining get()=total-attempted

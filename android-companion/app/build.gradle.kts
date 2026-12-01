@@ -3,7 +3,7 @@ if(file("google-services.json").exists()) apply(plugin="com.google.gms.google-se
 android {
  namespace="com.gatestudylab.companion"
  compileSdk=35
- defaultConfig { applicationId="com.gatestudylab.companion"; minSdk=26; targetSdk=34; versionCode=1; versionName="1.0" }
+ defaultConfig { applicationId="com.gatestudylab.companion"; minSdk=26; targetSdk=34; versionCode=2; versionName="1.1" }
  compileOptions { sourceCompatibility=JavaVersion.VERSION_17; targetCompatibility=JavaVersion.VERSION_17 }
  kotlinOptions { jvmTarget="17" }
 }

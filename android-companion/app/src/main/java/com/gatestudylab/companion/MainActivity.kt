@@ -58,9 +58,9 @@ class MainActivity:ComponentActivity(){
    button("Sign out and clear cache"){Repository.signOut(this);WidgetRefresh.cancel(this);WidgetRenderer.updateAll(this);message="Signed out. Cached progress cleared.";render();lifecycleScope.launch{try{CredentialManager.create(this@MainActivity).clearCredentialState(ClearCredentialStateRequest())}catch(_:Exception){}}}
   }
   text("Home-screen widgets",20f,R.color.ink,true)
-  text("Long-press home screen → Widgets → GATE Study Lab. Add dashboard, daily goal, countdown or subjects. Resize to fit. Tap to open this app; ↻ refreshes.")
+  text("Long-press home screen → Widgets → GATE Study Lab. Choose any of the 16 widgets, including 12 premium designs. Resize in the launcher. Premium widgets open interactive charts when tapped. Use the gear to change the theme and accent; ↻ refreshes.")
   button("Continue studying on website"){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(website)))}
-  text("Sync is best-effort every 15 minutes. Offline data may be stale. Theme follows Android system settings.",12f,R.color.muted)
+  text("Sync is best-effort every 15 minutes. Offline data may be stale. Original widgets follow the Android system theme. Customize each premium widget from its gear.",12f,R.color.muted)
  }
  private fun refresh(full:Boolean){
   if(busy)return;busy=true;message="Synchronizing…";render()
