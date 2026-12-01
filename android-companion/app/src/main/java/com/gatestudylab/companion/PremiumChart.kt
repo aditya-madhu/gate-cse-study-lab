@@ -188,7 +188,7 @@ object PremiumChart {
             } else {
                 text("$active",4f,h*.36f,(h*.32f).coerceIn(28f,52f),colors.accent,true,150f)
                 text("active days",4f,h*.53f,18f,colors.ink,true,150f)
-                text("Last $range days",4f,h*.72f,16f,colors.muted,150f)
+                text("Last $range days",4f,h*.72f,16f,colors.muted,false,150f)
             }
             val labels = listOf("M","T","W","T","F","S","S")
             labels.forEachIndexed { i,d -> text(d,x-15f,top+i*step+size*.80f, minOf(step*.72f,13f),colors.muted) }
