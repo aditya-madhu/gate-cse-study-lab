@@ -2,7 +2,7 @@
 (async()=>{
   const app=document.getElementById('app');
   const scripts=['data-loader','storage','dashboard','quiz','history-settings','study-tools','study-plan','focus-mode','daily-activity','weak-topics','calculator','advanced-study','mock-tests','navigation'];
-  function load(name){return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=`js/${name}.js?v=fullscreen16`;script.onload=resolve;script.onerror=()=>reject(new Error(`Failed to load ${name}.js`));document.head.appendChild(script);});}
+  function load(name){return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=`js/${name}.js?v=revision17`;script.onload=resolve;script.onerror=()=>reject(new Error(`Failed to load ${name}.js`));document.head.appendChild(script);});}
   const nav=document.querySelectorAll('#nav button, #themeBtn, #quickBackup');nav.forEach(b=>b.disabled=true);
   app.innerHTML='<section class="panel"><h2>Loading Study Lab…</h2><p class="muted">Preparing the 690-question index.</p></section>';
   try{
