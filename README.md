@@ -1,136 +1,413 @@
+<div align="center">
+
+<img src="assets/branding/gate-cap.svg" alt="GATE Study Lab graduation cap logo" width="88">
+
 # GATE CSE Study Lab
 
-An interactive, dependency-free static practice website containing the same 690 selected PYQs from the 13 existing study guides. No additional questions or newly written solutions are included in this migration.
+### Prepare. Practise. Perform.
 
-## Features
+A personal GATE CSE preparation workspace — combining curated previous-year questions, intelligent revision, daily performance analytics, study planning and native Android home-screen widgets.
 
-- MCQ, MSQ and numerical answer checking with instant feedback and explanations.
-- Subject, topic, subtopic and status filters, practice sessions, revision and Practice Until Correct.
-- Separate latest result and full historical attempt log, including marks and approximate elapsed time.
-- Bookmarks, review flags, notes, dark/light theme, and JSON backup/restore.
-- LocalStorage progress with the original storage key, stable question IDs and original backup format.
-- Small question index at startup; subject explanations and individual question images load when needed.
+[![Live website](https://img.shields.io/badge/Live%20website-Open%20Study%20Lab-175DBA?style=for-the-badge)](https://aditya-madhu.github.io/gate-cse-study-lab/)
+[![Android builds](https://img.shields.io/badge/Android-APK%20builds-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/aditya-madhu/gate-cse-study-lab/actions/workflows/android-companion.yml)
 
-## Run locally
+![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?logo=firebase&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=github&logoColor=white)
 
-This version uses separate JSON files and therefore needs an HTTP origin. Do not open `index.html` by double-clicking it. From the project folder, run:
+| Selected PYQs | Subjects | Question images | Android widgets |
+| :---: | :---: | :---: | :---: |
+| **690** | **13** | **737** | **16** |
 
-```sh
+</div>
+
+---
+
+## Overview
+
+GATE CSE Study Lab started as a browser-based PYQ tracker and has grown into an integrated preparation environment. Instead of switching between question PDFs, separate to-do lists, spreadsheets and revision tools, students can practise, review mistakes, plan their study schedule and monitor their progress from one workspace.
+
+The website runs directly in the browser without a web build step. Google sign-in and Firebase synchronize supported study data between devices, while a native Android companion makes key progress metrics available on the home screen.
+
+**[Launch GATE CSE Study Lab →](https://aditya-madhu.github.io/gate-cse-study-lab/)**
+
+## Contents
+
+- [Study workflow](#study-workflow)
+- [Feature overview](#feature-overview)
+- [Question collection](#question-collection)
+- [Accuracy insights](#accuracy-insights)
+- [Revision and study planning](#revision-and-study-planning)
+- [Focus and examination tools](#focus-and-examination-tools)
+- [Android companion](#android-companion)
+- [Architecture and synchronization](#architecture-and-synchronization)
+- [Getting started](#getting-started)
+- [Project structure](#project-structure)
+- [Verification and limitations](#verification-and-limitations)
+
+## Study workflow
+
+```mermaid
+flowchart LR
+    A["Plan study"] --> B["Practise PYQs"]
+    B --> C["Submit & review"]
+    C --> D["Track accuracy"]
+    D --> E["Identify weak topics"]
+    E --> F["Targeted revision"]
+    F --> B
+    C --> G["Notes & mistakes"]
+    G --> A
+```
+
+## Feature overview
+
+| Workspace | What it offers |
+| --- | --- |
+| Dashboard | Preparation coverage, latest-answer accuracy, countdown, subject milestones and daily activity |
+| Practice | Subject/topic/subtopic filtering, MCQ/MSQ/NAT answer checking, feedback, stopwatch and saved sessions |
+| Tasks | User-created subject-wise checklists, optional important points, editing and completion tracking |
+| Accuracy insights | Historical daily trends, weighted rolling accuracy, calendar heatmap and subject comparison |
+| Preparation forecast | Compare current first-time practice pace against the exam target and revision buffer |
+| Revision | Historical mistakes, current incorrect questions, bookmarks, review flags and combined revision |
+| Weak topics | Adaptive topic ranking using errors, repeated mistakes and elapsed time |
+| Mistake notebook | Classify individual incorrect attempts and practise related questions |
+| Bookmarks | Subject- and topic-based saved-question revision |
+| Mock tests | Timed full and sectional simulations with separate results and official demo links |
+| GATE calculator | Original TCS iON calculator access and a local scientific fallback |
+| Subjects | Syllabus breakdown and subject-level progress |
+| Formula & notes | Personal searchable revision notebook with formulas, tags and linked questions |
+| Attempt history | Complete submission history, results and recorded practice times |
+| Backup & settings | JSON export/restore, revision-buffer settings, theme and focus controls |
+
+The interface supports both light and dark themes, responsive layouts, collapsible navigation and a consistent graduation-cap brand icon.
+
+## Question collection
+
+The question bank preserves the original 13 study guides, including source answer keys, diagrams and question IDs.
+
+| Subject | Questions | Distribution |
+| --- | ---: | --- |
+| Theory of Computation | 50 | ▰▰▰▰▰ |
+| Algorithms | 50 | ▰▰▰▰▰ |
+| Compiler Design | 50 | ▰▰▰▰▰ |
+| Data Structures | 50 | ▰▰▰▰▰ |
+| C Programming | 50 | ▰▰▰▰▰ |
+| Computer Organization & Architecture | 50 | ▰▰▰▰▰ |
+| Computer Networks | 50 | ▰▰▰▰▰ |
+| Database Management Systems | 50 | ▰▰▰▰▰ |
+| Digital Logic | 50 | ▰▰▰▰▰ |
+| Operating Systems | 50 | ▰▰▰▰▰ |
+| Discrete Mathematics | 80 | ▰▰▰▰▰▰▰▰ |
+| Engineering Mathematics | 60 | ▰▰▰▰▰▰ |
+| General Aptitude | 50 | ▰▰▰▰▰ |
+| **Total** | **690** | |
+
+*Each block represents ten questions. Counts are derived from the repository's question index.*
+
+### Question formats
+
+```mermaid
+pie showData
+    title Question bank by format
+    "MCQ — Single correct" : 356
+    "NAT — Numerical answer" : 215
+    "MSQ — Multiple correct" : 119
+```
+
+| Learning resource | Count |
+| --- | ---: |
+| Worked explanations | 210 |
+| Concept-based explanations | 480 |
+| GATE Overflow discussion links | 690 |
+| Original question images | 737 |
+
+Question metadata loads at startup; subject explanations and question images load as needed. GATE Overflow discussions provide access to external solutions and community explanations.
+
+## Accuracy insights
+
+Open **Workspace → Accuracy insights** to see whether answer accuracy is improving over time. Analytics are derived from historical submitted answers, not from manually entered scores.
+
+### Daily and rolling accuracy
+
+Daily accuracy measures correct submissions on a particular day:
+
+```text
+Daily accuracy (%) = Correct submissions on that day / Total submissions on that day × 100
+```
+
+The seven-day rolling measure uses the total correct submissions divided by the total submissions across the trailing seven calendar days. It is weighted by question volume rather than averaging seven percentages equally.
+
+```mermaid
+xychart-beta
+    title "Illustrative daily accuracy trend"
+    x-axis ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"]
+    y-axis "Accuracy (%)" 0 --> 100
+    line [55, 65, 75, 60, 80, 85, 85]
+    line [55, 60, 65, 63.75, 67, 70, 72.14]
+```
+
+*Illustrative data only: 20 submissions per day, no earlier attempts. The first line represents daily accuracy; the second represents the trailing weighted trend. The application displays the actual user's results.*
+
+| Analytics tool | Purpose |
+| --- | --- |
+| Daily line chart | Observe day-to-day performance |
+| Rolling accuracy | Smooth short-term fluctuations |
+| Correct/incorrect stacked bars | Compare accuracy with submission volume |
+| Calendar heatmap | Spot strong, weak and inactive days |
+| Subject comparison | Identify weaker subjects |
+| Highest and lowest daily accuracy | Review performance extremes |
+| Week-over-week comparison | Compare weighted accuracy in adjacent seven-day windows |
+| Daily history | Inspect exact submissions, unique questions, correct/incorrect counts and accuracy |
+
+### Counting methods
+
+| Mode | Definition |
+| --- | --- |
+| All attempts | Every submitted answer, including retries |
+| First-ever attempt | Earliest historical submission for each question |
+| First attempt each day | Earliest submission for each question on each IST calendar day |
+
+Select all subjects or one subject, and choose the last 7, 30 or 90 days, all time or a custom date range. Click chart points and heatmap cells for daily details.
+
+Days without submissions show no accuracy, rather than an artificial 0%. Correcting an old question does not rewrite the result of a historical submission. All day boundaries use Indian Standard Time (UTC+05:30). Mock results are maintained separately from ordinary practice history.
+
+## Revision and study planning
+
+### Targeted revision
+
+| Revision option | Questions included |
+| --- | --- |
+| Previously incorrect | Questions answered incorrectly at least once |
+| Never attempted | Questions with no submissions |
+| Bookmarks | Questions manually saved |
+| Marked for review | Questions manually flagged |
+| Correctly solved | Questions with a correct latest result |
+| Repeatedly wrong | Questions with at least two incorrect submissions |
+| Practice Until Correct | Current incorrect questions until answered correctly |
+| Combined revision | Current incorrect **or** bookmarked **or** marked for review, without duplicates |
+
+Apply the subject filter to narrow any revision scope. Full attempt history is preserved when a later answer is correct.
+
+### Subject-wise tasks
+
+- Start with an empty checklist — no automatically generated tasks or notes.
+- View all subjects by default, or filter to a specific subject.
+- Create, edit, complete, reopen and delete study tasks.
+- Attach optional important points, reminders and formulas.
+- Keep total, completed and pending counts; synchronize supported task data through Firebase.
+
+### Adaptive weak topics and mistake notebook
+
+Weak-topic ranking combines latest-answer error rate (65%), repeated errors (20%) and slow latest answers (15%), with small-sample adjustment. The app prioritizes practice candidates within weak topics instead of adding unrelated filler.
+
+Classify mistakes into concept gaps, calculation errors, forgotten formulas, misread questions, time pressure, guesses and other reasons. Use the formula/notes library to store personalized concepts, shortcuts, plain-text formulas and linked questions.
+
+### Exam countdown and daily goal
+
+Choose your exam target date and set the number of days to reserve for revision. The initial countdown target is 6 February 2027, not a confirmed personal CSE examination slot.
+
+```text
+Automatic daily target = ceil(Remaining unattempted PYQs / max(1, Days left − Revision days))
+```
+
+The target becomes zero at the exam target date or when all questions have been attempted. The revision buffer defaults to 20 days. The daily goal counts first-ever attempted questions, so retries do not reduce the remaining bank.
+
+Track four manual study milestones for each subject: Notes revise, PYQ, Test and Revise 2.
+
+## Focus and examination tools
+
+| Tool | Description |
+| --- | --- |
+| Focus Mode | Configurable departure reminders, optional notifications, local daily distraction counts |
+| Strict fullscreen | Optional fullscreen during practice and local mocks, with motivational reminders on unexpected exit |
+| Smart study exceptions | Intentional study links such as ChatGPT, GATE Overflow and calculator can be exempted |
+| Question stopwatch | Starts with a question, pauses when leaving practice or hiding the tab, freezes on submission |
+| Pacing cues | Amber after 2 minutes, red after 3 minutes; no forced time limit |
+| Contextual ChatGPT help | Generates a question-specific prompt and opens ChatGPT; no API key or embedded chat |
+| Local mock tests | 65-question, 180-minute full simulations and configurable sectional practice from mark-tagged PYQs |
+| Official mock links | Access official CS mock demonstrations externally |
+| Scientific calculator | TCS iON original calculator link and local fallback with trigonometry, logarithms, powers and memory |
+
+Focus statistics remain browser-local. Browser restrictions can affect fullscreen and notifications; the app cannot prevent a user leaving the tab. The ChatGPT helper shares question context, not the user's personal attempt history or notes.
+
+## Android companion
+
+A native Kotlin application for Android 8.0 and later, using RemoteViews rather than a website wrapper. Sign in with the same Google account used on the website to display synchronized progress.
+
+### 16 home-screen widgets
+
+| Original widgets | Premium widgets |
+| --- | --- |
+| Dashboard | Exam countdown |
+| Daily progress | Today's goal |
+| Countdown | Subject mastery |
+| Subject progress | Study activity |
+| | Syllabus progress |
+| | Weekly performance |
+| | Daily focus |
+| | Preparation forecast |
+| | Study dashboard |
+| | Daily study planner |
+| | Exam readiness |
+| | Study calendar |
+
+Premium widgets include resizable layouts, per-widget theme and accent choices, chart detail views and configurable activity history. Background refresh is requested every 15 minutes through WorkManager; actual timing depends on Android, network and battery policies. Offline summaries may be stale.
+
+**Get the APK:** open the [Android companion build workflow](https://github.com/aditya-madhu/gate-cse-study-lab/actions/workflows/android-companion.yml), choose an appropriate successful run, and download its `gate-study-lab-android-apk` artifact if available. Extract the APK and install only a trusted build.
+
+A configured build requires the correct Firebase Android client, signing fingerprints and persistent signing key. A build without these secrets may be setup-only. The app reads the existing progress collection; it does not write study progress back to Firestore. This companion focuses on progress monitoring, not the full web practice interface.
+
+See the [Android companion guide](android-companion/README.md) for Firebase setup, APK installation, widget customization and local development.
+
+## Architecture and synchronization
+
+```mermaid
+flowchart TB
+    subgraph WEB["Web application — GitHub Pages"]
+        UI["HTML / CSS / JavaScript"]
+        Bank["JSON question bank + WebP images"]
+        Analytics["Revision, planning & analytics"]
+        Local["LocalStorage + pending outbox"]
+        UI --> Bank
+        UI --> Analytics
+        Analytics --> Local
+    end
+    Auth["Google authentication"]
+    Cloud[("Cloud Firestore\nusers / UID / progress")]
+    Android["Native Android companion"]
+    Widgets["16 home-screen widgets"]
+    UI --> Auth
+    Auth --> Cloud
+    Local <-->|"Account-scoped sync"| Cloud
+    Android --> Auth
+    Cloud -->|"Read-only summaries"| Android
+    Android --> Widgets
+```
+
+### Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| Web frontend | HTML5, CSS3, vanilla JavaScript |
+| Visualization | Local SVG charts, progress indicators, calendar heatmaps |
+| Content | JSON question metadata, subject resources, WebP images |
+| Browser persistence | LocalStorage and JSON backups |
+| Authentication | Firebase Authentication, Google sign-in |
+| Cloud database | Cloud Firestore |
+| Hosting | GitHub Pages |
+| Android | Kotlin, Android RemoteViews, Credential Manager |
+| Background refresh | Android WorkManager |
+| Android build | Gradle, JDK 17, Android SDK 35, GitHub Actions |
+
+### Data and privacy
+
+- Guest data remains separate from signed-in account data. Import guest progress explicitly when prompted.
+- Firestore rules restrict progress access to the authenticated owner's UID.
+- Each historical attempt has its own ID. Notes, flags, tasks and other supported records synchronize independently.
+- Pending writes remain locally queued when offline and retry when connectivity returns, provided local storage is intact.
+- Analytics are calculated from existing attempt data; no extra cloud analytics collection is required.
+- Export regular JSON backups. In guest mode restore replaces local data; signed-in restore merges historical attempts and supported records. Do not commit personal backups, signing keys or private credentials.
+- Concurrent edits can conflict. Browser-local focus preferences and statistics are not synchronized.
+
+See [Firebase setup](FIREBASE_SETUP.md) and [Firestore security rules](firestore.rules).
+
+## Getting started
+
+### Use online
+
+1. Open the [live Study Lab](https://aditya-madhu.github.io/gate-cse-study-lab/).
+2. Sign in with Google if you want supported data synchronized across devices, or continue as a guest.
+3. Select **Practice** to start a subject-wise session.
+4. Use **Tasks**, **Revision** and **Accuracy insights** to plan and evaluate your progress.
+5. Export a JSON backup from **Backup & settings** periodically.
+
+### Run locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/aditya-madhu/gate-cse-study-lab.git
+cd gate-cse-study-lab
 python -m http.server 8000
 ```
 
-On Windows, use `py -m http.server 8000` if that is how Python is installed. Visit <http://localhost:8000/>. No package installation or build step is required. Keep the original standalone HTML for fully offline, double-click use.
+Open [http://localhost:8000/](http://localhost:8000/). On Windows, use `py -m http.server 8000` if needed. No npm installation or web compilation is required.
 
-## Deploy on GitHub Pages
+Do not open `index.html` directly as a local file: the application fetches separate JSON resources. For cloud sign-in from a new origin, configure authorized domains and the appropriate Firebase project.
 
-1. Create an empty repository named `gate-cse-study-lab` on GitHub. Use a public repository if your plan requires it for Pages, and only publish material you have permission to redistribute.
-2. Extract the ZIP and open a terminal inside the folder containing `index.html` (not its parent).
-3. Run the commands below, replacing `YOUR_USERNAME` with your GitHub username. If Git prompts for credentials, authenticate through GitHub or Git Credential Manager.
+### Deploy a fork
 
-```sh
-git init
-git add .
-git commit -m "Deploy GATE CSE Study Lab"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/gate-cse-study-lab.git
-git push -u origin main
-```
+Enable GitHub Pages in **Settings → Pages**, select your deployment branch and root directory, and configure Firebase Authentication and Firestore for the intended project/domain. The repository uses relative resource paths and includes `.nojekyll`.
 
-4. In the repository, go to **Settings → Pages**. Select **Deploy from a branch**, branch **main**, folder **/ (root)**, and save.
-5. After the deployment succeeds, open `https://YOUR_USERNAME.github.io/gate-cse-study-lab/` (or the URL shown in Pages settings).
-
-Use Git or GitHub Desktop rather than individually uploading the hundreds of question images through the website. The `.nojekyll` file enables direct static serving. All runtime resource paths are relative, so a repository subpath works without configuration.
-
-## Migrate existing progress
-
-1. Open the original standalone Study Lab in the browser where you have solved questions.
-2. Go to **Backup & settings → Export progress JSON**.
-3. Open the hosted Study Lab, then choose **Restore progress JSON** and select the exported file.
-4. Confirm that attempts, notes, bookmarks and review flags are present.
-
-LocalStorage is scoped to the website origin and browser profile; existing local-file progress will not migrate automatically. Restoring replaces current progress, so back up the hosted record first if it already has attempts. No cloud sync or login is implemented. Do not commit personal backup JSON files to the repository.
+After updating the site, check the Pages workflow and hard-refresh the browser (Ctrl+Shift+R on Windows) if old assets appear. Do not clear local storage just to refresh the interface.
 
 ## Project structure
 
 ```text
 gate-cse-study-lab/
 ├── index.html
-├── .nojekyll
-├── .gitignore
-├── README.md
+├── manifest.webmanifest
+├── firestore.rules
+├── FIREBASE_SETUP.md
 ├── css/
-│   └── style.css
+│   ├── style.css
+│   └── accuracy.css
 ├── js/
-│   ├── app.js                 # bootstrap
-│   ├── data-loader.js         # index + lazy subject data
-│   ├── storage.js             # progress, history, scoring statistics
-│   ├── dashboard.js           # dashboard and subject breakdown
-│   ├── quiz.js                # filters, quiz, feedback, revision
-│   ├── history-settings.js    # history and backup/restore
-│   └── navigation.js          # event handlers and startup
-├── data/
-│   ├── index.json             # question metadata, answer keys, image paths
-│   └── [13 subject JSON files] # explanations and theory keyed by stable ID
-└── assets/questions/
-    └── [13 subject folders]   # 737 original WebP images
+│   ├── app.js                # Ordered application bootstrap
+│   ├── data-loader.js        # Question index and lazy subject data
+│   ├── storage.js            # State, validation, statistics
+│   ├── dashboard.js          # Main workspace and navigation routing
+│   ├── quiz.js               # Practice, answer checking, revision
+│   ├── tasks.js              # Subject-wise checklists
+│   ├── accuracy-math.js      # Historical analytics calculations
+│   ├── accuracy-charts.js    # Local SVG charts and calendar
+│   ├── accuracy.js           # Accuracy insights interface
+│   ├── daily-activity.js     # Activity and daily goal
+│   ├── weak-topics.js        # Adaptive revision
+│   ├── advanced-study.js     # Forecast, notes and mistakes
+│   ├── study-plan.js         # Exam countdown and milestones
+│   ├── focus-mode.js         # Focus reminders and fullscreen
+│   ├── mock-tests.js         # Timed simulations
+│   ├── calculator.js         # Calculator access and fallback
+│   ├── study-tools.js        # Study interface and ChatGPT helper
+│   ├── history-settings.js   # History, backup and preferences
+│   ├── cloud-sync.js         # Authentication and synchronization
+│   └── navigation.js
+├── data/                     # Index and 13 subject JSON files
+├── assets/
+│   ├── branding/             # Graduation-cap SVG
+│   └── questions/            # 737 original WebP question images
+├── android-companion/        # Native Android source and tests
+└── .github/workflows/
+    └── android-companion.yml  # APK build and validation
 ```
 
-The data index contains all question metadata for global progress and filtering. Subject explanations load the first time a question from that subject is opened, and images are requested as the question is displayed. The hosted version needs network access to retrieve uncached files; it is not a service-worker offline app.
+## Verification and limitations
 
-## Verification and content limitations
+- Repository counts: 690 question records, 737 unique image references, 13 subjects, 690 discussion URLs and 16 Android widgets.
+- Accuracy calculations have been checked for IST day boundaries, duplicate submissions, chronological first attempts, filtering, weighted rolling windows, invalid ranges and inactive days.
+- The Android workflow runs unit tests and builds a debug APK; real-device Google sign-in, widgets and background refresh should be verified on the intended device.
+- The original source answer keys and explanations are retained; they have not all been independently re-solved or verified. Discussion links were matched to source annotations, not individually live-tested.
+- The web version needs a connection for uncached content, external resources and first-time sign-in. It is not a fully offline service-worker application.
+- The calculator fallback is a practice simulator, not a guaranteed exact replica of the official exam calculator.
+- Question data and answers are client-side. Mock tests are self-study simulations, not a secure or proctored exam system.
+- SVG browser and shortcut icon support varies by platform. This is an independent study project, not an official GATE examination service.
 
-All 690 reconstructed data records and 737 image byte streams were compared to the original standalone HTML. They match exactly. JavaScript syntax was checked. Browser tests with simulated HTTP asset delivery and LocalStorage passed lazy loading, all subject data loads, answer-key self-checks, repeat attempts, flags and notes, Practice Until Correct, history preservation and JSON export/restore. The sandbox blocked direct HTTP browser navigation, so a live GitHub Pages deployment and real-origin persistence were not tested here.
+## Acknowledgements
 
-This project preserves the original collection: 210 worked PYQ explanations and 480 concept-based explanations with discussion links where available. Source answer keys were retained and not independently mathematically reverified. The question data and answers are downloadable client-side; this is a self-study tool, not a secure exam platform. Check the rights and redistribution terms for the original source material before making the repository public.
+The learning collection preserves the original study-guide materials and links to [GATE Overflow](https://gateoverflow.in/) for community discussion. Official exam information and mock demonstrations are linked through the [GATE 2027 website](https://gate2027.iitm.ac.in/).
 
-## GATE Overflow discussion links update
+Respect the rights and redistribution terms of all source question materials before redistributing or publishing a copy.
 
-All 690 question records now contain a direct discussion URL verified against the hyperlink in the corresponding source PDF question header. The 150 missing URLs in TOC, Algorithms and Compiler Design were recovered; the other 540 were retained. Each question shows an **Open solution on GATE Overflow** link before answering and in the feedback section, opening a separate browser tab. Internet is required for external discussions. Links were matched to the source annotations, not live-tested against the external website. IDs, answers, solutions, question images and progress storage remain unchanged.
+---
 
-## Firebase cloud synchronization
+<div align="center">
 
-See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for setup, migration, testing, and limitations. The Firebase edition retains all original question data and links.
+**Make every study session count.**
 
-## Study workspace improvements
+[Open Study Lab](https://aditya-madhu.github.io/gate-cse-study-lab/) · [Android companion](android-companion/README.md) · [Report an issue](https://github.com/aditya-madhu/gate-cse-study-lab/issues)
 
-Use **Hide sidebar** in the header and **Hide navigator** during practice for a wider question view. These layout preferences are saved on the device. The **Bookmarks** page groups existing saved questions by subject and supports topic filtering and starting a practice session. The small **ChatGPT** button opens a contextual help panel. It prepares the public question image URLs, GATE Overflow URL, answer key and available solution/theory; it does not send personal notes, account details or attempts. Open ChatGPT launches a separate window/tab with best-effort prompt prefill and clipboard fallback; an embedded live chat would require a secure backend and separate integration. Image links may require manual attachment if ChatGPT cannot retrieve them. No API key or paid API is used.
-
-## GATE 2027 preparation plan
-
-The countdown below cloud status initially targets 6 February 2027 (the earliest announced GATE examination date, not a confirmed CS date), at midnight IST. Select your own date from the six announced examination days when known. The four manual subject milestones (Notes revise, PYQ, Test, Revise 2) and selected exam date are saved locally, included in JSON backups, and synced individually to the signed-in account. Older backups lacking milestone fields do not overwrite existing cloud milestones. No question IDs or answer data are changed.
-
-## Focus Mode
-
-Focus Mode defaults to on; switch it off in the header or Focus settings. When the page becomes hidden for at least two seconds and is then visible again, it displays a dismissible motivational reminder with the current exam countdown, time away and daily departure count. Daily counts reset at midnight IST and stay local to this browser; only completed absences are counted. Intentional ChatGPT, GATE Overflow, question image and Google sign-in exits have a one-use exemption for a visibility change within 12 seconds. This cannot identify the destination tab or detect subsequent tab changes while the study page remains hidden. Optional notification permission is requested only by explicit user action; after five seconds away, a notification is attempted on supporting desktop browsers. Mobile browsers and OS restrictions may prevent background notifications. No service worker, tracking service, extra Firebase permissions or cloud records are used for focus statistics. The popup does not block switching tabs, and can always be disabled or dismissed. Preview and reset counters from Focus settings.
-
-## Question stopwatch
-
-The sticky practice toolbar shows an automatic stopwatch for each new question. It begins at 00:00 when the question is rendered, keeps running through bookmark/review edits, pauses when the tab is hidden or another Study Lab view is opened, and freezes on answer submission. Each new question, navigator jump to a different question, and retry resets it. Amber after 2 minutes and red after 3 minutes are non-blocking pacing cues. Submitted attempt times use the same whole-second stopwatch value and retain the existing Firebase/backup schema. Unsubmitted elapsed time is session-local and resets on full reload or account change.
-
-## Split workspace dashboard
-
-The dashboard prioritizes practice and the complete 13-subject checklist on the left, with the live exam countdown, accuracy and focus tools on the right. Account, sign-in/out, sync and export controls are available from the Account dropdown. Exam date controls are in the countdown card's expandable settings. Detailed performance expands to show the original aggregate statistics, historical performance and complete subject metrics. On narrower screens the rail becomes a responsive row above study actions; non-dashboard pages keep compact exam and focus tools below the main content. No progress schema, Firebase rules, question data or stopwatch logic changed.
-
-## Daily question activity
-
-The dashboard includes a daily goal ring, chronological bar chart and period metrics based on the existing saved attempt history, grouped by Indian Standard Time. Choose Today, last 7/30/90 days or all time, filter by subject and switch between daily unique questions (last result per day) and all submitted attempts. The automatic daily goal is ceil(unattempted questions / (whole days left − x)), based on the selected exam date and all subjects. Revision days (x) default to 20 and can be adjusted from 0–365 in Backup & settings → Daily target settings. The formula preview is shown only in settings; the dashboard retains the goal ring and activity chart. The revision-days preference is included in backups and synchronized through the existing Firebase progress collection; older backups without the preference do not overwrite it. When the revision window is reached and questions remain, the denominator is clamped to one for a catch-up target; after the exam target date, the goal is zero. The ring counts questions first attempted today, not retries, independent of the chart filters. The goal is derived from existing synchronized records and exam date; legacy manual goals are ignored, not deleted. No separate activity records or new rules are required. Zero-activity days are included in period averages. Study streak counts consecutive active dates through today or yesterday if today has no activity. Existing history remains unchanged.
-
-## Weak topic identification
-
-The dashboard ranks topics within each subject using latest-answer error rate (65%), the share of distinct attempted questions with two or more incorrect attempts (20%), and the share of latest timed answers taking at least 180 seconds (15%). Scores are multiplied by n/(n+2) to temper small samples, where n is distinct attempted questions. Fewer than three questions is labeled an early signal; topics with no attempts remain unassessed. Missing times do not count as slow. The five highest-ranked topics are shown with accuracy, attempt coverage, repeated mistakes and mean latest recorded time. Filter by subject and select 5, 10, 15, 20 or 30 questions (default 15). Practice weakest topics starts an ordinary saved practice session of up to the chosen size, prioritizing currently incorrect, then unattempted, then slow/repeatedly missed or review-marked correct questions within those topics. No duplicate questions or unrelated filler are added. The existing replacement confirmation protects active sessions. Analysis is derived from synchronized attempt records; no new cloud collection or permission is required. No existing history is changed.
-
-## Extended study workspace
-
-Categorized sidebar pages separate forecast, weak topics, formula/notes, mistake notebook, mock tests and calculator from the dashboard. The forecast uses first-ever question attempts over a 7/14/30-day window and the existing exam date/revision buffer. Notes support titles, subject/topic, types, tags, favourites, plain-text formulas/LaTeX source, explanation, editing, deletion and linked questions; formula source is preserved as text (no rich equation renderer or image upload in this initial version). Mistake categories are attached to individual incorrect attempts, and filtered practice uses the existing session system. Notebook records, mistake classifications and mock drafts/results use individual records in the existing private Firebase progress collection and are included in JSON backups. Note deletion uses a tombstone; conflict resolution uses the latest client update timestamp. Full simulations use 65 source-mark-tagged PYQs (30 one-mark and 35 two-mark, including 15 GA marks), 180 minutes and existing MCQ/MSQ/NAT scoring. Sectional mocks select 10/20/30 tagged questions, subject to availability. Mock results remain separate from normal progress, countdowns use wall-clock time, and solutions are shown only after submission in the UI; the client-side bank is not a secure proctored exam. The scientific calculator supports expression parsing without eval, degrees/radians, trig, logs, powers, roots, factorials and memory; it is a practice simulator, not an exact official calculator replica. No new Firestore rules or paid service are required under the existing per-user progress rules.
-
-## Original TCS iON calculator and official GATE 2027 mock links
-
-The GATE calculator sidebar page and existing calculator buttons in practice and timed mock sessions offer the original TCS iON scientific calculator at https://www.tcsion.com/OnlineAssessment/ScientificCalculator/Calculator.html. It opens in a compact popup (browser-dependent) with a direct new-tab link and the local scientific calculator as a fallback. Third-party iframe permissions could not be verified, so no embedding or copying of the TCS implementation is attempted. The built-in calculator works without network access once Study Lab is loaded. The Focus Mode smart exceptions recognize intentional openings of the exact calculator URL and official mock directory, without inspecting other tabs. The Mock Tests page links to the CS-1 and CS-2 rows on https://gate2027.iitm.ac.in/mock_test_links using browser text fragments; choose the corresponding Click here link on that page. Individual destination URLs could not be retrieved and have not been guessed. Official demos are external and unscored; existing local simulations and Firebase progress are unchanged.
-
-## Strict fullscreen Focus Mode
-
-By default, starting or resuming a regular practice session or local timed mock requests native browser fullscreen on the initiating click. Returning to setup, navigating away, finishing a session or disabling Focus Mode exits app-owned fullscreen quietly. Esc or unexpected fullscreen exits during active study show the existing motivational countdown dialog; fullscreen and visibility events are coalesced into one reminder. After an intentional external study link, the user may click Enter fullscreen to resume; browsers cannot be forced to re-enter automatically. ChatGPT, GATE Overflow and TCS calculator exceptions are separately configurable under Focus settings, in addition to the master smart exceptions, tab reminder, fullscreen exit reminder, automatic practice/mock fullscreen and notifications. Exceptions are best-effort, one intentional departure with a short event-order grace window, not monitoring other tabs. Focus settings/counters stay device-local; practice attempts and mock timers retain their existing behaviour and Firebase schema. Unsupported or declined fullscreen leaves practice usable. No keyboard trapping or prevention of browser exit is attempted.
-
-## Subject-wise Tasks
-
-Open **Workspace → Tasks**. No tasks or important points are preloaded. The default view shows all manually added tasks grouped by subject; filter to one of the 13 subjects and add a task with optional important points. Check off completed tasks, edit them or delete them. Tasks are saved locally and synchronize under the signed-in account's existing `users/{uid}/progress/tasks_<id>` documents (kind `tasks`, document ID prefix `tasks_`). Deleted tasks retain a small timestamped tombstone so old backups do not resurrect them. JSON backups include tasks; signed-in restore merges them by ID and most recent edit timestamp, while guest restore replaces local data. Older backups without tasks are supported. No existing question data, Firebase rules or Android files are changed.
+</div>
