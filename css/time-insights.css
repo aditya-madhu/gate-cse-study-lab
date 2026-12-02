@@ -1,0 +1,8 @@
+
+/* Time Insights: matching stopwatch pace bands. */
+.ti-fast{fill:var(--good);background:var(--good)}
+.ti-medium{fill:#d9a33f;background:#d9a33f}
+.ti-slow{fill:var(--bad);background:var(--bad)}
+.ti-subject-bar{background:var(--brand)}
+.ti-page .ai-day:hover .ti-cell,.ti-page .ai-day:focus .ti-cell,.ti-page .ai-day.selected .ti-cell{stroke:var(--ink);stroke-width:2}
+.ti-page .ai-stats .stat strong{font-size:clamp(18px,2.6vw,26px)}
