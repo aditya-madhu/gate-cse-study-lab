@@ -41,7 +41,7 @@ function answerControls(q){let a=latest(q),opts=['A','B','C','D'];if(q.kind==='N
 function bindAnswer(q){document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{let o=b.dataset.choice;if(q.kind==='MCQ')submit(q,o);else{selected=selected.includes(o)?selected.filter(x=>x!==o):[...selected,o];$('answerArea').innerHTML=answerControls(q);bindAnswer(q);}});if($('nat')&&!showingResult){$('nat').oninput=e=>{selected=[e.target.value];};$('nat').onkeydown=e=>{if(e.key==='Enter')$('submitAnswer').click();};}if($('submitAnswer'))$('submitAnswer').onclick=()=>{if(q.kind==='NAT'){let str=$('nat').value.trim();if(!str||!Number.isFinite(Number(str))||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?$/.test(str)){toast('Enter a valid finite number.');return;}submit(q,str);}else if(selected.length)submit(q,[...selected].sort().join(', '));};}
 function isCorrect(q,answer){if(q.kind!=='NAT')return (answer.match(/\b[A-D]\b/g)||[]).sort().join(',')===answerLetters(q).join(',');let x=Number(answer);if(!Number.isFinite(x))return false;return q.answer.split(';').some(r=>{let v=r.trim().split(':').map(Number);if(v.some(n=>!Number.isFinite(n)))return false;let l=v[0],h=v[1]??l;return x>=Math.min(l,h)-1e-9&&x<=Math.max(l,h)+1e-9;});}
 function submit(q,answer){if(showingResult)return;syncQuestionClock();let ok=isCorrect(q,answer),max=q.marks??1,marks=ok?max:q.kind==='MCQ'?-max/3:0;let entry={id:globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`,date:new Date().toISOString(),answer,correct:ok,seconds:questionSeconds(),marks,maxMarks:max,practiceMarks:q.marks==null};ensure(q).attempts.push(entry);showingResult=true;syncQuestionClock();save();renderQuiz();}
-function resultHtml(q,a){return `<div class="answerbox ${a.correct?'correct':'incorrect'} stack"><div class="between"><h2>${a.correct?'✓ Correct answer!':'✕ Incorrect answer'}</h2><strong>${formatMarks(a.marks)} / ${a.maxMarks} ${a.practiceMarks?'practice points':'marks'}</strong></div><div><b>Your answer:</b> ${esc(a.answer)} &nbsp; · &nbsp; <b>Correct answer:</b> ${esc(q.answer)}</div></div><section class="panel subtle stack"><div class="between"><h2>${q.detailed?'Detailed worked solution':'Concept-based solving guidance'}</h2><span class="tag">${q.detailed?'Worked explanation':'Source limitation'}</span></div>${!q.detailed?'<p class="notice warn">The existing PDF supplies solving guidance, not a full independent derivation for this PYQ. The original discussion link is available below when provided.</p>':''}<div class="solution">${esc(q.solution)}</div>${q.theory?`<details class="subtree" open><summary>Related theory and standard method</summary><div class="solution" style="margin-top:8px">${esc(q.theory)}</div></details>`:''}${discussionLink(q)}</section>${!a.correct?window.GateAdvanced?.mistakeControl(q,a)||'':''}`;}
+function resultHtml(q,a){return `<div class="answerbox ${a.correct?'correct':'incorrect'} stack"><div class="between"><h2>${a.correct?'✓ Correct answer!':'✕ Incorrect answer'}</h2><strong>${formatMarks(a.marks)} / ${a.maxMarks} ${a.practiceMarks?'practice points':'marks'}</strong></div><div><b>Your answer:</b> ${esc(a.answer)} &nbsp; · &nbsp; <b>Correct answer:</b> ${esc(q.answer)}</div></div><section class="panel subtle stack"><div class="between"><h2>${q.detailed?'Detailed worked solution':'Concept-based solving guidance'}</h2><span class="tag">${q.detailed?'Worked explanation':'Source limitation'}</span></div>${!q.detailed?'<p class="notice warn">The existing PDF supplies solving guidance, not a full independent derivation for this PYQ. The original discussion link is available below when provided.</p>':''}${workedExplanation(q)}${q.theory&&!q.theory.startsWith('Original worked solution\n')?`<details class="subtree" ${q.solution.startsWith('Core idea\n')?'':'open'}><summary>Related theory and standard method</summary><div class="solution" style="margin-top:8px">${esc(q.theory)}</div></details>`:''}${discussionLink(q)}</section>${!a.correct?window.GateAdvanced?.mistakeControl(q,a)||'':''}`;}
 function formatMarks(x){return x==null?'—':(x>0?'+':'')+Number(x.toFixed(3));}
 function formatTime(s){if(s==null)return '—';return `${Math.floor(s/60)}m ${s%60}s`;}
 function dateFmt(d){return new Date(d).toLocaleString();}
@@ -65,3 +65,91 @@ document.addEventListener('visibilitychange',updateTimer);
 
 /* Direct source discussion; opening it does not submit an answer or change progress. */
 function discussionLink(q){if(!/^https:\/\/gateoverflow\.in\/\d+\//.test(q.link||''))return '<span class="small muted">Original discussion link unavailable.</span>';return `<a class="discussion-link" href="${esc(q.link)}" target="_blank" rel="noopener noreferrer">Open solution on GATE Overflow ↗</a><span class="tiny muted">Opens the original question discussion in a new tab. Internet required.</span>`;}
+
+
+// Worked solutions use plain text so exports and the existing study tools remain readable.
+// Only the five local sketches below supply markup. All lesson text passes through esc().
+function workedExplanation(q) {
+  if(!q.solution.startsWith('Core idea\n'))return '<div class="solution">'+esc(q.solution)+'</div>';
+  function format(block) {
+    const [heading,...rows]=block.split('\n');
+    if(heading==='Trace table'){
+      const grid=rows.map(row=>row.split(' | '));
+      const head=grid.shift();
+      return '<div class="work-table" tabindex="0" role="region" aria-label="Worked example table"><table><thead><tr>'+
+        head.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+
+        grid.map(row=>'<tr>'+row.map((x,i)=>i?'<td>'+esc(x)+'</td>':'<th scope="row">'+esc(x)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';
+    }
+    if(heading==='Trace'){
+      return '<div class="work-flow">'+rows[0].split('→').map(x=>'<span>'+esc(x.trim())+'</span>').join(' → ')+'</div>';
+    }
+    const match=block.match(/^(\d+)\. (.+)$/);
+    if(match)return '<div class="work-step"><b>'+match[1]+'</b><div>'+esc(match[2])+'</div></div>';
+    const tone=heading==='Watch out'||heading==='Scoring note'?'work-warn':heading==='Remember'?'work-recap':heading==='Core idea'?'work-intro':'';
+    const text=rows.length?'<h3>'+esc(heading)+'</h3><div>'+esc(rows.join('\n'))+'</div>':esc(heading);
+    return '<div class="'+tone+'">'+text+'</div>'+(heading==='How to start'?solutionDiagram(q.id):'');
+  }
+  const extra=q.theory.startsWith('Original worked solution\n')?q.theory.slice('Original worked solution\n'.length):'';
+  return '<div class="worked-pyq">'+q.solution.split('\n\n').map(format).join('')+'</div>'+
+    (extra?'<details class="subtree"><summary>Original worked solution</summary><div class="solution">'+esc(extra)+'</div></details>':'');
+}
+
+
+function solutionDiagram(id){
+  function drawing(height,label,content){
+    return '<svg class="sketch" viewBox="0 0 320 '+height+'" role="img" aria-label="'+esc(label)+'">'+content+'</svg>';
+  }
+  function caption(x,y,text,color='fg'){
+    return '<text x="'+x+'" y="'+y+'" class="'+color+'">'+esc(text)+'</text>';
+  }
+  function dot(x,y,label,color='blue',r=15){
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+color+'"/>'+caption(x,y+5,label,color);
+  }
+  function line(d,color='muted',dashed=false){
+    return '<path class="'+color+'" d="'+d+'"'+(dashed?' stroke-dasharray="5 5"':'')+'/>';
+  }
+  function fig(content,note){
+    return '<figure class="illustration">'+content+'<figcaption>'+esc(note)+'</figcaption></figure>';
+  }
+  if(id==='Data_Structures_007'){
+    const links=line('M59 33H140m-7 -5 7 5 -7 5M180 33H261m-7 -5 7 5 -7 5')+
+      dot(42,33,'A')+dot(160,33,'B','orange')+dot(278,33,'C')+
+      line('M42 51V64Q42 74 52 74H268Q278 74 278 64V53m-5 7 5 -7 5 7','green',true)+
+      caption(160,95,'Point A.next to C','green');
+    return fig(drawing(106,'A points to B and B points to C. A new link skips B.',links),'After removing B, A points directly to C. In a doubly linked list, set C.prev to A as well.');
+  }
+  if(id==='Operating_Systems_002'){
+    let tree=caption(73,17,'Runs fork','blue')+caption(240,17,'Leaves loop','green');
+    for(let i=0;i<4;i++){
+      const y=46+i*55;
+      tree+=dot(39+i*24,y,'P'+i,i===3?'green':'blue',17);
+      if(i<3)tree+=line('M'+(39+i*24)+' '+(y+18)+'v9h24v9m-4 -5 4 5 4 -5','blue')+
+        caption(119+i*24,y+32,'child','blue');
+      tree+=line('M'+(58+i*24)+' '+y+'H181m-6 -5 6 5 -6 5','green')+caption(247,y+5,(i<3?'break':'i = 3')+' → print','green');
+    }
+    return fig(drawing(237,'Three children form a chain. Each of the four processes eventually prints.',tree),'Follow the blue child branch to the next iteration. Each green arrow accounts for one print.');
+  }
+  if(id==='Computer_Networks_022'){
+    const diagram=caption(67,16,'Sender')+caption(255,16,'Receiver')+
+      line('M67 30V205 M255 30V205','muted',true)+
+      line('M67 32V52L255 125m-10 1 10 -1 -6 -8','blue')+
+      line('M255 125L67 198m7 -8 -7 8 10 1','green')+
+      caption(32,36,'0 ms')+caption(32,57,'10 ms')+caption(287,130,'110 ms')+caption(32,202,'210 ms')+
+      caption(166,69,'Last bit','blue')+caption(170,182,'ACK','green')+caption(160,122,'100 ms each way');
+    return fig(drawing(215,'Transmission ends at 10 milliseconds, delivery at 110 and acknowledgement at 210.',diagram),'Time runs downwards. While the first frame travels, the sender uses the remaining window slots.');
+  }
+  if(id==='General_Aptitude_040'){
+    let grid=line('M40 11H240L280 51V251H80L40 211ZM40 171H120M200 11V91')+
+        line('M120 251V171L200 91H280','green');
+    for(let i=0;i<7;i++)for(let j=0;j<7;j++){
+      if(Math.abs(i-j)===6)continue;
+      grid+='<circle cx="'+(40+40*i)+'" cy="'+(11+40*j)+'" r="2" class="fg"/>';
+    }
+    return fig(drawing(262,'Three green ropes divide the grid into two large and two small squares with a corner cut away.',grid),'The three green segments are new. Each plot is a square with half of one side cut off diagonally at a corner.');
+  }
+  if(id==='General_Aptitude_034')return fig(drawing(185,'Triangle TPR with Q and S on the two slopes and U halfway along PR.',
+    line('M160 20L23 161H297Z')+line('M91.5 90.5H228.5M23 161H297','green')+
+    [[160,20,'T'],[23,161,'P'],[297,161,'R'],[91.5,90.5,'Q'],[228.5,90.5,'S'],[160,161,'U']].map(p=>dot(...p)).join('')),
+    'One valid placement. QS is parallel to PR, and S and U lie on different sides.');
+  return '';
+}

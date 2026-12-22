@@ -287,3 +287,35 @@ html:fullscreen,html:-webkit-full-screen{background:var(--bg);color:var(--ink);o
 
 /* Match the favicon and sidebar branding. */
 .brand .brandicon{display:block;flex:none;background:#192335;object-fit:contain;border-radius:8px}
+
+/* Worked explanations only. Use the site's existing theme and panel colors. */
+.worked-pyq{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
+.worked-pyq h3{font-size:1em;line-height:1.4;margin:0 0 5px;font-weight:750}
+.worked-pyq :is(.work-intro,.work-recap,.work-warn){padding:12px 14px;border-radius:10px}
+.worked-pyq .work-intro{background:var(--brandsoft)}
+.worked-pyq .work-intro h3,.worked-pyq .work-step b{color:var(--brand)}
+.worked-pyq .work-warn{background:var(--reviewsoft)}
+.worked-pyq .work-warn h3{color:var(--review)}
+.worked-pyq .work-recap{background:var(--goodsoft)}
+.worked-pyq .work-recap h3{color:var(--good)}
+.worked-pyq .work-step{display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:10px}
+.worked-pyq .work-step b{border-radius:50%;background:var(--brandsoft);height:1.8em;display:grid;place-items:center}
+.worked-pyq .work-flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:var(--brand);font-weight:650}
+.worked-pyq .work-flow span{max-width:100%;border:1px solid var(--line);padding:5px 10px;background:var(--panel);color:var(--ink);border-radius:8px;font-size:.93em}
+.worked-pyq .work-table{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.worked-pyq table{width:100%;border-collapse:collapse;min-width:0;font-size:.92em;line-height:1.5}
+.worked-pyq :is(th,td){text-align:left;position:static;padding:.55em .65em;white-space:normal;overflow-wrap:normal}
+.worked-pyq thead th{color:var(--brand);background:var(--brandsoft)}
+.worked-pyq figure{background:var(--panel);padding:14px;margin:0;border:1px solid var(--line);border-radius:12px}
+.worked-pyq .sketch{display:block;width:100%;max-width:425px;height:auto;fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round;margin:auto}
+.worked-pyq .sketch .fg{color:var(--ink)}
+.worked-pyq .sketch .blue{color:var(--brand)}
+.worked-pyq .sketch .orange{color:var(--review)}
+.worked-pyq .sketch .green{color:var(--good)}
+.worked-pyq .sketch .muted{color:var(--muted)}
+.worked-pyq .sketch text{fill:currentColor;stroke:none;text-anchor:middle;font:700 14px system-ui,sans-serif}
+.worked-pyq .sketch path,.worked-pyq .sketch circle{stroke:currentColor}
+.worked-pyq .sketch path.green{stroke-width:3.5}
+.worked-pyq .sketch circle{fill:var(--panel)}
+.worked-pyq figcaption{text-align:center;font-size:.92em;color:var(--muted);margin:8px auto 0;line-height:1.45;max-width:55ch}
+@media(max-width:520px){.worked-pyq figure{padding:8px}.worked-pyq :is(th,td){padding:.5em .4em}}
