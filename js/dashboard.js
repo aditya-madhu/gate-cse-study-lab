@@ -8,8 +8,33 @@ function progress(s){return `<div class="progress" aria-label="${s.correct} corr
 function statCard(name,num,cl='',sub=''){return `<div class="stat ${cl}"><div class="small muted">${esc(name)}</div><strong>${esc(num)}</strong>${sub?`<div class="tiny muted">${esc(sub)}</div>`:''}</div>`;}
 function statCards(s){return `<div class="statgrid">${statCard('Total questions',s.total)}${statCard('Unattempted',s.unattempted)}${statCard('Attempted',s.attempted,'',percent(s.attempted,s.total)+' completion')}${statCard('Correctly solved',s.correct,'good')}${statCard('Incorrectly solved',s.incorrect,'bad')}${statCard('Bookmarked',s.bookmarked,'bookmark')}${statCard('Marked for review',s.review,'review')}${statCard('Current accuracy',s.attempted?percent(s.correct,s.attempted):'—','','Latest results only')}</div>`;}
 function statTable(groups,withPlan=false){return `<div class="tablewrap"><table><thead><tr><th>Subject / topic</th><th class="num">Total</th><th class="num">Unattempted</th><th class="num">Attempted</th><th class="num">Correct</th><th class="num">Incorrect</th><th class="num">Accuracy</th><th class="num">Completion</th><th>Progress</th>${withPlan?PLAN_FIELDS.map(([,label])=>`<th class="plan-heading">${esc(label)}</th>`).join(''):''}</tr></thead><tbody>${groups.map(({name,qs,action})=>{let s=stats(qs);return `<tr><td>${action?`<button class="linkbutton" data-action="${action.type}" data-value="${esc(action.value)}">${esc(name)}</button>`:esc(name)}</td><td class="num">${s.total}</td><td class="num">${s.unattempted}</td><td class="num">${s.attempted}</td><td class="num" style="color:var(--good)">${s.correct}</td><td class="num" style="color:var(--bad)">${s.incorrect}</td><td class="num">${s.attempted?percent(s.correct,s.attempted):'—'}</td><td class="num">${percent(s.attempted,s.total)}</td><td style="min-width:105px">${progress(s)}</td>${withPlan?PLAN_FIELDS.map(([f,label])=>`<td class="plan-cell"><input class="plan-check" type="checkbox" data-plan-subject="${esc(name)}" data-plan-field="${f}" aria-label="${esc(name+' — '+label)}" title="${esc(label)}" ${state.milestones[name]?.[f]===true?'checked':''}></td>`).join(''):''} </tr>`}).join('')}</tbody></table></div>`;}
-function setView(v){view=v;window.GateFocus?.syncFullscreen(true);syncQuestionClock();document.documentElement.dataset.view=v;$('profileMenu').open=false;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));let meta={dashboard:['Study overview','Dashboard','Live progress across all selected previous-year questions.'],bank:['Workspace','Question Bank','Choose a subject to practise online or open its PDF.'],practice:['Question bank','Practice','Create a focused session from your selected questions.'],revision:['Learn from mistakes','Revision','Revisit questions based on their latest result or complete history.'],bookmarks:['Saved questions','Bookmarks','Browse and practise saved questions by subject and topic.'],subjects:['Syllabus progress','Subjects','Track completion and accuracy at subject, topic and subtopic level.'],history:['Activity log','Attempt history','Every submitted answer stays in your record.'],settings:['Your data','Backup & settings','Keep your progress safe and portable.'],tasks:['Study planning','Tasks','Organize your GATE preparation with your own subject-wise to-do lists.'],accuracy:['Performance analytics','Accuracy insights','Track daily answer accuracy and long-term improvement across your study history.'],time:['Performance analytics','Time insights','Track your average solving time and question pacing across your study history.'],forecast:['Preparation planning','Preparation forecast','See whether your current pace meets your revision deadline.'],library:['Revision resources','Formula & notes','Your personal revision notebook.'],mistakes:['Learn from mistakes','Mistake notebook','Classify and revisit incorrect attempts.'],weak:['Adaptive practice','Weak topics','Practice the concepts that need attention.'],mock:['Exam simulation','Mock tests','Timed practice with answers revealed only after submission.'],calculator:['Exam tools','GATE calculator','Scientific calculator for examination practice.']}[v];$('eyebrow').textContent=meta[0];$('pageTitle').textContent=meta[1];$('subtitle').textContent=meta[2];render();window.scrollTo({top:0,behavior:'instant'});}
-function render(){document.documentElement.dataset.theme=state.theme;refreshRail();$('storageWarning').textContent=storageError;updateSide();if(view==='dashboard')renderDashboard();if(view==='practice')renderPractice();if(view==='bank')renderQuestionBank();if(view==='revision')renderRevision();if(view==='bookmarks')renderBookmarks();if(view==='weak')app.innerHTML='<section class="panel weak-topics" id="weakTopics"></section>';if(view==='forecast'||view==='library'||view==='mistakes')window.GateAdvanced.render();if(view==='mock')window.GateMock.render();if(view==='calculator')window.GateCalculator.renderPage();window.GateStudyTools?.afterRender();if(view==='subjects')renderSubjects();if(view==='history')renderHistory();if(view==='settings')renderSettings();if(view==='tasks')window.GateTasks.render();if(view==='accuracy')window.GateAccuracy.render();if(view==='time')window.GateTimeInsights.render();window.GatePlan?.refresh();window.GateActivity?.refresh();window.GateWeakTopics?.refresh();window.GateAdvanced?.refreshForecast();window.GateFocus?.syncFullscreen();}
+const bankSubjects=[['COA','COA'],['OS','Operating System'],['DE','Digital Electronics'],['DBMS','DBMS']];
+const bankSubjectNames=bankSubjects.map(([code])=>bankCatalog[code][0]);
+function setView(v){
+ if(v==='bankQuiz'&&(!state.bankSession||state.bankSession.done))v='bank';
+ if(view!==v&&['library','bankLibrary'].includes(view)&&!['library','bankLibrary'].includes(v))window.GateAdvanced?.clearEditor();
+ view=v;window.GateFocus?.syncFullscreen(true);syncQuestionClock();document.documentElement.dataset.view=v;$('profileMenu').open=false;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===(v.startsWith('bank')?'bank':v)));let meta={
+ bankQuiz:['Question Bank','Super 1500','Practise your Question Bank set.'],
+ bankBookmarks:['Question Bank','Bookmarks','Saved questions from the Question Bank.'],
+ bankMistakes:['Question Bank','Mistake notebook','Review mistakes from Question Bank sessions.'],
+ bankHistory:['Question Bank','Attempt history','Results from Question Bank sessions.'],
+ bankLibrary:['Question Bank','Formula & notes','Your Question Bank notebook.'],
+ dashboard:['Study overview','Dashboard','Live progress across all selected previous-year questions.'],bank:['Workspace','Question Bank','Choose a subject to practise online or open its PDF.'],practice:['Question bank','Practice','Create a focused session from your selected questions.'],revision:['Learn from mistakes','Revision','Revisit questions based on their latest result or complete history.'],bookmarks:['Saved questions','Bookmarks','Browse and practise saved questions by subject and topic.'],subjects:['Syllabus progress','Subjects','Track completion and accuracy at subject, topic and subtopic level.'],history:['Activity log','Attempt history','Every submitted answer stays in your record.'],settings:['Your data','Backup & settings','Keep your progress safe and portable.'],tasks:['Study planning','Tasks','Organize your GATE preparation with your own subject-wise to-do lists.'],accuracy:['Performance analytics','Accuracy insights','Track daily answer accuracy and long-term improvement across your study history.'],time:['Performance analytics','Time insights','Track your average solving time and question pacing across your study history.'],forecast:['Preparation planning','Preparation forecast','See whether your current pace meets your revision deadline.'],library:['Revision resources','Formula & notes','Your personal revision notebook.'],mistakes:['Learn from mistakes','Mistake notebook','Classify and revisit incorrect attempts.'],weak:['Adaptive practice','Weak topics','Practice the concepts that need attention.'],mock:['Exam simulation','Mock tests','Timed practice with answers revealed only after submission.'],calculator:['Exam tools','GATE calculator','Scientific calculator for examination practice.']}[v];$('eyebrow').textContent=meta[0];$('pageTitle').textContent=meta[1];$('subtitle').textContent=meta[2];
+ const back=$('bankBack');
+ if(back)back.remove();
+ if(v.startsWith('bank')&&v!=='bank'&&v!=='bankQuiz'){
+   const button=document.createElement('button');
+   button.className='linkbutton';button.id='bankBack';button.dataset.view='bank';
+   button.textContent='← Question Bank';
+   $('eyebrow').replaceChildren(button);
+ }
+ render();window.scrollTo({top:0,behavior:'instant'});}
+function render(){document.documentElement.dataset.theme=state.theme;refreshRail();$('storageWarning').textContent=storageError;updateSide();if(view==='dashboard')renderDashboard();if(view==='practice')renderPractice();if(view==='bank')renderQuestionBank();
+ if(view==='bankQuiz')renderQuiz();
+ if(view==='bankBookmarks')renderBookmarks();
+ if(view==='bankHistory')renderHistory();
+ if(view==='bankMistakes'||view==='bankLibrary')window.GateAdvanced.render();
+ if(view==='revision')renderRevision();if(view==='bookmarks')renderBookmarks();if(view==='weak')app.innerHTML='<section class="panel weak-topics" id="weakTopics"></section>';if(view==='forecast'||view==='library'||view==='mistakes')window.GateAdvanced.render();if(view==='mock')window.GateMock.render();if(view==='calculator')window.GateCalculator.renderPage();window.GateStudyTools?.afterRender();if(view==='subjects')renderSubjects();if(view==='history')renderHistory();if(view==='settings')renderSettings();if(view==='tasks')window.GateTasks.render();if(view==='accuracy')window.GateAccuracy.render();if(view==='time')window.GateTimeInsights.render();window.GatePlan?.refresh();window.GateActivity?.refresh();window.GateWeakTopics?.refresh();window.GateAdvanced?.refreshForecast();window.GateFocus?.syncFullscreen();}
 function refreshRail(){
  const s=stats(Q);
  $('railAccuracyValue').textContent=s.attempted?percent(s.correct,s.attempted):'—';
@@ -46,7 +71,7 @@ function renderQuestionBank(){
   ];
   const folderIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1 1 0 0 1 1-1h6l3 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7ZM2 9h20"/></svg>';
   app.innerHTML = `<div class="stack bank-folders">
-    <details class="panel" open>
+    <details class="panel">
       <summary>${folderIcon}<span>Super 1500<small>${sets.length} subjects · ${sets.reduce((n,s)=>n+s[1],0)} questions</small></span></summary>
       ${sets.map(([name,count,pages,file])=>{
         const code=file.split("_")[0];
@@ -55,7 +80,6 @@ function renderQuestionBank(){
         return `<section class="between bank-subject">
           <div><h3>${name}</h3><p class="small muted">${count} questions · ${pages} pages · ${summary.attempted} attempted</p></div>
           <div class="row">
-            ${sessionQuestion()?.bank===code?'<button data-view="practice">Resume</button>':''}
             <button class="primary" data-action="bankPractice" data-value="${code}" aria-label="Practice ${name} online">Practice</button>
             <a href="${url}" target="_blank" rel="noopener" aria-label="Open ${name} practice PDF in a new tab">Open PDF ↗</a>
             <a href="${url}" download aria-label="Download ${name} practice PDF">Download</a>
@@ -67,6 +91,11 @@ function renderQuestionBank(){
       <summary>${folderIcon}<span>AIMT<small>0 PDFs</small></span></summary>
       <p class="bank-subject muted">No PDFs added yet.</p>
     </details>
+    ${state.bankSession&&!state.bankSession.done?`<div class="panel between">
+      <div><strong>${esc(state.bankSession.label)}</strong>
+      <p class="small muted">${esc(byId.get(state.bankSession.ids[state.bankSession.index])?.bank)} · Question ${state.bankSession.index+1} of ${state.bankSession.ids.length}</p></div>
+      <button data-view="bankQuiz">Resume</button></div>`:''}
+    <div id="bankRevision"></div>
   </div>`;
+  renderRevision(true);
 }
-

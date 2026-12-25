@@ -30,7 +30,7 @@ let away=null,exemptUntil=0,authUntil=0,noticeTimer=null,notice=null,lastQuote=-
 const reminder=$('focusReminder'),config=$('focusConfig');
 const fullscreenSettings={focusAutoFullscreen:'autoFullscreen',focusMockFullscreen:'mockFullscreen',focusFullscreenReminder:'fullscreenReminder',focusTabReminder:'tabReminder',focusChatException:'chatException',focusOverflowException:'overflowException',focusCalcException:'calcException'};
 let ownedFullscreen=false,requesting=false,exitPending=false,exitTimer=null,quietExit=false,returnGrace=0,lastReminder=0,reminderKind='',fullscreenMessage='';
-function activeStudy(){return view==='practice'&&!!state.session&&!state.session.done?'practice':view==='mock'&&window.GateMock?.isActive()?'mock':'';}
+function activeStudy(){return inQuiz()&&!!sessionQuestion()?'practice':view==='mock'&&window.GateMock?.isActive()?'mock':'';}
 function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
 function canFullscreen(){return !!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)&&document.fullscreenEnabled!==false;}
 function autoFor(kind){return data.settings.enabled&&(kind==='practice'?data.settings.autoFullscreen:kind==='mock'?data.settings.mockFullscreen:false);}

@@ -345,3 +345,12 @@ html:fullscreen,html:-webkit-full-screen{background:var(--bg);color:var(--ink);o
 .bank-written textarea{white-space:pre-wrap}
 .bank-written p,.bank-written .solution{white-space:pre-wrap}
 section.bank-written{white-space:normal}
+
+.bank-folders>details>summary::after{transition:transform .15s}
+.bank-folders>details>summary:hover{color:var(--brand)}
+#bankRevision select{max-width:100%}
+#bankRevision .revisioncard{display:flex;flex-direction:column;align-items:stretch}
+#bankRevision .revisioncard button{margin-top:auto}
+#bankRevision .revisioncard p{margin-bottom:14px}
+
+#bankBack{font:inherit;letter-spacing:inherit;text-transform:inherit}

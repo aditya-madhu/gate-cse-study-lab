@@ -4,7 +4,7 @@
 const layoutKey='gateStudyLab.layout.v1';
 let layout={sidebar:false,navigator:false};
 try{const saved=JSON.parse(localStorage.getItem(layoutKey)||'{}');layout={sidebar:!!saved.sidebar,navigator:!!saved.navigator};}catch{}
-let bookmarkSubject='',bookmarkTopic='',helpQuestion=null;
+let lastBank=false,bookmarkSubject='',bookmarkTopic='',helpQuestion=null;
 const panel=$('askPanel');
 const shell=document.querySelector('.shell');
 function persistLayout(){try{localStorage.setItem(layoutKey,JSON.stringify(layout));}catch{}}
@@ -17,9 +17,12 @@ function applyLayout(){
 }
 $('sidebarToggle').onclick=()=>{layout.sidebar=!layout.sidebar;persistLayout();applyLayout();};
 function closeHelp(){helpQuestion=null;panel.hidden=true;document.body.classList.remove('question-help-open');panel.replaceChildren();}
-function afterRender(){applyLayout();if(view!=='practice'||!state.session||state.session.done)closeHelp();}
+function afterRender(){applyLayout();if(!inQuiz()||!sessionQuestion())closeHelp();}
 function bookmarkList(){
- const all=Q.concat(bankQuestions).filter(q=>rec(q).bookmarked), scoped=all.filter(q=>!bookmarkSubject||q.subject===bookmarkSubject);
+ const fromBank=view==='bankBookmarks';
+ const subjects=fromBank?bankSubjectNames:uniq(Q.map(q=>q.subject));
+ if(fromBank!==lastBank){bookmarkSubject='';bookmarkTopic='';lastBank=fromBank;}
+ const all=(fromBank?bankQuestions:Q).filter(q=>rec(q).bookmarked), scoped=all.filter(q=>!bookmarkSubject||q.subject===bookmarkSubject);
  const topics=uniq(scoped.map(q=>q.topic));
  if(bookmarkTopic&&!topics.includes(bookmarkTopic))bookmarkTopic='';
  const list=scoped.filter(q=>!bookmarkTopic||q.topic===bookmarkTopic);
