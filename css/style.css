@@ -331,3 +331,17 @@ html:fullscreen,html:-webkit-full-screen{background:var(--bg);color:var(--ink);o
 .bank-subject a{padding:9px 13px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:650}
 .bank-subject a:hover{border-color:var(--brand);text-decoration:underline}
 .bank-folders :is(summary,a):focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+
+
+.bank-prompt{font:inherit;font-size:1.06em;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-width:100%}
+.bank-prompt .bank-line{display:block}
+.bank-prompt .bank-data{background:var(--bg);padding:3px 8px;display:block;font: .93em/1.65 ui-monospace,monospace;white-space:pre;overflow:auto}
+.bank-prompt details{margin-bottom:12px}
+.bank-prompt summary{color:var(--brand)}
+.bank-written{white-space:pre-wrap;overflow-wrap:anywhere}
+.bank-written textarea{font:inherit}
+.bank-subject button.primary{padding:9px 16px}
+.bank-choices{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}
+.bank-written textarea{white-space:pre-wrap}
+.bank-written p,.bank-written .solution{white-space:pre-wrap}
+section.bank-written{white-space:normal}

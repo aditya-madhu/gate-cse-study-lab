@@ -19,7 +19,7 @@ $('sidebarToggle').onclick=()=>{layout.sidebar=!layout.sidebar;persistLayout();a
 function closeHelp(){helpQuestion=null;panel.hidden=true;document.body.classList.remove('question-help-open');panel.replaceChildren();}
 function afterRender(){applyLayout();if(view!=='practice'||!state.session||state.session.done)closeHelp();}
 function bookmarkList(){
- const all=Q.filter(q=>rec(q).bookmarked), scoped=all.filter(q=>!bookmarkSubject||q.subject===bookmarkSubject);
+ const all=Q.concat(bankQuestions).filter(q=>rec(q).bookmarked), scoped=all.filter(q=>!bookmarkSubject||q.subject===bookmarkSubject);
  const topics=uniq(scoped.map(q=>q.topic));
  if(bookmarkTopic&&!topics.includes(bookmarkTopic))bookmarkTopic='';
  const list=scoped.filter(q=>!bookmarkTopic||q.topic===bookmarkTopic);
@@ -46,7 +46,29 @@ function buildContext(q){
 }
 function fullPrompt(){return buildContext(helpQuestion)+($('helpDoubt').value.trim()?'\n\nMy doubt:\n'+$('helpDoubt').value.trim():'');}
 async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true;}catch{}}const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';panel.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch{}ta.remove();return ok;}
+function showBankHelp(q){
+ helpQuestion=q;
+ panel.hidden=false;
+ document.body.classList.add('question-help-open');
+ panel.innerHTML=`<div class="between"><h2>✦ Ask ChatGPT</h2>
+   <button id="helpClose" aria-label="Close question help">✕</button></div>
+   <p class="small muted">Copy the question and paste it into a new chat. Nothing is sent automatically.</p>
+   <pre class="help-context" id="helpPreview"></pre>
+   <div class="help-actions"><button id="helpCopy">Copy question</button>
+   <a href="https://chatgpt.com/" id="helpOpen" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></div>
+   <p id="helpStatus" role="status"></p>`;
+ $('helpPreview').textContent=[q.context,q.text].filter(Boolean).join('\n\n');
+ $('helpClose').onclick=closeHelp;
+ $('helpOpen').onclick=()=>window.GateFocus?.allowStudyExit('chat');
+ $('helpCopy').onclick=async()=>{
+   const ok=await copyText($('helpPreview').textContent);
+   if(helpQuestion===q)$('helpStatus').textContent=ok?'Question copied.':'Select the question above to copy it manually.';
+ };
+ $('helpClose').focus();
+}
 function showHelp(q){
+ if(q.bank)return showBankHelp(q);
+
  helpQuestion=q;panel.hidden=false;document.body.classList.add('question-help-open');panel.innerHTML='<div class="between"><div><h2>✦ Ask ChatGPT</h2><p class="small muted">'+esc(q.subject)+' · '+esc(q.id)+'</p></div><button id="helpClose" aria-label="Close question help">✕</button></div><p class="small muted">The current question links, answer key and available solution are prepared automatically. Your notes, answers, account details and attempt history are not included.</p><div class="field"><label for="helpDoubt">Your doubt (optional)</label><textarea id="helpDoubt" rows="3" placeholder="e.g. Why is option B wrong? Explain step 2 more simply."></textarea></div><div class="help-actions"><button class="primary" id="helpOpen">Open ChatGPT with question ↗</button><button id="helpCopy">Copy prepared question &amp; solution</button></div><p class="small muted" id="helpStatus" role="status">ChatGPT opens in a separate window (or tab on mobile). If prefill is unavailable, use the copied prompt. Question images are passed as links, not attachments.</p><details class="subtree"><summary>Preview prepared context</summary><pre class="help-context" id="helpPreview"></pre></details><div class="help-images" id="helpImages"></div><p class="tiny muted">Only use this if you want to see the answer. Follow-up questions stay in the ChatGPT conversation. No paid API or API key is used.</p>';
  $('helpPreview').textContent=buildContext(q);
  const imageBox=$('helpImages');q.images.forEach((src,i)=>{const a=document.createElement('a');a.href=new URL(src,document.baseURI).href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open original question image '+(i+1)+' ↗';imageBox.append(a);const d=document.createElement('a');d.href=a.href;d.download=q.id+'-'+(i+1)+'.webp';d.textContent='Download image '+(i+1);imageBox.append(d);});
@@ -73,3 +95,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){clos
 window.GateStudyTools={afterRender,bindQuiz};
 applyLayout();
 })();
+

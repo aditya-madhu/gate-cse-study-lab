@@ -1,0 +1,2167 @@
+[
+ {
+  "n": 1,
+  "page": 1,
+  "text": "A CPU uses 32-bit instructions. A program starts at decimal address 400 in\nword-addressable memory with 2-byte words. Which values are legal for the\nprogram counter?\nA. 500     B. 515     C. 624     D. 899",
+  "solution": "1. Convert the instruction length to bytes. 32 bits ÷ 8 = 4 bytes.\n\n2. Each address identifies a 2-byte word. An instruction therefore advances the PC by 4 ÷\n2 = 2 addresses.\n\n3. Valid starts have the form 400 + 2k. The differences from 400 are 100, 115, 224 and\n499. Only 100 and 224 are even.",
+  "key": "A and C — 500 and 624.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "MSQ",
+  "answer": "A, C"
+ },
+ {
+  "n": 2,
+  "page": 1,
+  "text": "The program counter (PC) holds the address of the next instruction to fetch. Which\ncomponent loads its initial value when a program starts?\nA. Short-term scheduler     B. Long-term scheduler\nC. Dispatcher     D. Some other operating system program",
+  "solution": "1. The scheduler decides which ready process should run. The loader or OS prepares its\ninitial execution context, including the entry address.\n\n2. The dispatcher transfers control to that process by loading its context and starting\nexecution at the saved or initial PC.",
+  "key": "C — Dispatcher, under the operating-system model in the question.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "MCQ",
+  "answer": "C"
+ },
+ {
+  "n": 3,
+  "page": 1,
+  "text": "Name all the special-purpose registers that can store a memory address.",
+  "solution": "1. Identify registers whose defined purpose involves an address. The PC points to the next\ninstruction, the MAR (AR) selects a memory location and the SP points to the stack top.\n\n2. A base register can hold a relocation base. A page-table base register holds the location\nof a page table. Some designs also have index or segment-base registers.\n\n3. Distinguish these from temporary storage. The MDR can carry a pointer as data and the\nIR can contain an address field, even though neither is a dedicated address register.",
+  "key": "PC, MAR/AR and SP, plus architecture-specific base, page-table and similar registers. The full list depends on the CPU.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "Self-check",
+  "answer": "PC, MAR/AR and SP, plus architecture-specific base, page-table and similar registers. The full list depends on the CPU."
+ },
+ {
+  "n": 4,
+  "page": 1,
+  "text": "A computer accesses memory only through the AR and DR registers. Which CPU\nregisters are directly connected to other components of the computer?\nA. PC     B. SP     C. IR     D. DR",
+  "solution": "1. Trace the two external memory connections. The address bus carries the selected\naddress from AR. The data bus carries the transferred word through DR.\n\n2. PC and SP can supply an address internally, and IR receives fetched instructions\ninternally. None of these has a direct memory interface in this model.",
+  "key": "D — DR. AR is also directly connected but is absent from the choices.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "MCQ",
+  "answer": "D"
+ },
+ {
+  "n": 5,
+  "page": 1,
+  "text": "Which statements about system buses are correct? Select all that apply.\nA. The address bus is unidirectional from memory to the CPU.\nB. The data bus is bidirectional but carries data in only one direction at a time.\nC. There is no control line from the CPU to memory.\nD. The control bus is bidirectional, but each individual line is unidirectional.",
+  "solution": "1. The CPU drives the address toward memory in this single-master model. A reverses the\ndirection.\n\n2. A shared data bus carries reads and writes in opposite directions at different times. This\nmakes B correct.\n\n3. The CPU sends read and write commands, so C is incorrect. Other lines return status or\nacknowledgements. Together these one-way lines make the control bus bidirectional.",
+  "key": "B and D.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "MSQ",
+  "answer": "B, D"
+ },
+ {
+  "n": 6,
+  "page": 1,
+  "text": "Five consecutive instructions i through i+4 occupy 2, 3, 2, 1 and 2 words,\nrespectively. The program starts at location 800 in word-addressable memory. What\nvalues can the PC have immediately after instruction i+3 executes? All numbers are\ndecimal.",
+  "solution": "1. In word-addressable memory, add the instruction lengths directly. The five starts are\n800, 802, 805, 807 and 808.\n\n2. Instruction i+3 starts at 807 and occupies one word. Its sequential successor starts at\n807 + 1 = 808.\n\n3. A taken branch loads a target instead. For example, a backward jump can load 800, 802\nor 805. The target is unspecified.",
+  "key": "808 for sequential execution. A taken branch can produce another valid target.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "unit": "decimal",
+  "kind": "NAT",
+  "answer": "808"
+ },
+ {
+  "n": 7,
+  "page": 2,
+  "text": "Five consecutive instructions i through i+4 occupy 2, 3, 1, 3 and 1 words,\nrespectively. The program starts at location 900 in byte-addressable memory with\n32-bit words. What values can the PC have immediately after instruction i+3\nexecutes? All numbers are decimal.",
+  "solution": "1. One word is 32 ÷ 8 = 4 bytes. Convert the sizes to 8, 12, 4, 12 and 4 bytes.\n\n2. Starting at 900 gives instruction addresses 900, 908, 920, 924 and 936.\n\n3. Instruction i+3 ends just before 924 + 12 = 936. A taken branch can instead select its\ntarget, for example 900 or 920.",
+  "key": "936 for sequential execution. A taken branch depends on the target.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "unit": "decimal",
+  "kind": "NAT",
+  "answer": "936"
+ },
+ {
+  "n": 8,
+  "page": 2,
+  "text": "R1 and R2 are general-purpose registers. Initially M[3000] = 23, M[2000] = 17 and\nR2 = 8. All numbers are decimal. What is the final value of R2 after this program\nruns?\n   MOV R1, #11      R1 ← 11\nX  JMP Y            Jump to Y\nA  ADD R2, (3000)   R2 ← R2 + M[3000]\n   MUL R2, 3        R2 ← R2 × 3\n   JMP Z            Jump to Z\nY  ADD R2, (2000)   R2 ← R2 + M[2000]\n   DEC R1           R1 ← R1 − 1\n   JNZ X            Jump to X if nonzero\n   JMP A            Jump to A\nZ  ADD R2, (2000)   R2 ← R2 + M[2000]\n   HALT             Stop",
+  "solution": "1. MOV sets R1 to 11. The jump at X takes execution directly to Y, so the code at A is\ninitially skipped.\n\n2. Each visit to Y adds 17 to R2 and decrements R1. JNZ repeats while R1 is nonzero. There\nare 11 visits, giving R2 = 8 + 11 × 17 = 195.\n\n3. When R1 reaches zero, JNZ falls through to JMP A. At A, add M[3000] and multiply by 3.\nR2 = (195 + 23) × 3 = 654.\n\n4. JMP Z bypasses Y. The final ADD contributes another 17 before HALT.",
+  "key": "R2 = 654 + 17 = 671.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "NAT",
+  "answer": "671"
+ },
+ {
+  "n": 9,
+  "page": 2,
+  "text": "A computer uses two-word instructions and 2-byte words. A program contains 200\ninstructions numbered I0 through I199. I124 starts at byte address 776. What is the\nprogram’s starting address in decimal?",
+  "solution": "1. Each instruction occupies 2 words × 2 bytes = 4 bytes.\n\n2. Numbering begins at I0, so exactly 124 instructions precede I124. Its offset is 124 × 4 =\n496 bytes.\n\n3. Subtract this offset from the known address. Base = 776 − 496.",
+  "key": "280 in decimal.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "NAT",
+  "answer": "280"
+ },
+ {
+  "n": 10,
+  "page": 2,
+  "text": "A system supports only three-address instructions and 2 KB of byte-addressable\nmemory. If each instruction occupies 5 bytes, what are the maximum and minimum\nnumbers of distinct instructions the system can support?",
+  "solution": "1. Byte addressing gives 2 × 1,024 = 2,048 locations, requiring 11 bits per address.\n\n2. Three addresses occupy 33 bits. The instruction has 5 × 8 = 40 bits, leaving 7 opcode\nbits.\n\n3. There are 2⁷ patterns. If unused encodings are allowed, only one operation needs to be\nimplemented.",
+  "key": "Maximum 128 and minimum 1. If “minimum” means the smallest set requiring exactly seven opcode bits, it is 65.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "Self-check",
+  "answer": "Maximum 128 and minimum 1. If “minimum” means the smallest set requiring exactly seven opcode bits, it is 65."
+ },
+ {
+  "n": 11,
+  "page": 3,
+  "text": "A system supports 350 distinct two-address instructions and has 2 MB of\nword-addressable memory with 4-byte words.\na) How many memory locations are needed per instruction?\nb) How many bytes are needed for a program containing 500 instructions?",
+  "solution": "1. There are 2²¹ ÷ 4 = 2¹⁹ words, so each address needs 19 bits.\n\n2. Since 2⁸ < 350 ≤ 2⁹, the opcode needs 9 bits. Total length = 9 + 2 × 19 = 47 bits.\n\n3. A word has 32 bits. Rounding up 47/32 gives two locations per instruction when\ninstructions start on word boundaries.\n\n4. Each instruction then occupies 2 × 4 = 8 bytes. Multiply by 500.",
+  "key": "a) 2 locations. b) 4,000 bytes with whole-word allocation.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "Self-check",
+  "answer": "a) 2 locations. b) 4,000 bytes with whole-word allocation."
+ },
+ {
+  "n": 12,
+  "page": 3,
+  "text": "A computer supports 505 distinct three-address instructions, each 33 bits long.\nMemory is word-addressable with 32-bit words. What is the maximum supported\nmemory size in KB?",
+  "solution": "1. An opcode for 505 operations requires 9 bits because 256 < 505 ≤ 512.\n\n2. The remaining 33 − 9 = 24 bits form three equal address fields of 8 bits.\n\n3. Each field addresses 256 words. A word has 32 ÷ 8 = 4 bytes, giving 256 × 4 = 1,024\nbytes.",
+  "key": "1 KB.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "unit": "KB",
+  "kind": "NAT",
+  "answer": "1"
+ },
+ {
+  "n": 13,
+  "page": 3,
+  "text": "A system supports n distinct two-address instructions and has 2m MB of memory.\nHow many bits are required per instruction? Assume byte addressing.",
+  "solution": "1. Choose the smallest integer opcode width p with 2^p ≥ n. Thus p = ceil(log₂ n).\n\n2. Read 2m as 2 × m. The byte count is 2m × 2²⁰ = m × 2²¹, so each address needs 21 +\nceil(log₂ m) bits.\n\n3. Add the opcode and two address fields. The ceiling rounds each separate field up to a\nwhole bit.",
+  "key": "ceil(log₂ n) + 42 + 2 × ceil(log₂ m) bits. For powers of two this reduces to log₂ n + 42 + 2 log₂ m.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "Self-check",
+  "answer": "ceil(log₂ n) + 42 + 2 × ceil(log₂ m) bits. For powers of two this reduces to log₂ n + 42 + 2 log₂ m."
+ },
+ {
+  "n": 14,
+  "page": 3,
+  "text": "A system has 64 registers and variable-length instructions of at most 32 bits. Ri and\nRj denote registers and m denotes a memory operand. What is the maximum\nbyte-addressable memory size in MB for this instruction set?\nADD Ri,Rj     SUB Ri,Rj     MOV Ri,Rj\nLOAD Ri,m     STORE m,Ri    INC Ri\nDEC Ri        CMP Ri        CMP m",
+  "solution": "1. Count the nine listed formats as distinct operations. With a common opcode width, 3\nbits encode only eight operations, so reserve 4 bits.\n\n2. Selecting one of 64 registers takes 6 bits. LOAD and STORE need both a register and an\naddress, making them the limiting formats.\n\n3. The memory field has 32 − 4 − 6 = 22 bits. It selects 2²² individual bytes.",
+  "key": "4 MB with the common fixed-width opcode used in the lecture. An expanding opcode would change the bound.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "unit": "MB",
+  "kind": "NAT",
+  "answer": "4"
+ },
+ {
+  "n": 15,
+  "page": 3,
+  "text": "A computer has 64K words of 32 bits each in word-addressable memory. Each\ninstruction has an opcode, one of six addressing modes, a register field selecting\none of 32 registers, and a memory address.\na) Show the format and field widths if each instruction occupies exactly one word.\nb) What is the maximum number of distinct instructions?",
+  "solution": "1. Memory contains 64 × 1,024 = 2¹⁶ words. Its address field needs 16 bits because\naddresses already select words.\n\n2. Six modes need 3 bits and 32 registers need 5 bits.\n\n3. Allocate the remaining 32 − 16 − 3 − 5 = 8 bits to the opcode. Each distinct opcode can\nspecify one operation.",
+  "key": "a) Opcode 8, mode 3, register 5, address 16 bits. b) 2⁸ = 256 operations.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "Self-check",
+  "answer": "a) Opcode 8, mode 3, register 5, address 16 bits. b) 2⁸ = 256 operations."
+ },
+ {
+  "n": 16,
+  "page": 4,
+  "text": "A processor supports 50 distinct instructions and x general-purpose registers. Each\n24-bit instruction contains an opcode, two register fields and a 10-bit memory\naddress. What is the maximum possible value of x?",
+  "solution": "1. Encoding 50 instructions takes 6 bits since 32 < 50 ≤ 64.\n\n2. Subtract the opcode and memory address. The register fields share 24 − 6 − 10 = 8\nbits.\n\n3. Each register field has 4 bits and selects one of 2⁴ registers.",
+  "key": "x = 16 registers.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "NAT",
+  "answer": "16"
+ },
+ {
+  "n": 17,
+  "page": 4,
+  "text": "A processor has 20 distinct instructions and 24 general-purpose registers. Each\n24-bit instruction contains an opcode, two register operands and a two’s\ncomplement immediate operand. What is the maximum possible value of the\nimmediate operand?",
+  "solution": "1. Twenty operations need 5 opcode bits. Each selection among 24 registers also needs 5\nbits.\n\n2. The immediate has 24 − 5 − 2 × 5 = 9 bits.\n\n3. For a signed two’s complement field of width w, the largest positive value is 2^(w−1) −\n1. Set w = 9.",
+  "key": "255.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "kind": "NAT",
+  "answer": "255"
+ },
+ {
+  "n": 18,
+  "page": 4,
+  "text": "True or false? The accumulator is always used only to store the result of the ALU.\nTrue\nFalse",
+  "solution": "1. An accumulator commonly holds an ALU result, but its previous value is also an input to\nan accumulator instruction.\n\n2. For example, LOAD can place a memory value into AC and ADD can then use AC as a\nsource operand. The word “only” excludes both uses.",
+  "key": "False.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 19,
+  "page": 4,
+  "text": "True or false? Each instruction is 32 bits long. If the current PC is 2460 (decimal),\nthe PC will be 2464 at the end of the current instruction’s execution.\nTrue\nFalse",
+  "solution": "1. A 32-bit instruction occupies four bytes. Sequential execution in byte-addressable\nmemory advances 2460 to 2464.\n\n2. The address unit is unspecified. A word-addressed machine could advance by one, and a\ntaken branch could replace the PC with its target.",
+  "key": "False as a universal claim. 2464 is conditional on sequential byte addressing.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 20,
+  "page": 4,
+  "text": "True or false? The instruction register (IR) is always the same size as the\naccumulator (AC).\nTrue\nFalse",
+  "solution": "1. IR must hold an instruction or the part currently being decoded. AC holds an operand or\nresult.\n\n2. The instruction format and data width are independent design choices. A processor can\nhave 16-bit instructions and an 8-bit accumulator.",
+  "key": "False.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 21,
+  "page": 4,
+  "text": "True or false? The read control signal travels in one direction from memory to the\nCPU.\nTrue\nFalse",
+  "solution": "1. A read starts when the bus master requests data. In the CPU-memory model the CPU\nasserts the read line toward memory.\n\n2. Memory sends the requested data back over the data bus. This return path is distinct\nfrom the read command.",
+  "key": "False. The read command goes from CPU to memory.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 22,
+  "page": 4,
+  "text": "True or false? An X-bit computer architecture means the address bus is 32 bits\nwide.\nTrue\nFalse",
+  "solution": "1. The architecture label usually refers to a native operand or register width.\n\n2. Address bus width determines the number of externally addressable locations. It can\ndiffer from the operand width and need not be 32.",
+  "key": "False.",
+  "lecture": "01",
+  "topic": "CPU registers and instruction formats",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 23,
+  "page": 5,
+  "text": "A system has 26-bit instructions and 10-bit addresses. If it has 58 two-address\ninstructions, what is the maximum number of one-address instructions it can\nencode?",
+  "solution": "1. Two 10-bit addresses leave 26 − 20 = 6 primary opcode bits. There are 64 prefixes.\n\n2. The 58 two-address operations leave six unused prefixes. Dropping one address frees\nten bits under each prefix.\n\n3. Multiply the free prefixes by the 2¹⁰ extensions per prefix.",
+  "key": "6 × 1,024 = 6,144 one-address instructions.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "6144"
+ },
+ {
+  "n": 24,
+  "page": 5,
+  "text": "A system has 32-bit instructions and 8-bit addresses. If it has 3,328 two-address\ninstructions, what is the maximum number of three-address instructions it can\nencode?",
+  "solution": "1. A three-address format leaves 32 − 3 × 8 = 8 opcode bits, giving 256 prefixes.\n\n2. Replacing one address with opcode bits gives 256 two-address encodings per prefix.\n\n3. Reserve 3,328 ÷ 256 = 13 prefixes and use all others for three-address operations.",
+  "key": "256 − 13 = 243 three-address instructions.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "243"
+ },
+ {
+  "n": 25,
+  "page": 5,
+  "text": "A system supports one- and two-address instructions. Instructions are 25 bits and\naddresses are 10 bits. Given 2,048 one-address instructions, how many two-address\ninstructions can it encode at most?",
+  "solution": "1. Two addresses leave 25 − 20 = 5 bits, giving 32 possible short opcodes.\n\n2. A one-address operation can use ten extra opcode bits, giving 1,024 extensions per\nshort opcode.\n\n3. The 2,048 one-address operations consume two short opcodes. Subtract these from 32.",
+  "key": "30 two-address instructions.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "30"
+ },
+ {
+  "n": 26,
+  "page": 5,
+  "text": "A system has 20-bit instructions and 120 CPU registers. Type A contains an opcode,\none register and a 4-bit immediate. Type B contains an opcode and two registers. If\nthere are 60 Type B instructions, what is the maximum number of Type A\ninstructions?",
+  "solution": "1. One of 120 registers requires 7 bits. Type B uses 14 operand bits and has a 6-bit\nopcode.\n\n2. There are 64 short prefixes, of which 60 are used. Type A needs 7 + 4 = 11 operand\nbits, leaving 9 opcode bits.\n\n3. Each of the four unused prefixes expands by 9 − 6 = 3 bits into eight Type A opcodes.",
+  "key": "4 × 8 = 32 Type A instructions.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "32"
+ },
+ {
+  "n": 27,
+  "page": 5,
+  "text": "A system supports zero-, one- and two-address instructions. Each instruction has 32\nbits and each address has 13 bits. Given 8,190 one-address and 16,384\nzero-address instructions, find the maximum number of two-address instructions.",
+  "solution": "1. Two 13-bit addresses leave 6 opcode bits, giving 64 prefixes. Each prefix can expand\ninto 8,192 one-address codes.\n\n2. A one-address code can itself expand into 8,192 zero-address operations. The 16,384\nzero-address operations consume two such codes.\n\n3. The one-address requirement plus these two codes is 8,190 + 2 = 8,192. This consumes\nexactly one short prefix.",
+  "key": "63 two-address instructions.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "63"
+ },
+ {
+  "n": 28,
+  "page": 5,
+  "text": "A system has 6-bit addresses, 12 two-address instructions, 250 one-address\ninstructions and 384 zero-address instructions. What instruction length is required?",
+  "solution": "1. Count complete instruction bit patterns. Each two-address operation needs 2¹² patterns\nfor all operand combinations, and each one-address operation needs 2⁶.\n\n2. Total = 12 × 4,096 + 250 × 64 + 384 = 49,152 + 16,000 + 384 = 65,536.\n\n3. An instruction must distinguish all these patterns. Exactly 2¹⁶ patterns fit in 16 bits.",
+  "key": "16 bits.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "16"
+ },
+ {
+  "n": 29,
+  "page": 6,
+  "text": "A system uses 20-bit instructions and 8-bit addresses. It supports both one- and\ntwo-address instructions. For x two-address instructions, let a and b be the\nmaximum and minimum possible counts of one-address instructions. What is the\nmaximum value of a − b?",
+  "solution": "1. Two addresses leave 4 bits for a short opcode. Both formats must exist, so 1 ≤ x ≤ 15.\n\n2. The largest one-address count for fixed x is a = (16 − x) × 256. The smallest\nimplemented count is b = 1 if unused codes are allowed.\n\n3. Choose x = 1 to maximize a. This gives 15 × 256 = 3,840. Subtract b.",
+  "key": "Maximum a − b = 3,839.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "3839"
+ },
+ {
+  "n": 30,
+  "page": 6,
+  "text": "For the system in Q029, as x varies, what are the largest and smallest possible\nvalues of the maximum number of one-address instructions?",
+  "solution": "1. From Q029 the capacity for one-address operations is (16 − x) × 256.\n\n2. The expression falls as x increases. At x = 1, the capacity is 15 × 256. At x = 15, it is 1\n× 256.\n\n3. These are bounds on capacity. A designer may implement fewer instructions than the\navailable capacity.",
+  "key": "Largest 3,840 and smallest 256.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "context": "A system uses 20-bit instructions and 8-bit addresses. It supports both one- and\ntwo-address instructions. For x two-address instructions, let a and b be the\nmaximum and minimum possible counts of one-address instructions. What is the\nmaximum value of a − b?",
+  "kind": "Self-check",
+  "answer": "Largest 3,840 and smallest 256."
+ },
+ {
+  "n": 31,
+  "page": 6,
+  "text": "A system uses a-bit instructions and supports 2^m bytes of memory. It has t\ntwo-address, w one-address and z zero-address instructions. Which expression is\ncorrect?\nA. 2^a = 2^m × t + w + z\nB. 2^a = 2^(2m) × t + 2^m × w + z\nC. 2^a = 2^(3m) × t + 2^(2m) × w + 2^m × z\nD. 2^a = 2^(2m) × t + 2^m × w − z",
+  "solution": "1. Assuming byte addressing, each address has m bits. Two independent addresses give\n2^(2m) operand combinations for each of t operations.\n\n2. The w one-address operations consume w × 2^m patterns. Each of the z zero-address\noperations consumes one.\n\n3. Add disjoint pattern counts and equate them to 2^a for a fully occupied encoding. With\nunused patterns the sum would be smaller.",
+  "key": "B — 2^a = 2^(2m) × t + 2^m × w + z.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 32,
+  "page": 6,
+  "text": "A CPU has 128 registers, 64 KB of byte-addressable memory and 4-byte\ninstructions. Each R-type instruction has an opcode and two registers. Each I-type\nhas an opcode, a register and a 9-bit immediate. Each M-type has an opcode and a\nmemory address. Given 3,072 R-type and 252 I-type instructions, what is the\nmaximum number of M-type instructions?",
+  "solution": "1. A register needs 7 bits and a memory address needs 16 bits. A four-byte instruction has\n32 bits.\n\n2. R-type uses 14 operand bits. I-type uses 7 + 9 = 16 and M-type uses 16. Count space in\nunits of a 16-bit opcode prefix.\n\n3. Each prefix accommodates four R-type operations using the extra two bits. Reserve\n3,072 ÷ 4 = 768 prefixes for R-type and 252 for I-type.",
+  "key": "65,536 − 768 − 252 = 64,516 M-type instructions.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "64516"
+ },
+ {
+  "n": 33,
+  "page": 6,
+  "text": "In a two-address register-memory architecture, the first operand is a register and is\nalso the destination. X, Y, Z and M are memory operands. What is the minimum\nnumber of registers required to execute this code without spilling?\nt1 = X + Y      t2 = t1 + Z      t3 = t2 + t1\nt4 = t2 + M     t5 = t3 − t4",
+  "solution": "1. Compute t1 by loading X into R1 and adding Y. Copy R1 to R2 and add Z to R2. R1 holds\nt1 and R2 holds t2.\n\n2. Both values must remain available at this point. Compute t3 by adding R2 into R1,\nreusing the register whose t1 value is no longer needed.\n\n3. Add M to R2 to obtain t4. Subtract R2 from R1 to obtain t5. No intermediate value was\nspilled.",
+  "key": "2 registers with register copies and normal reuse of dead values. A separate destination for t3 would use 3, but is unnecessary here.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "2"
+ },
+ {
+  "n": 34,
+  "page": 7,
+  "text": "A system has 50 registers and variable-length instructions of up to 32 bits. Each\ninstruction has an opcode. The four types have the following additional fields and\ncounts. How wide is a memory address in bits?\nType 1 — two registers, 9 instructions\nType 2 — one register, 18 instructions\nType 3 — one memory address, 17 instructions\nType 4 — one register and one memory address, 13 instructions",
+  "solution": "1. Count 9 + 18 + 17 + 13 = 57 operations. A common opcode needs 6 bits. Selecting one\nof 50 registers also needs 6 bits.\n\n2. Type 4 has the longest operand list involving a memory address. It contains the opcode,\nregister and address.\n\n3. Subtract the two known fields from the 32-bit maximum.",
+  "key": "32 − 6 − 6 = 20 address bits with a common opcode width.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "20"
+ },
+ {
+  "n": 35,
+  "page": 7,
+  "text": "A PC-relative branch has target address 772 and offset 168. If each instruction\noccupies four memory locations, what is the address of the branch instruction?",
+  "solution": "1. PC-relative addressing uses the next instruction as the base. Subtract the offset from\nthe target to recover that base.\n\n2. Next PC = 772 − 168 = 604. The current instruction begins four locations earlier.",
+  "key": "604 − 4 = 600.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "600"
+ },
+ {
+  "n": 36,
+  "page": 7,
+  "text": "A PC-relative branch at address 496 jumps to address 668. Each instruction\noccupies two memory locations. How many instructions does the branch skip?",
+  "solution": "1. The next sequential address is 496 + 2 = 498.\n\n2. The distance skipped is 668 − 498 = 170 addressable locations. Each instruction\noccupies two locations.",
+  "key": "170 ÷ 2 = 85 skipped instructions.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "kind": "NAT",
+  "answer": "85"
+ },
+ {
+  "n": 37,
+  "page": 7,
+  "text": "A six-word instruction adds two operands and stores the result in the first. The first\noperand uses register indirect addressing and the second uses indirect addressing.\nEach operand occupies four words and each address occupies two words. A\none-word memory access takes 20 ns. Decoding takes 2 ns and each ALU operation\ntakes 2 ns. What is the total time to execute the instruction?\nOpcode   Mode 1   Mode 2   Address 1   Address 2",
+  "solution": "1. Fetch the six-word instruction in 6 × 20 = 120 ns. Add 2 ns for decoding.\n\n2. Register indirect addressing supplies the first address directly, so reading its four-word\noperand costs 80 ns.\n\n3. For the second operand, read a two-word pointer and four words of data. This costs (2 +\n4) × 20 = 120 ns.\n\n4. Add 2 ns for arithmetic and 4 × 20 = 80 ns to write the destination. Assume serialized\naccesses and no extra register delay.",
+  "key": "120 + 2 + 80 + 120 + 2 + 80 = 404 ns.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "404"
+ },
+ {
+  "n": 38,
+  "page": 7,
+  "text": "How does the total time in Q037 change if the first operand uses indexed\naddressing? Give the new total.",
+  "solution": "1. Indexed addressing calculates the effective address by adding an index to the address\nfield.\n\n2. This requires one additional ALU operation. The instruction fetch, operand reads and\nresult write remain unchanged from Q037.",
+  "key": "404 + 2 = 406 ns.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "context": "A six-word instruction adds two operands and stores the result in the first. The first\noperand uses register indirect addressing and the second uses indirect addressing.\nEach operand occupies four words and each address occupies two words. A\none-word memory access takes 20 ns. Decoding takes 2 ns and each ALU operation\ntakes 2 ns. What is the total time to execute the instruction?\nOpcode   Mode 1   Mode 2   Address 1   Address 2",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "406"
+ },
+ {
+  "n": 39,
+  "page": 8,
+  "text": "True or false? An opcode always denotes only the operation.\nTrue\nFalse",
+  "solution": "1. The opcode identifies an operation. Some instruction sets also encode the operand size\nor addressing form in the selected opcode.\n\n2. For example, an implied-operand instruction can specify the accumulator without a\nseparate operand field.",
+  "key": "False. The opcode can convey more than the operation alone.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 40,
+  "page": 8,
+  "text": "True or false? The CPU decodes only the opcode first.\nTrue\nFalse",
+  "solution": "1. In a simple sequential decoder the opcode identifies the instruction and helps determine\nhow to interpret the remaining fields.\n\n2. That is the classroom reason for saying the opcode is decoded first. Hardware with fixed\nfield positions can decode registers and instruction class in parallel.",
+  "key": "True in the simplified sequential model. The word “only” is not a general hardware requirement.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 41,
+  "page": 8,
+  "text": "True or false? The target instruction is the effective address of a branch instruction.\nTrue\nFalse",
+  "solution": "1. The effective address of a branch specifies where execution will continue if the branch is\ntaken.\n\n2. The target instruction is the content fetched from that location. A location and the\ninstruction stored there are different objects.",
+  "key": "False.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 42,
+  "page": 8,
+  "text": "True or false? On a 32-bit CPU, a one-word instruction occupies 5 bytes.\nTrue\nFalse",
+  "solution": "1. Under the usual 32-bit word convention, one word contains 32 bits.\n\n2. Divide by eight bits per byte. A one-word instruction occupies 4 bytes. The stated size\nwould require 40 bits.",
+  "key": "False.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 43,
+  "page": 8,
+  "text": "True or false? All instructions always use all four phases of the instruction cycle.\nTrue\nFalse",
+  "solution": "1. A simplified cycle may separate instruction fetch, decode, operand access and\nexecution.\n\n2. An instruction using an implied operand needs no separate data-memory fetch. A NOP\nalso needs no data write-back. Logical phases can be skipped or combined.",
+  "key": "False.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 44,
+  "page": 8,
+  "text": "True or false? If a PC-relative instruction is stored at address 150, its effective\naddress is 150 + offset.\nTrue\nFalse",
+  "solution": "1. The PC-relative base normally points past the current instruction after fetch.\n\n2. If the instruction spans L address units, the target is 150 + L + offset. For a one-unit\ninstruction the base would be 151.",
+  "key": "False under the next-PC convention.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 45,
+  "page": 8,
+  "text": "True or false? If a CPU uses an x-bit opcode, it always supports exactly 2^x\ninstructions.\nTrue\nFalse",
+  "solution": "1. An x-bit opcode has 2^x possible patterns. This counts encodings.\n\n2. Some patterns may be reserved or unused. For example, a 3-bit field can encode eight\npatterns while implementing only six operations.",
+  "key": "False. Capacity does not imply that every code is used.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 46,
+  "page": 8,
+  "text": "True or false? The offset for a PC-relative branch is decided at run time.\nTrue\nFalse",
+  "solution": "1. The assembler or linker usually computes a direct PC-relative displacement from the\ntarget and the next instruction’s address.\n\n2. At run time the CPU adds that encoded displacement to the PC and evaluates any\ncondition. Computing the target is distinct from choosing the displacement.",
+  "key": "False for an ordinary direct PC-relative branch.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 47,
+  "page": 8,
+  "text": "True or false? Simpler addressing modes make pipelined CPU design easier.\nTrue\nFalse",
+  "solution": "1. Complex addressing can require extra memory references or multiple address\ncalculations before an operand is ready.\n\n2. Simple addressing gives more predictable work per stage and makes timing and hazard\nmanagement easier.",
+  "key": "True.",
+  "lecture": "02",
+  "topic": "Instruction encoding and addressing",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 48,
+  "page": 9,
+  "text": "Two bits in an instruction indicate whether an index register is used and, if so,\nwhich register. How many index registers can the machine support at most?",
+  "solution": "1. Two bits provide 2² = 4 patterns.\n\n2. One pattern must indicate that no index register is used. Each remaining pattern can\nselect one register.",
+  "key": "4 − 1 = 3 index registers.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "kind": "NAT",
+  "answer": "3"
+ },
+ {
+  "n": 49,
+  "page": 9,
+  "text": "A system supports both one- and two-address instructions. Instructions are 20 bits\nlong and addresses are 7 bits long. Which counts of one-address instructions are\npossible? Select all that apply.\nA. 1     B. 128     C. 8,063     D. 8,192",
+  "solution": "1. A two-address instruction uses 14 operand bits. The remaining 6 bits provide 64\nprefixes.\n\n2. Reserve at least one prefix for a two-address instruction. Each of the other 63 can\nexpand into 2⁷ = 128 one-address codes.\n\n3. The maximum is 63 × 128 = 8,064. With unused codes allowed, 1, 128 and 8,063 all fit.\nA count of 8,192 consumes every prefix.",
+  "key": "A, B and C.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "kind": "MSQ",
+  "answer": "A, B, C"
+ },
+ {
+  "n": 50,
+  "page": 9,
+  "text": "A system supports register and memory addressing. Memory addressing uses an\nextra bit to distinguish direct from indirect addressing. Each fixed-length instruction\nhas an opcode, a mode field and one 18-bit address field. If the system supports 51\ninstructions, what is the instruction length in bits?",
+  "solution": "1. The 51 instructions require 6 opcode bits because 32 < 51 ≤ 64.\n\n2. One mode bit distinguishes register from memory and another distinguishes direct from\nindirect memory addressing.\n\n3. Fixed length reserves both mode bits even in the register case. Add the 18-bit address.",
+  "key": "6 + 2 + 18 = 26 bits.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "kind": "NAT",
+  "answer": "26"
+ },
+ {
+  "n": 51,
+  "page": 9,
+  "text": "Which addressing mode requires the most CPU time to calculate the effective\naddress?\nA. Register     B. Register indirect     C. Direct     D. PC-relative",
+  "solution": "1. Register mode identifies a register. Register indirect mode reads a register containing\nthe address. Direct mode supplies the address itself.\n\n2. PC-relative addressing also adds the displacement to the PC. The question concerns\naddress calculation, excluding the later operand fetch.",
+  "key": "D — PC-relative, assuming the extra addition takes time on the modeled CPU.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "kind": "MCQ",
+  "answer": "D"
+ },
+ {
+  "n": 52,
+  "page": 9,
+  "text": "A two-word, one-address instruction starts at address a in word-addressable\nmemory. The first word contains the opcode and mode. The second contains the\naddress value m. The index register contains n. Find the effective address for each\nmode.\na) Direct     b) PC-relative     c) Indexed",
+  "solution": "1. Direct mode takes the address field literally. Its value is m.\n\n2. The instruction occupies locations a and a + 1. The PC therefore points to a + 2 after\nfetch. Add the displacement m.\n\n3. Indexed mode adds the register contents n to the address field m.",
+  "key": "a) m. b) a + 2 + m. c) m + n.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "kind": "Self-check",
+  "answer": "a) m. b) a + 2 + m. c) m + n."
+ },
+ {
+  "n": 53,
+  "page": 9,
+  "text": "A CPU runs at 100 MHz with an average CPI of 4. What is the average instruction\nexecution time?",
+  "solution": "1. Clock period is the reciprocal of frequency. At 100 × 10⁶ cycles/s, each cycle takes 10\nns.\n\n2. Multiply the cycle time by the average of four cycles per instruction.",
+  "key": "4 × 10 = 40 ns per instruction.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "40"
+ },
+ {
+  "n": 54,
+  "page": 10,
+  "text": "A 500 MHz CPU executes a 100-instruction program with an average CPI of 7. How\nmany microseconds does the program take?",
+  "solution": "1. Total cycles = 100 instructions × 7 cycles per instruction = 700.\n\n2. At 500 MHz the CPU completes 500 cycles per microsecond. Divide the cycle count by\nthis rate.",
+  "key": "700 ÷ 500 = 1.4 µs.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "unit": "µs",
+  "kind": "NAT",
+  "answer": "1.4"
+ },
+ {
+  "n": 55,
+  "page": 10,
+  "text": "A 2 GHz CPU executes n instructions in 1.5 µs at an average CPI of 6. It then\nexecutes 1.5n instructions at an average CPI of 5. How long does the second run\ntake in microseconds? Round to two decimal places.",
+  "solution": "1. At 2 GHz the CPU runs 2,000 cycles per microsecond. In 1.5 µs it executes 3,000 cycles.\n\n2. Divide by the initial CPI of 6 to find n = 500. The second run has 1.5 × 500 = 750\ninstructions.\n\n3. At CPI 5 the second run takes 3,750 cycles. Divide by 2,000 cycles/µs to obtain 1.875 µs.",
+  "key": "1.88 µs to two decimal places.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "unit": "µs",
+  "kind": "NAT",
+  "answer": "1.875:1.88"
+ },
+ {
+  "n": 56,
+  "page": 10,
+  "text": "A RISC machine has 4-byte instructions. Conditional and unconditional branches use\nPC-relative byte offsets measured from the next instruction. A program has 200\ninstructions numbered I1 to I200. Its only branch, I117, targets I53. Find the offset\nin decimal.",
+  "solution": "1. The branch is I117, so the relative base is I118.\n\n2. Measure the signed displacement in instructions. Target minus base = 53 − 118 = −65.\n\n3. Each instruction is four bytes. A backward branch has a negative displacement.",
+  "key": "−65 × 4 = −260 bytes.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "unit": "bytes",
+  "kind": "NAT",
+  "answer": "-260"
+ },
+ {
+  "n": 57,
+  "page": 10,
+  "text": "A CPU has three instructions with the control signals shown below. Which logic\nfunction generates the hardwired control signal Ain?\nStep   I1                I2                I3\nT1     Ain, Bout, Cin    Cin, Bout, Din    Din, Aout\nT2     PCout, Bin        Aout, Bin         Ain, Bout\nT3     Zout, Ain         Zout, Ain         Zout, Ain\nT4     Bin, Cout         Bin, Cout         Dout, Ain\nT5     End               End               End\nA. T1·I1 + T2·I3 + T4·I3 + T3\nB. (T1 + T2 + T3)·I3 + T1·I1\nC. (T1 + T2)·I1 + (T2 + T4)·I3 + T3\nD. (T1 + T2)·I2 + (T1 + T3)·I1 + T3",
+  "solution": "1. Scan the I1 column for Ain. It occurs at T1 and T3. I2 asserts Ain only at T3. I3 asserts it\nat T2, T3 and T4.\n\n2. Write a product for each active instruction and time pair. The terms are I1·T1, I1·T3,\nI2·T3, I3·T2, I3·T3 and I3·T4.\n\n3. Exactly one of the three instructions is active, so T3·(I1 + I2 + I3) reduces to T3. Keep\nthe three remaining terms.",
+  "key": "A — T1·I1 + T2·I3 + T4·I3 + T3.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 58,
+  "page": 10,
+  "text": "A control unit generates 150 control signals divided into seven groups of mutually\nexclusive signals. The group sizes are 30, 16, 19, 9, 27, 34 and 15. How many bits\nper control word can vertical microprogramming save compared with horizontal\nmicroprogramming?",
+  "solution": "1. Horizontal control uses one bit per signal, giving 150 bits.\n\n2. Vertical control selects one signal or none in each group. For g signals, choose the\nsmallest width that can encode g + 1 choices.\n\n3. For 30, 16, 19, 9, 27, 34 and 15 signals, the widths are 5, 5, 5, 4, 5, 6 and 4 bits. Their\nsum is 34.",
+  "key": "With an idle code in each group the saving is 150 − 34 = 116 bits. The lecture’s 117 assumes no idle code for the group of 16, reducing that field to 4 bits.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "kind": "NAT",
+  "answer": "116;117"
+ },
+ {
+  "n": 59,
+  "page": 11,
+  "text": "A microprogrammed control unit generates 32 control signals. At most two signals\ncan be active in any microinstruction. What is the minimum number of bits needed\nin the control word to generate the signals?",
+  "solution": "1. Count all allowed selections. There is one empty set, 32 single signals and 32 × 31 ÷ 2\n= 496 distinct pairs.\n\n2. The total is 529 states. Nine bits give only 512 codes, whereas ten give 1,024.\n\n3. If the implementation instead uses two independent selectors, each needs 33 codes\nincluding idle, so each takes 6 bits.",
+  "key": "10 bits is the unrestricted minimum. The lecture’s two-selector design uses 12 bits.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "kind": "NAT",
+  "answer": "10"
+ },
+ {
+  "n": 60,
+  "page": 11,
+  "text": "A microprogrammed control unit supports 64 instructions and generates 64 control\nwords per instruction. Each microinstruction has a horizontal field for 122 control\nsignals, a multiplexer field selecting one of seven inputs and a next-address field.\nHow much control memory is required?",
+  "solution": "1. The control store holds 64 × 64 = 4,096 words. Addressing them needs 12 bits.\n\n2. The horizontal field has 122 bits. Selecting one of seven inputs needs 3 bits. Add the\nnext address to obtain 122 + 3 + 12 = 137 bits per word.\n\n3. Multiply depth by width. 4,096 × 137 = 561,152 bits. Divide by 1,024 to express the\nresult in Kibits.",
+  "key": "548 Kibits, equivalent to 68.5 KiB.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "unit": "Kibits",
+  "kind": "NAT",
+  "answer": "548"
+ },
+ {
+  "n": 61,
+  "page": 11,
+  "text": "A vertical microprogrammed control unit generates 50 signals. Up to four of the first\n43 and any one of the remaining seven can be active simultaneously. Each\nmicroinstruction also has a 3-bit multiplexer select field and a 10-bit address field.\nHow much control memory is required?",
+  "solution": "1. Use four independent selectors for the first 43 signals. Each has 44 choices including\nidle, requiring 6 bits. Together they use 24 bits.\n\n2. Selecting any one of the remaining seven signals or none takes 3 bits. Add the 3-bit\nmultiplexer field and 10-bit address.\n\n3. The total width is 24 + 3 + 3 + 10 = 40 bits. A 10-bit next address gives 1,024 control\nwords.",
+  "key": "40 Kibits with four selectors. The lecture uses a 7-bit one-hot field for the last group instead of 3 encoded bits, giving 44 Kibits.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "unit": "Kibits",
+  "kind": "Self-check",
+  "answer": "40 Kibits with four selectors. The lecture uses a 7-bit one-hot field for the last group instead of 3 encoded bits, giving 44 Kibits."
+ },
+ {
+  "n": 62,
+  "page": 11,
+  "text": "True or false? A CPU with a lower MIPS rating can outperform a CPU with a higher\nMIPS rating.\nTrue\nFalse",
+  "solution": "1. MIPS measures millions of instructions per second. Program time also depends on the\nnumber of instructions required.\n\n2. A 100 MIPS CPU running 100 million instructions takes 1 second. A 150 MIPS CPU\nneeding 300 million instructions takes 2 seconds for the same task.",
+  "key": "True. Fewer instructions can outweigh a lower instruction rate.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 63,
+  "page": 11,
+  "text": "True or false? The MIPS rating is directly proportional to CPU cycle time.\nTrue\nFalse",
+  "solution": "1. At a fixed average CPI, one instruction takes CPI × cycle time seconds.\n\n2. MIPS = 1 ÷ (CPI × cycle time × 10⁶). Increasing the period reduces the instruction rate.",
+  "key": "False. The relationship is inverse at fixed CPI.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 64,
+  "page": 11,
+  "text": "True or false? Average instruction execution time for a non-pipelined CPU is\nconstant.\nTrue\nFalse",
+  "solution": "1. Average time per instruction equals average CPI times clock period.\n\n2. A non-pipelined CPU can still take different numbers of cycles for arithmetic, memory\nand branch instructions. A change in the instruction mix changes average CPI.",
+  "key": "False in general. A fixed-cycle implementation is a special case.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 65,
+  "page": 11,
+  "text": "True or false? A horizontal microprogrammed control unit has a wider control word\nthan a vertical one.\nTrue\nFalse",
+  "solution": "1. Horizontal microcode typically uses one control bit per signal. Many signals can be\nasserted directly together.\n\n2. Vertical microcode encodes choices in shorter fields and uses decoders to recover the\nsignals.",
+  "key": "True for the usual comparison. Horizontal words are wider.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 66,
+  "page": 11,
+  "text": "True or false? A hardwired control unit needs clock inputs to generate the next set\nof control signals.\nTrue\nFalse",
+  "solution": "1. In a synchronous hardwired controller, a state register or timing counter advances on\nclock edges.\n\n2. Combinational logic uses the current state, opcode and flags to generate the signals for\neach step. Clocking advances the state to the next step.",
+  "key": "True for the synchronous controller assumed in the lecture.",
+  "lecture": "03",
+  "topic": "CPU performance and control units",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 67,
+  "page": 12,
+  "text": "Represent decimal −2 in IEEE 754 single-precision floating-point format.",
+  "solution": "1. Convert the magnitude to binary. 2 = 10₂ = 1.0 × 2¹. The negative sign gives sign bit 1.\n\n2. Add the single-precision bias 127 to the exponent. 1 + 127 = 128 = 10000000₂.\n\n3. Remove the implicit leading 1. The fraction consists of 23 zeros. Join sign, exponent and\nfraction.",
+  "key": "1 10000000 00000000000000000000000, or hexadecimal C0000000.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "1 10000000 00000000000000000000000, or hexadecimal C0000000."
+ },
+ {
+  "n": 68,
+  "page": 12,
+  "text": "Represent the binary number +0.0001101 in IEEE 754 single-precision\nfloating-point format.",
+  "solution": "1. Move the binary point four places right. The normalized number is +1.101 × 2⁻⁴, so the\nsign bit is 0.\n\n2. The stored exponent is −4 + 127 = 123 = 01111011₂.\n\n3. Omit the leading 1. Write 101 followed by 20 zeros as the 23-bit fraction.",
+  "key": "0 01111011 10100000000000000000000, or hexadecimal 3DD00000.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "0 01111011 10100000000000000000000, or hexadecimal 3DD00000."
+ },
+ {
+  "n": 69,
+  "page": 12,
+  "text": "Which decimal value is closest to the following IEEE 754 single-precision number?\n00111110011011010000000000000000\nA. 1.45 × 10¹     B. 1.45 × 10⁻¹     C. 2.27 × 10¹     D. 2.27 × 10⁻¹",
+  "solution": "1. Split the printed bits into sign 0, exponent 01111100 and fraction\n11011010000000000000000.\n\n2. The exponent is 124 − 127 = −3. The significand is 1 + 1/2 + 1/4 + 1/16 + 1/32 +\n1/128 = 1.8515625.\n\n3. Scale by 2⁻³. The exact value is 0.2314453125. Option D gives 0.227, only\n0.0044453125 away. The other small option is 0.145.",
+  "key": "D — 2.27 × 10⁻¹ is the closest choice, not the exact value.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "MCQ",
+  "answer": "D"
+ },
+ {
+  "n": 70,
+  "page": 12,
+  "text": "What decimal value is closest to the following IEEE 754 single-precision number?\n00111111010100000000000000000000",
+  "solution": "1. Split the bits into sign 0, exponent 01111110 and fraction 101 followed by zeros.\n\n2. The unbiased exponent is 126 − 127 = −1. The significand is 1 + 1/2 + 1/8 = 1.625.\n\n3. Scale the significand by 2⁻¹.",
+  "key": "1.625 ÷ 2 = 0.8125.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "NAT",
+  "answer": "0.8125"
+ },
+ {
+  "n": 71,
+  "page": 12,
+  "text": "An IEEE 754 single-precision number has sign, exponent and mantissa fields. Which\nexponent and mantissa represent the smallest strictly positive number?\n     Exponent     Mantissa\n1.   00000001     00000000000000000000001\n2.   00000001     00000000000000000000000\n3.   00000000     00000000000000000000000\n4.   00000000     00000000000000000000001",
+  "solution": "1. An all-zero exponent permits subnormal numbers, which are smaller in magnitude than\nthe smallest positive normal number.\n\n2. An all-zero fraction as well would encode zero. Set just the least significant fraction bit to\nobtain the smallest positive value.\n\n3. This bit contributes 2⁻²³ times the subnormal scale 2⁻¹²⁶.",
+  "key": "Choice 4 — exponent 00000000 and fraction ending in 1, giving 2⁻¹⁴⁹.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "MCQ",
+  "answer": "D"
+ },
+ {
+  "n": 72,
+  "page": 13,
+  "text": "What is the largest finite IEEE 754 single-precision number?",
+  "solution": "1. Use sign 0 and the largest finite exponent field, 254. The all-ones exponent is reserved\nfor infinities and NaNs.\n\n2. Unbias the exponent. 254 − 127 = 127. Set all 23 fraction bits to one for significand 2 −\n2⁻²³.\n\n3. Multiply the maximum significand by 2¹²⁷.",
+  "key": "(2 − 2⁻²³) × 2¹²⁷ ≈ 3.4028235 × 10³⁸.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "(2 − 2⁻²³) × 2¹²⁷ ≈ 3.4028235 × 10³⁸."
+ },
+ {
+  "n": 73,
+  "page": 13,
+  "text": "What is the smallest finite IEEE 754 single-precision number?",
+  "solution": "1. “Smallest” in numerical order means most negative. Use sign bit 1 and maximize the\nfinite magnitude.\n\n2. The largest finite exponent is 254 − 127 = 127. The largest significand is 2 − 2⁻²³.\n\n3. Apply the negative sign to their product.",
+  "key": "−(2 − 2⁻²³) × 2¹²⁷ ≈ −3.4028235 × 10³⁸.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "−(2 − 2⁻²³) × 2¹²⁷ ≈ −3.4028235 × 10³⁸."
+ },
+ {
+  "n": 74,
+  "page": 13,
+  "text": "What is the largest denormalized IEEE 754 single-precision number?",
+  "solution": "1. A subnormal has exponent field zero, no implicit leading 1 and scale 2⁻¹²⁶.\n\n2. With sign 0, set all 23 fraction bits to one. Their sum is 1 − 2⁻²³.\n\n3. Multiply the fraction by the scale. This is one subnormal step below the smallest positive\nnormal.",
+  "key": "(1 − 2⁻²³) × 2⁻¹²⁶ = (2²³ − 1) × 2⁻¹⁴⁹.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "(1 − 2⁻²³) × 2⁻¹²⁶ = (2²³ − 1) × 2⁻¹⁴⁹."
+ },
+ {
+  "n": 75,
+  "page": 13,
+  "text": "What is the smallest denormalized IEEE 754 single-precision number?",
+  "solution": "1. Among signed subnormals, the smallest value is the most negative.\n\n2. Choose sign 1, zero exponent and all 23 fraction bits set. This gives magnitude (1 −\n2⁻²³) × 2⁻¹²⁶.",
+  "key": "−(2²³ − 1) × 2⁻¹⁴⁹.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "−(2²³ − 1) × 2⁻¹⁴⁹."
+ },
+ {
+  "n": 76,
+  "page": 13,
+  "text": "What is the smallest positive denormalized IEEE 754 single-precision number?",
+  "solution": "1. Set sign and exponent to zero. A nonzero fraction is required to exclude zero.\n\n2. Use just the last fraction bit, of weight 2⁻²³. Multiply by the subnormal scale 2⁻¹²⁶.",
+  "key": "2⁻¹⁴⁹ ≈ 1.4013 × 10⁻⁴⁵.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "2⁻¹⁴⁹ ≈ 1.4013 × 10⁻⁴⁵."
+ },
+ {
+  "n": 77,
+  "page": 13,
+  "text": "What is the largest negative denormalized IEEE 754 single-precision number?",
+  "solution": "1. The largest negative number is the one closest to zero. Negative zero is not a\nsubnormal.\n\n2. Use sign 1, exponent zero and just the last fraction bit. Its magnitude is 2⁻²³ × 2⁻¹²⁶.",
+  "key": "−2⁻¹⁴⁹ ≈ −1.4013 × 10⁻⁴⁵.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "−2⁻¹⁴⁹ ≈ −1.4013 × 10⁻⁴⁵."
+ },
+ {
+  "n": 78,
+  "page": 13,
+  "text": "How many 8-bit characters per second can a 660-bit/s serial link transmit if each\nframe contains one start bit, eight data bits and two stop bits?",
+  "solution": "1. Each character occupies 1 + 8 + 2 = 11 line bits, including framing.\n\n2. Divide the line rate by the total bits per character. The eight data bits already represent\none character.",
+  "key": "660 ÷ 11 = 60 characters/s.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "unit": "characters/s",
+  "kind": "NAT",
+  "answer": "60"
+ },
+ {
+  "n": 79,
+  "page": 14,
+  "text": "An asynchronous link transmits 8-bit characters with one start bit and two stop bits\nper character.\na) What is the transmission efficiency?\nb) If the line rate is 2,200 bits/s, what is the effective rate in bytes/s?",
+  "solution": "1. A frame has 11 transmitted bits, of which 8 are useful. Efficiency = 8/11 × 100%.\n\n2. The line carries 2,200 ÷ 11 = 200 complete frames per second. Each carries one byte.",
+  "key": "a) 72.73%. b) 200 bytes/s.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "Self-check",
+  "answer": "a) 72.73%. b) 200 bytes/s."
+ },
+ {
+  "n": 80,
+  "page": 14,
+  "text": "A link between two computers uses start-stop transmission with one start bit and\none stop bit at 23.7 kbits/s. What effective transmission rate do the computers see?\nA. 237 bytes/s     B. 237 bytes/s     C. 2,370 bytes/s     D. 2,300 bytes/s",
+  "solution": "1. Use an 8-bit character. One start bit and one stop bit increase the frame length to 10\nbits.\n\n2. Convert 23.7 kbits/s to 23,700 bits/s. Divide by 10 transmitted bits per byte. The\nduplicate 237 choices do not affect the result.",
+  "key": "C — 2,370 bytes/s.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "kind": "MCQ",
+  "answer": "C"
+ },
+ {
+  "n": 81,
+  "page": 14,
+  "text": "A device transfers data byte by byte at 20 KB/s. The interrupt overhead is x µs per\nbyte. Transfers between the device interface register and CPU or memory take\nnegligible time. The minimum performance gain of interrupt-driven over\nprogram-controlled I/O is 20. Find x.",
+  "solution": "1. Using decimal transfer units, 20 KB/s = 20,000 bytes/s. Each byte arrives every\n1,000,000 ÷ 20,000 = 50 µs.\n\n2. Program-controlled I/O occupies the CPU throughout the wait. Interrupt-driven I/O uses x\nµs per byte in this model.\n\n3. Set the CPU-time ratio 50/x = 20 and solve for x.",
+  "key": "x = 2.5 µs per interrupt.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "unit": "µs",
+  "kind": "NAT",
+  "answer": "2.5"
+ },
+ {
+  "n": 82,
+  "page": 14,
+  "text": "A device transfers data byte by byte at x KB/s. Interrupt overhead is 5 µs per byte.\nTransfers between the device interface register and CPU or memory take negligible\ntime. The minimum performance gain of interrupt-driven over program-controlled\nI/O is 40. Find x.",
+  "solution": "1. The modeled gain is the byte interval divided by interrupt overhead. Thus the interval is\n40 × 5 = 200 µs.\n\n2. The device transfers 1,000,000 ÷ 200 = 5,000 bytes per second. Convert using 1 KB/s =\n1,000 bytes/s.",
+  "key": "x = 5 KB/s.",
+  "lecture": "04",
+  "topic": "Floating-point numbers and serial I/O",
+  "unit": "KB/s",
+  "kind": "NAT",
+  "answer": "5"
+ },
+ {
+  "n": 83,
+  "page": 15,
+  "text": "A DMA controller has a 10-bit data count register. A 10,245 KB file must be\ntransferred from disk to byte-addressable main memory. What is the minimum\nnumber of times the DMA controller must obtain control of the system bus from the\nprocessor?",
+  "solution": "1. With binary KB, the file has 10,245 × 1,024 = 10,490,880 bytes.\n\n2. A 10-bit unsigned counter can hold values 0 through 1,023. Assume it stores the actual\nbyte count and DMA holds the bus for a whole burst.\n\n3. Dividing by 1,023 gives 10,255 full bursts with 15 bytes remaining. The last 15 bytes\nstill require one grant.",
+  "key": "10,256 grants. If the controller encodes length minus one, each grant can cover 1,024 bytes and the count becomes 10,245.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "NAT",
+  "answer": "10256;10245"
+ },
+ {
+  "n": 84,
+  "page": 15,
+  "text": "A DMA module transfers one 8-bit character to memory in one CPU cycle using\ncycle stealing at regular intervals. The CPU runs at 2 MHz and uses 0.5% of its\ncycles for DMA. What is the device’s data transfer rate in bits/s?",
+  "solution": "1. A 2 MHz CPU has 2,000,000 cycles each second. The fraction used by DMA is 0.5/100 =\n0.005.\n\n2. DMA receives 2,000,000 × 0.005 = 10,000 cycles/s. Each cycle carries one 8-bit\ncharacter.",
+  "key": "10,000 × 8 = 80,000 bits/s.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "unit": "bits/s",
+  "kind": "NAT",
+  "answer": "80000"
+ },
+ {
+  "n": 85,
+  "page": 15,
+  "text": "An 8-bit DMA device operates in cycle-stealing mode with single transfers. Each\ntransfer takes four DMA clock cycles at 2 MHz. The intervening CPU machine cycle\nlasts 8 µs. What is the DMA data transfer rate?\nA. 100 KB/s     B. 200 KB/s     C. 350 KB/s     D. None of these",
+  "solution": "1. At 2 MHz each DMA clock cycle takes 0.5 µs. Four cycles require 2 µs.\n\n2. A single 8-bit transfer moves one byte. Between transfers the CPU runs for 8 µs, so each\nbyte takes 2 + 8 = 10 µs on average.\n\n3. Divide 1,000,000 µs/s by 10 µs/byte to obtain 100,000 bytes/s.",
+  "key": "A — 100 KB/s using decimal transfer units.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 86,
+  "page": 15,
+  "text": "In Q085, for what percentage of the time is the CPU blocked by DMA?",
+  "solution": "1. The interval in Q085 is 10 µs per byte. The CPU owns the bus for 8 µs and DMA occupies\nit for 2 µs.\n\n2. Blocked fraction = DMA time ÷ total interval = 2 ÷ 10.",
+  "key": "20%.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "context": "An 8-bit DMA device operates in cycle-stealing mode with single transfers. Each\ntransfer takes four DMA clock cycles at 2 MHz. The intervening CPU machine cycle\nlasts 8 µs. What is the DMA data transfer rate?\nA. 100 KB/s     B. 200 KB/s     C. 350 KB/s     D. None of these",
+  "unit": "%",
+  "kind": "NAT",
+  "answer": "20"
+ },
+ {
+  "n": 87,
+  "page": 15,
+  "text": "True or false? I/O-mapped I/O can connect more devices than memory-mapped I/O.\nTrue\nFalse",
+  "solution": "1. Isolated I/O has a separate port address space. Its size depends on the number of\nport-address bits supplied by the hardware.\n\n2. Memory-mapped I/O can use a wide memory address space. For example, a 16-bit port\nfield cannot select as many addresses as a 32-bit memory field.",
+  "key": "False as a general rule. The available address ranges determine capacity.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 88,
+  "page": 15,
+  "text": "True or false? The data format of an I/O device can be independent of the CPU’s\ndata format.\nTrue\nFalse",
+  "solution": "1. A device may transmit serial characters or samples with a width different from the CPU\nword size.\n\n2. The interface buffers, packs or converts that representation before the CPU reads it. An\n8-bit device can therefore work with a 32-bit processor.",
+  "key": "True.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 89,
+  "page": 15,
+  "text": "True or false? Internal interrupts receive service priority over external interrupts.\nTrue\nFalse",
+  "solution": "1. A synchronous exception such as an illegal instruction is tied to the current instruction\nand often has to be handled before execution continues.\n\n2. In the introductory priority model, pending ordinary external requests wait until that\nexception is handled. Actual priority rules are architecture-specific.",
+  "key": "True in the lecture’s model. Special external events can have higher priority on some CPUs.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 90,
+  "page": 15,
+  "text": "Which bus does the CPU use to select a specific I/O device for communication?\nA. Address bus     B. Data bus     C. Control bus     D. None of these",
+  "solution": "1. To select a device the CPU presents the address assigned to its port or register. Address\ndecoding activates the appropriate interface.\n\n2. The data bus carries the transferred value. The control bus specifies the type of\noperation, such as a read or write.",
+  "key": "A — Address bus.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 91,
+  "page": 16,
+  "text": "Which statements are true of I/O-mapped I/O compared with memory-mapped I/O?\n1. ALU operations cannot be performed directly on I/O data.\n2. I/O devices have their own address space.\n3. Fewer instructions are available for accessing I/O.\n4. Fewer I/O devices can be connected.\nA. 2 and 3 only     B. 2 and 4 only     C. 2, 3 and 4 only     D. All four",
+  "solution": "1. Isolated I/O uses a separate port space and dedicated I/O instructions. The CPU normally\nreads a port into a register before using an ALU operation, supporting 1 and 2.\n\n2. The conventional comparison assumes a limited I/O instruction set and fewer port\naddresses. Under those assumptions, 3 and 4 also hold.\n\n3. The port count and number of instructions are architecture choices. A separate address\nspace alone does not force either restriction.",
+  "key": "D — all four in the standard classroom comparison.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "MCQ",
+  "answer": "D"
+ },
+ {
+  "n": 92,
+  "page": 16,
+  "text": "Which statements are true of memory-mapped I/O compared with I/O-mapped I/O?\n1. ALU operations cannot be performed directly on I/O data.\n2. I/O devices do not have their own address space.\n3. Some memory space is lost.\n4. More I/O devices can be connected.\nA. 2 and 3 only     B. 2 and 4 only     C. 2, 3 and 4 only     D. All four",
+  "solution": "1. Memory-mapped device registers share the memory address space. Allocating those\naddresses to devices reduces the range available for ordinary memory, supporting 2\nand 3.\n\n2. In the lecture’s model, normal memory-operand instructions can operate on mapped\nregisters. This makes statement 1 incorrect.\n\n3. The comparison assumes a wider memory address range than the isolated port range,\nsupporting 4. Some CPUs restrict operations on device memory.",
+  "key": "C — 2, 3 and 4 under the stated comparison model.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "MCQ",
+  "answer": "C"
+ },
+ {
+  "n": 93,
+  "page": 16,
+  "text": "A device operating at x MB/s transfers data to memory using cycle-stealing DMA. It\ntakes 2 µs to transfer eight bytes once they are ready. DMA blocks the CPU for 25%\nof the time. Find x.",
+  "solution": "1. Let T be the interval between successive eight-byte groups. DMA occupies 2 µs of each\ninterval.\n\n2. The blocked fraction is 2/T = 0.25. Rearranging gives T = 8 µs.\n\n3. Throughput = 8 bytes ÷ 8 µs = 1 byte/µs = 1,000,000 bytes/s.",
+  "key": "x = 1 MB/s.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "unit": "MB/s",
+  "kind": "NAT",
+  "answer": "1"
+ },
+ {
+  "n": 94,
+  "page": 16,
+  "text": "A device transfers data at 2 MB/s using cycle-stealing DMA. It prepares and sends\none byte at a time and blocks the CPU for 5% of the time. What is the memory cycle\ntime for byte-addressable memory?",
+  "solution": "1. Use 2 MB/s = 2,000,000 bytes/s. The time between bytes is 1/2,000,000 s = 500 ns.\n\n2. Each byte requires one stolen memory cycle. That cycle occupies 5% of the 500 ns\ninterval.",
+  "key": "Memory cycle time = 0.05 × 500 = 25 ns.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "25"
+ },
+ {
+  "n": 95,
+  "page": 16,
+  "text": "For the memory in Q094, how many microseconds does the CPU need to write 2 KB\nof data to memory?",
+  "solution": "1. Q094 gives a 25 ns cycle. With byte-addressable memory and one byte written per\ncycle, the number of cycles equals the byte count.\n\n2. Using the lecture’s decimal convention, 2 KB = 2,000 bytes. Multiply by 25 ns to get\n50,000 ns.\n\n3. Divide by 1,000 to convert ns to µs. This counts active write time without additional\ncontention.",
+  "key": "50 µs for 2,000 bytes. For 2 KiB = 2,048 bytes, the time is 51.2 µs.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "context": "A device transfers data at 2 MB/s using cycle-stealing DMA. It prepares and sends\none byte at a time and blocks the CPU for 5% of the time. What is the memory cycle\ntime for byte-addressable memory?",
+  "unit": "µs",
+  "kind": "NAT",
+  "answer": "50;51.2"
+ },
+ {
+  "n": 96,
+  "page": 17,
+  "text": "Byte-addressable memory has an access rate of 2 GB/s. How many milliseconds\ndoes it take to read 2 MB?",
+  "solution": "1. Time equals data size divided by transfer rate. Use the same units for both quantities.\n\n2. In decimal units 2 GB/s = 2,000 MB/s. Thus 2 MB ÷ 2,000 MB/s = 0.001 s.",
+  "key": "1 ms. With binary MiB and GiB the corresponding time is about 0.977 ms.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "unit": "ms",
+  "kind": "NAT",
+  "answer": "1;0.9765:0.977"
+ },
+ {
+  "n": 97,
+  "page": 17,
+  "text": "A word-addressable memory has a maximum capacity of M bytes and a word size of\nW bytes. What is the minimum width of the processor’s address bus in bits?\nA. log₂(M/W)     B. 2^(M/W)     C. M/W     D. log₂(M)",
+  "solution": "1. Each address identifies a complete W-byte word. The number of distinct addresses\nrequired is M/W.\n\n2. An n-bit address bus selects up to 2^n words. Solve 2^n ≥ M/W by taking the base-two\nlogarithm.",
+  "key": "A — log₂(M/W) bits for a power-of-two word count. Otherwise round up.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 98,
+  "page": 17,
+  "text": "A decoder with m input lines and n output lines uniquely addresses a\nbyte-addressable S KB RAM. If n = 1,024, find m and S.",
+  "solution": "1. A full binary decoder with m inputs selects one of 2^m outputs. Since 1,024 = 2¹⁰, m =\n10.\n\n2. Each output selects one byte, so the total is 1,024 bytes. Divide by 1,024 bytes per KB.",
+  "key": "m = 10 and S = 1.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "Self-check",
+  "answer": "m = 10 and S = 1."
+ },
+ {
+  "n": 99,
+  "page": 17,
+  "text": "A word-addressable memory uses a 12 × 2¹² decoder to access each cell uniquely.\nEach word contains 32 bits. What is the maximum supported capacity in KB?",
+  "solution": "1. The decoder selects 2¹² = 4,096 distinct word locations.\n\n2. Each 32-bit word contains 4 bytes. Total capacity = 4,096 × 4 = 16,384 bytes.",
+  "key": "16 KB.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "unit": "KB",
+  "kind": "NAT",
+  "answer": "16"
+ },
+ {
+  "n": 100,
+  "page": 17,
+  "text": "Eight memory chips each have a capacity of 256 KB. What is their total capacity in\nMB?",
+  "solution": "1. Add the storage contributed by each chip. Eight chips give 8 × 256 = 2,048 KB.\n\n2. Divide by 1,024 KB per MB.",
+  "key": "2 MB.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "unit": "MB",
+  "kind": "NAT",
+  "answer": "2"
+ },
+ {
+  "n": 101,
+  "page": 17,
+  "text": "A memory system uses 128 × 8-bit chips. Each horizontal arrangement contains\nfour chips, and there are eight such arrangements stacked vertically. What is the\nsize of the resulting memory system?",
+  "solution": "1. Each chip has 128 entries of 8 bits. Four chips side by side share the address and yield 4\n× 8 = 32 bits per word.\n\n2. Stacking eight rows increases the depth to 8 × 128 = 1,024 words.\n\n3. Multiply depth by width. 1,024 × 32 = 32,768 bits = 4,096 bytes.",
+  "key": "1K × 32 bits, or 4 KB.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "Self-check",
+  "answer": "1K × 32 bits, or 4 KB."
+ },
+ {
+  "n": 102,
+  "page": 17,
+  "text": "A DRAM chip uses 16 address lines, A15 through A0. What hexadecimal address\nrange can be enabled by an additional chip-select (CS) signal?",
+  "solution": "1. Sixteen address bits give 2¹⁶ possible address patterns. Each hexadecimal digit\nrepresents four bits, so four digits are needed.\n\n2. All zeros yield 0x0000. All ones yield 0xFFFF. These are the bounds if chip select\nindependently enables the entire device.\n\n3. If chip select is decoded from particular high bits, a smaller subrange is possible. The\npractice question gives no decoding equation.",
+  "key": "0x0000 through 0xFFFF for an independent enable. A narrower decoded range cannot be inferred.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "Self-check",
+  "answer": "0x0000 through 0xFFFF for an independent enable. A narrower decoded range cannot be inferred."
+ },
+ {
+  "n": 103,
+  "page": 18,
+  "text": "A 32-bit-wide, 2 GB main memory is built from 64M × 8-bit RAM chips. If x is the\nnumber of horizontal arrangements and y is the number of chips per arrangement,\nfind 10x + y.",
+  "solution": "1. A 32-bit word needs y = 32 ÷ 8 = 4 chips operating in parallel.\n\n2. Main memory stores 2³¹ bytes ÷ 4 bytes per word = 2²⁹ words. Each horizontal group\nsupplies 64M = 2²⁶ words.\n\n3. The number of groups is x = 2²⁹ ÷ 2²⁶ = 8. Substitute into the requested expression.",
+  "key": "10x + y = 10 × 8 + 4 = 84.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "NAT",
+  "answer": "84"
+ },
+ {
+  "n": 104,
+  "page": 18,
+  "text": "A 16M × 8-bit RAM is built from four identical byte-addressable SRAM ICs. How\nmany address bits does each IC require?",
+  "solution": "1. A 16M × 8-bit RAM contains 16M bytes. Sharing capacity equally gives 16M ÷ 4 = 4M\nbytes per IC.\n\n2. Each byte in an IC needs a unique address. Since 4M = 4 × 2²⁰ = 2²², there are 2²² local\naddresses.",
+  "key": "22 address bits per IC. The remaining selection is handled by chip selection.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "kind": "NAT",
+  "answer": "22"
+ },
+ {
+  "n": 105,
+  "page": 18,
+  "text": "True or false? The start-stop bit scheme provides synchronization in I/O transfers.\nTrue\nFalse",
+  "solution": "1. In asynchronous serial communication, a transition to the start bit tells the receiver\nwhen a new character begins.\n\n2. The receiver samples the data using its local clock. The stop bit establishes the end of\nthe frame and the idle state before another start.",
+  "key": "True. The synchronization is per character.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 106,
+  "page": 18,
+  "text": "True or false? In a vectored interrupt system, the CPU always jumps to the same\nmemory address to service an interrupt.\nTrue\nFalse",
+  "solution": "1. A vectored interrupt supplies or identifies a vector. The CPU uses it to locate the\nappropriate interrupt service routine.\n\n2. Different vectors can select different entry addresses, even when the vector table itself\nhas a fixed base.",
+  "key": "False.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 107,
+  "page": 18,
+  "text": "True or false? In interleaving DMA, the CPU’s waiting time for DMA is almost zero.\nTrue\nFalse",
+  "solution": "1. Interleaving, or transparent DMA in this model, uses bus cycles the CPU would otherwise\nleave idle.\n\n2. If a DMA operation fits entirely inside such a gap, it does not postpone a CPU memory\nrequest. DMA throughput may fall if gaps are scarce.",
+  "key": "True under the idle-cycle assumption.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 108,
+  "page": 18,
+  "text": "True or false? A DMA controller is a hardware device that can generate both\naddress and control signals.\nTrue\nFalse",
+  "solution": "1. Once granted the bus, the DMA controller acts as a bus master.\n\n2. It presents the transfer address, asserts read or write signals and updates its address\nand count registers. The CPU need not issue every bus operation.",
+  "key": "True.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 109,
+  "page": 18,
+  "text": "True or false? Programmed I/O is time-consuming because the CPU spends time\nrepeatedly checking device status.\nTrue\nFalse",
+  "solution": "1. Programmed I/O normally polls a device status register until the device becomes ready.\n\n2. Every unsuccessful poll consumes processor instructions without moving payload data.\nThose cycles could otherwise serve another task.",
+  "key": "True for polling-based programmed I/O.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 110,
+  "page": 18,
+  "text": "True or false? Cycle stealing can exploit the maximum data transfer rate between\nmemory and I/O.\nTrue\nFalse",
+  "solution": "1. Cycle stealing interleaves individual DMA transactions with CPU bus cycles.\n\n2. If data is continually available, the intervening CPU cycles limit DMA throughput. A burst\ncan transfer several words without giving up the bus between them.",
+  "key": "False as a general maximum-throughput claim.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 111,
+  "page": 18,
+  "text": "True or false? A system can implement either interrupt mode or DMA, but cannot\nimplement both.\nTrue\nFalse",
+  "solution": "1. Interrupts notify the processor of events. DMA transfers data without requiring a CPU\ninstruction for each word.\n\n2. A controller can transfer an entire buffer by DMA and interrupt the CPU when it finishes.\nThe two mechanisms work together.",
+  "key": "False.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 112,
+  "page": 18,
+  "text": "True or false? The interrupt vector address is sent from the I/O device to the CPU\nover the data bus.\nTrue\nFalse",
+  "solution": "1. In the vectored bus protocol used here, the CPU acknowledges the interrupt and the\ndevice or interrupt controller supplies a vector over the data bus.\n\n2. Often the value is a vector number used to find a handler address in a table. Some\narchitectures use a separate interrupt interface.",
+  "key": "True for the lecture’s bus model. Sending a complete address is not universal.",
+  "lecture": "05",
+  "topic": "DMA, interrupts and memory chips",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 113,
+  "page": 19,
+  "text": "A 2M × 32-bit DRAM chip has y rows with 128 cells per row. One refresh takes 3 ×\nlog₂(y) ns. How many microseconds does it take to refresh the entire chip?",
+  "solution": "1. Treat each of the 2M locations as a 32-bit entry. The number of rows is y = 2²¹ ÷ 128 =\n2¹⁴ = 16,384.\n\n2. One row takes 3 × log₂(2¹⁴) = 42 ns. Refreshing every row once takes 16,384 × 42 =\n688,128 ns.\n\n3. Convert time using 1 µs = 1,000 ns. The 672 figure in the notes uses a 1,024 divisor,\nwhich is inappropriate for time units.",
+  "key": "688.128 µs.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "unit": "µs",
+  "kind": "NAT",
+  "answer": "688.128"
+ },
+ {
+  "n": 114,
+  "page": 19,
+  "text": "A 4K × 8-bit DRAM chip has x rows of y cells each. A single refresh takes 20 µs and\nthe entire chip takes 2.56 ms to refresh. Find x + y.",
+  "solution": "1. Refreshing the full chip takes 2.56 ms = 2,560 µs. At 20 µs per row this gives x = 2,560\n÷ 20 = 128 rows.\n\n2. The chip has 4K = 4,096 addressable entries. Divide by 128 rows to obtain y = 32\nentries per row.",
+  "key": "x + y = 128 + 32 = 160.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "160"
+ },
+ {
+  "n": 115,
+  "page": 19,
+  "text": "A 32 KB RAM is built from 16 identical SRAM ICs. Each IC needs 14 address bits.\nWhat is the capacity of each cell in bits?",
+  "solution": "1. Each IC supplies 32 KB ÷ 16 = 2 KB = 16,384 bits.\n\n2. Fourteen address bits select 2¹⁴ = 16,384 cells. Divide the total bits in one chip by its\ncell count.",
+  "key": "16,384 ÷ 16,384 = 1 bit per cell.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "1"
+ },
+ {
+  "n": 116,
+  "page": 19,
+  "text": "A two-level hierarchy has access times of 10 ns at the top level and 60 ns at the\nbottom level. What top-level hit rate gives an average access time of 18 ns?",
+  "solution": "1. With serial lookup, every reference costs 10 ns and a miss adds 60 ns. Let h be the hit\nprobability.\n\n2. Set 18 = 10 + (1 − h) × 60. Subtract 10 and divide by 60 to get a miss probability of\n8/60.",
+  "key": "h = 1 − 8/60 = 0.8667, or about 86.67%.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "86.66:86.67;0.8666:0.8667"
+ },
+ {
+  "n": 117,
+  "page": 19,
+  "text": "A two-level hierarchy has access times of 15 ns at the top level and 100 ns at the\nbottom level. What is the minimum possible average memory access time in ns?",
+  "solution": "1. In serial access the average time is 15 + (1 − h) × 100 ns.\n\n2. The miss term cannot be negative. Its smallest value is zero when h = 1, so all\nreferences finish at the top level.",
+  "key": "15 ns.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "15"
+ },
+ {
+  "n": 118,
+  "page": 19,
+  "text": "A two-level memory hierarchy has a 20 ns cache access time, a 200 ns main\nmemory access time and an 80% cache hit ratio. What speedup does the cache\nprovide over a system without a cache?",
+  "solution": "1. The miss rate is 1 − 0.80 = 0.20. Serial lookup gives an average of 20 + 0.20 × 200 =\n60 ns.\n\n2. Without the cache each request takes 200 ns. Speedup is the old time divided by the\nnew time.",
+  "key": "200 ÷ 60 ≈ 3.33×.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "3.33:3.334"
+ },
+ {
+  "n": 119,
+  "page": 20,
+  "text": "A cache has a 10 ns access time and a 90% hit rate. On a miss, fetching the first\nbyte from main memory takes 200 ns and each subsequent byte takes 40 ns. The\naverage memory access time is 90 ns. What is the block size in bytes?",
+  "solution": "1. Let B be the number of bytes in a block. On a miss the transfer costs 200 + 40(B − 1)\nns.\n\n2. The hit time is paid on every access and the miss rate is 0.10. Set 90 = 10 + 0.10[200 +\n40(B − 1)].\n\n3. Subtract 10 and divide by 0.10. Then 800 = 200 + 40(B − 1), giving B − 1 = 15.",
+  "key": "16 bytes.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "unit": "bytes",
+  "kind": "NAT",
+  "answer": "16"
+ },
+ {
+  "n": 120,
+  "page": 20,
+  "text": "A serially accessed cache takes 50 ns per access. What hit rate is needed to reduce\neffective memory access time from 200 ns without the cache to 84 ns with it?",
+  "solution": "1. A serial lookup pays 50 ns first, then 200 ns more on a miss. Let h be the hit rate.\n\n2. 84 = 50 + (1 − h) × 200. The miss fraction is (84 − 50)/200 = 0.17.",
+  "key": "h = 1 − 0.17 = 83%.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "83;0.83"
+ },
+ {
+  "n": 121,
+  "page": 20,
+  "text": "A system accesses its cache and physical memory in parallel. Cache access time is\n20 ns, the hit ratio is 90% and average memory access time is 40 ns. Find the\nphysical memory access time in ns.",
+  "solution": "1. Parallel lookup begins both accesses together. A hit finishes in 20 ns and a miss takes\nthe full physical memory time P, without a second cache delay.\n\n2. The weighted average is 40 = 0.90 × 20 + 0.10 × P.\n\n3. Subtract 18 and divide by 0.10.",
+  "key": "P = 220 ns.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "220"
+ },
+ {
+  "n": 122,
+  "page": 20,
+  "text": "A hierarchically accessed cache is nine times faster than main memory. Its initial hit\nratio is 70% and its average memory access time is 90 ns. A program increases the\naverage access time by 40%. What is the new hit ratio?",
+  "solution": "1. Write the cache time as C and main memory time as 9C. Initially 90 = C + 0.30 × 9C =\n3.7C.\n\n2. The new average is 1.40 × 90 = 126 ns, equivalent to 1.40 × 3.7C = 5.18C.\n\n3. Set 5.18C = C + (1 − h) × 9C. Cancel C. The new miss rate is 4.18/9.",
+  "key": "h = 1 − 4.18/9 ≈ 53.56%.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "53.55:53.56;0.5355:0.5356"
+ },
+ {
+  "n": 123,
+  "page": 20,
+  "text": "A cache miss takes 450 ns and a hit takes 120 ns. If 75% of memory references hit\nin the cache, what is the average memory access time in ns?",
+  "solution": "1. The problem gives complete hit and miss times. The probabilities are 0.75 and 0.25.\n\n2. Multiply each outcome by its probability. Hits contribute 0.75 × 120 = 90 ns and misses\ncontribute 0.25 × 450 = 112.5 ns.",
+  "key": "90 + 112.5 = 202.5 ns.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "202.5"
+ },
+ {
+  "n": 124,
+  "page": 20,
+  "text": "True or false? Locality of reference can be exploited better in paged memory\nmanagement than in segmentation.\nTrue\nFalse",
+  "solution": "1. Locality depends on which addresses the program uses together. Paging groups\nfixed-size regions, while segmentation groups logical regions of variable length.\n\n2. A loop and its data might fit well in pages or within a segment. Neither organization\nguarantees the better grouping for every workload.",
+  "key": "False as a blanket claim.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 125,
+  "page": 21,
+  "text": "True or false? A memory of size a × 8 bits is built from chips of size b × 8 bits. If a ≥\nb, at least two chips are required.\nTrue\nFalse",
+  "solution": "1. Both memory and chip have the same 8-bit width. The required chip count is ceil(a/b).\n\n2. The condition allows equality. With a = b, one chip supplies the entire memory. This\ncounterexample disproves “at least two.”",
+  "key": "False. Two or more are necessary only when a > b.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 126,
+  "page": 21,
+  "text": "A write-through cache has an effective hit rate of 63.75%. Reads account for 75% of\nall memory references. What is the hit ratio for reads alone?",
+  "solution": "1. Use the lecture’s effective-hit convention. Only a read hit avoids a main memory\noperation, because writes propagate through to memory.\n\n2. Let r be the read hit probability. The fraction of all references that are read hits is 0.75r\n= 0.6375.",
+  "key": "r = 0.6375 ÷ 0.75 = 0.85, or 85%.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "85;0.85"
+ },
+ {
+  "n": 127,
+  "page": 21,
+  "text": "A write-through cache has an effective hit rate of 61.92%. Writes account for 28%\nof all memory references. What is the hit ratio for reads alone?",
+  "solution": "1. The read fraction is 1 − 0.28 = 0.72. Under the effective-hit convention, write-through\nwrites do not count as avoided memory accesses.\n\n2. Let r be the conditional read hit ratio. Set 0.72r = 0.6192.",
+  "key": "r = 0.6192 ÷ 0.72 = 0.86, or 86%.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "86;0.86"
+ },
+ {
+  "n": 128,
+  "page": 21,
+  "text": "A direct-mapped cache contains 1K blocks of 64 bytes each. The controller uses 2\nKB for metadata, including the tag, one modified bit and one valid bit per block.\nMain memory is word-addressable with 32-bit words. How many bits are in a main\nmemory address?",
+  "solution": "1. Metadata contains 2 × 1,024 × 8 = 16,384 bits across 1,024 blocks. Each entry gets 16\nbits.\n\n2. Remove the valid and modified bits to leave a 14-bit tag. Selecting one of 1,024 lines\nuses 10 index bits.\n\n3. One word is 4 bytes. A 64-byte block contains 16 words, requiring 4 word-offset bits. No\nbyte offset is needed for word addressing.",
+  "key": "14 + 10 + 4 = 28 address bits.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "28"
+ },
+ {
+  "n": 129,
+  "page": 21,
+  "text": "A 256 KB direct-mapped cache uses 15 tag bits. The CPU generates x-bit addresses.\nExpress 2^x in units of G, where G = 2³⁰.",
+  "solution": "1. Assume byte addressing. A direct-mapped cache uses the index and offset together to\naddress its entire 256 KB = 2¹⁸ bytes.\n\n2. Add the 15 tag bits. The CPU address width is x = 18 + 15 = 33 bits.\n\n3. Express the result in units of 2³⁰. Divide 2³³ by 2³⁰.",
+  "key": "2^x = 8G.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "8"
+ },
+ {
+  "n": 130,
+  "page": 21,
+  "text": "A machine uses 35-bit physical addresses. How many tag bits are needed for a 256\nKB four-way set-associative cache?",
+  "solution": "1. In a four-way cache, the combined index and byte offset span one way. Its capacity is\n256 KB ÷ 4 = 64 KB.\n\n2. 64 KB = 2¹⁶ bytes, so index and offset together occupy 16 bits.\n\n3. The remaining bits of a 35-bit physical address form the tag.",
+  "key": "35 − 16 = 19 bits.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "NAT",
+  "answer": "19"
+ },
+ {
+  "n": 131,
+  "page": 22,
+  "text": "A cache contains 2^b blocks and main memory contains 2^m blocks. Each block\ncontains w words of y bytes each. Main memory is byte-addressable. The tag width\nis t1 bits for direct mapping and t2 bits for fully associative mapping. Find t2 − t1.\nA. m     B. b     C. m + b     D. None of these",
+  "solution": "1. Main memory has 2^m blocks, so its block number uses m bits. The block offset is\nidentical in both organizations.\n\n2. Direct mapping sends b block-number bits to the line index. Its tag width is t1 = m − b.\n\n3. A fully associative cache has no set index. Its tag width is t2 = m. Subtract to cancel m.",
+  "key": "B — t2 − t1 = m − (m − b) = b.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 132,
+  "page": 22,
+  "text": "A 64-byte direct-mapped cache has 16-byte blocks and main memory holds 256\nbytes. The current cache contents are shown below. Which pair of main memory\nbyte addresses is present in the cache?\nCache block    00    01    10    11\nTag            10    10    00    01\nA. 54 and 135     B. 151 and 137     C. 157 and 181     D. 37 and 55",
+  "solution": "1. A 16-byte block requires 4 offset bits. Four lines require 2 index bits. Concatenate the\ntwo-bit tag and two-bit index to obtain the resident memory block number.\n\n2. For indices 00, 01, 10 and 11 the block numbers are 1000₂, 1001₂, 0010₂ and 0111₂.\nThese equal 8, 9, 2 and 7.\n\n3. Multiply by 16 for the start of each block. The ranges are 128–143, 144–159, 32–47 and\n112–127.\n\n4. 151 falls in block 9 and 137 falls in block 8. The other pairs include 54, 181 or 55, which\nare absent.",
+  "key": "B — 151 and 137.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 133,
+  "page": 22,
+  "text": "A computer has 32-bit addresses. A direct-mapped cache contains 2K blocks of 32\nbytes each, with K = 2¹⁰. Which cache line is checked for each hexadecimal\naddress?\nAF318BDA     A2A2B2B2     8827AB10     BDEC1F02",
+  "solution": "1. A block contains 32 bytes, so remove the lowest 5 bits. With 2,048 lines the next 11 bits\ngive the line number.\n\n2. Use line = floor(address/32) mod 2,048. Only the lowest 16 bits affect this calculation.\nConvert the final four hex digits to decimal.\n\n3. 0x8BDA = 35,802 and 0xB2B2 = 45,746. Integer division by 32 gives 1,118 and 1,429.\n\n4. 0xAB10 = 43,792 and 0x1F02 = 7,938. Integer division by 32 gives 1,368 and 248.",
+  "key": "Lines 1,118, 1,429, 1,368 and 248, in the order given.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "Self-check",
+  "answer": "Lines 1,118, 1,429, 1,368 and 248, in the order given."
+ },
+ {
+  "n": 134,
+  "page": 22,
+  "text": "A computer has 18-bit addresses. A direct-mapped cache contains 512 blocks of 16\nbytes each. Which cache line is checked for each decimal address?\n15482     10298     9123     2491",
+  "solution": "1. Divide each byte address by 16 and discard the remainder to obtain the memory block\nnumber. The line is the block number modulo 512.\n\n2. 15,482 ÷ 16 gives block 967. Subtract 512 to obtain line 455. For 10,298 the block is\n643 and the line is 643 − 512 = 131.\n\n3. 9,123 gives block 570 and line 58. The final address 2,491 gives block 155, already\nbelow 512.",
+  "key": "Lines 455, 131, 58 and 155.",
+  "lecture": "06",
+  "topic": "Memory hierarchy and direct mapping",
+  "kind": "Self-check",
+  "answer": "Lines 455, 131, 58 and 155."
+ },
+ {
+  "n": 135,
+  "page": 23,
+  "text": "A computer has 32-bit addresses. A four-way set-associative cache contains 4K\nblocks of 64 bytes each, with K = 2¹⁰. Which set is checked for each hexadecimal\naddress?\nAFFA1BDA     A2DE92B2     884BCB10     BD873F02",
+  "solution": "1. The cache has 4,096 ÷ 4 = 1,024 sets. A block needs 6 offset bits and a set needs 10\nbits. Only the low 16 address bits matter.\n\n2. Divide the low four hex digits by 64, discarding any fractional part. This is equivalent to\ntaking the full block number modulo 1,024.\n\n3. 0x1BDA = 7,130 gives 111. 0x92B2 = 37,554 gives 586.\n\n4. 0xCB10 = 51,984 gives 812. 0x3F02 = 16,130 gives 252.",
+  "key": "Sets 111, 586, 812 and 252.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "kind": "Self-check",
+  "answer": "Sets 111, 586, 812 and 252."
+ },
+ {
+  "n": 136,
+  "page": 23,
+  "text": "A computer has 16-bit addresses. A four-way set-associative cache contains 512\nblocks of 64 bytes each. Which set is checked for each decimal address?\n13428     3571     8925     14502",
+  "solution": "1. The 512 blocks are grouped four per set, giving 128 sets. Divide each address by 64 and\ntake the integer part.\n\n2. The memory blocks for 13,428, 3,571, 8,925 and 14,502 are respectively 209, 55, 139\nand 226.\n\n3. Reduce modulo 128. Compute 209 − 128, 55, 139 − 128 and 226 − 128.",
+  "key": "Sets 81, 55, 11 and 98.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "kind": "Self-check",
+  "answer": "Sets 81, 55, 11 and 98."
+ },
+ {
+  "n": 137,
+  "page": 23,
+  "text": "A direct-mapped cache has eight blocks numbered 0 through 7. Which memory\nblock will occupy index 2 after this sequence of memory block requests?\n4, 2, 7, 12, 14, 10, 8, 3, 13, 82, 34, 41, 37, 19, 36",
+  "solution": "1. The inputs are already memory block numbers. Direct mapping selects line = block mod\n8.\n\n2. Keep only the requests leaving remainder 2. In order they are 2, 10, 82 and 34. Each\nreplaces the previous occupant.\n\n3. The later requests 41, 37, 19 and 36 map to 1, 5, 3 and 4. None changes line 2.",
+  "key": "Memory block 34.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "kind": "NAT",
+  "answer": "34"
+ },
+ {
+  "n": 138,
+  "page": 23,
+  "text": "A k-way set-associative cache contains 2¹³ blocks of 64 bytes each. The CPU\ngenerates 32-bit addresses. Each metadata entry includes a valid bit, a modified bit\nand the tag. The controller can store at most 18 KB of metadata. What is the\nmaximum value of k?\nA. 1 (direct mapping)     B. 2     C. 4     D. 8",
+  "solution": "1. Divide 18 × 1,024 × 8 metadata bits by 2¹³ lines. The budget is 18 bits per line, so at\nmost 16 are available for the tag.\n\n2. Each block uses 6 byte-offset bits. With k ways there are 2¹³/k sets, needing 13 − log₂ k\nindex bits.\n\n3. Tag width = 32 − 6 − (13 − log₂ k) = 13 + log₂ k. Require 13 + log₂ k ≤ 16.",
+  "key": "D — k = 8. At this value every metadata bit is used.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "kind": "MCQ",
+  "answer": "D"
+ },
+ {
+  "n": 139,
+  "page": 23,
+  "text": "A memory hierarchy has the following cache characteristics. Main memory read\naccess takes 200 ns. All caches are direct-mapped and use requested-word-first\nreads and write-back. All dirty bits are zero. Instruction fetches account for 65% of\nreads and operand fetches account for 35%. Find the average read access time in\nns to two decimal places.\nCache       Read access (ns)     Hit ratio\nI-cache            1               0.85\nD-cache            1               0.90\nL2 cache          12               0.95",
+  "solution": "1. An L2 access costs 12 ns plus a 5% chance of a 200 ns memory access. The expected\ncost is 12 + 0.05 × 200 = 22 ns. No dirty block requires a write-back.\n\n2. Instruction reads pay 1 + 0.15 × 22 = 4.30 ns on average. Data reads pay 1 + 0.10 ×\n22 = 3.20 ns.\n\n3. Weight the two paths by the fraction of reads. 0.65 × 4.30 + 0.35 × 3.20 = 2.795 +\n1.120 = 3.915 ns.",
+  "key": "3.92 ns to two decimal places.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "3.92"
+ },
+ {
+  "n": 140,
+  "page": 24,
+  "text": "An 8 MB cache has 32-byte blocks and 2 GB of byte-addressable main memory.\nFind the tag widths for direct mapping, k-way set-associative mapping (k = 2, 4 or\n8) and fully associative mapping. Shraddha and Aman choose different mappings\nwith tag widths x and y bits. What is the largest possible absolute difference\nbetween x and y?",
+  "solution": "1. The address width is 31 bits for 2 GB. Each 32-byte block needs 5 offset bits. The cache\nhas 2²³ ÷ 2⁵ = 2¹⁸ lines.\n\n2. Direct mapping uses 18 index bits, leaving 31 − 5 − 18 = 8 tag bits.\n\n3. For k ways, the index becomes 18 − log₂ k. Thus 2, 4 and 8 ways need 9, 10 and 11 tag\nbits respectively.\n\n4. Fully associative mapping uses no index, so the tag is 31 − 5 = 26 bits. The largest\ndifference is between the extremes.",
+  "key": "Tag widths 8, 9, 10, 11 and 26 bits. Maximum difference = 26 − 8 = 18 bits.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "kind": "Self-check",
+  "answer": "Tag widths 8, 9, 10, 11 and 26 bits. Maximum difference = 26 − 8 = 18 bits."
+ },
+ {
+  "n": 141,
+  "page": 24,
+  "text": "Of 850 memory references, 697 hit in the cache. Cache access takes 10 ns and\nmain memory access takes 120 ns. What is the average memory access time?",
+  "solution": "1. The miss count is 850 − 697 = 153. The miss probability is 153 ÷ 850 = 0.18.\n\n2. With serial lookup, every access pays 10 ns and a miss adds 120 ns. Average = 10 +\n0.18 × 120.",
+  "key": "31.6 ns.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "31.6"
+ },
+ {
+  "n": 142,
+  "page": 24,
+  "text": "Main memory access takes 200 ns. A 10 MB cache has a 60% miss rate. Cache sizes\nfrom 10 MB to 100 MB are available in 10 MB increments. Each increment raises the\nhit rate by five percentage points. All sizes have a 10 ns access time. What is the\nsmallest cache that gives an average access time below 60 ns?",
+  "solution": "1. Let h be the hit probability. For a serial hierarchy, 10 + 200(1 − h) < 60 implies 1 − h <\n0.25, or h > 0.75.\n\n2. The 10 MB cache starts at 40% hits. Seven increases of five percentage points reach\n75% at 80 MB. The average is then exactly 60 ns, which fails the strict inequality.\n\n3. One more increase gives 80% hits at 90 MB. Check 10 + 0.20 × 200 = 50 ns.",
+  "key": "90 MB.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "unit": "MB",
+  "kind": "NAT",
+  "answer": "90"
+ },
+ {
+  "n": 143,
+  "page": 24,
+  "text": "A 32 KB direct-mapped cache has 1K blocks and a 16 Kbit tag directory. Each block\nhas a tag, one valid bit and one dirty bit. If the cache becomes fully associative and\nretains both status bits per block, what is the new tag directory size in Kbits?",
+  "solution": "1. Divide 16 Kbits by 1K entries to obtain 16 bits per entry, including the two status bits.\n\n2. The direct-mapped organization uses 10 index bits for its 1,024 lines. Fully associative\nmapping moves all 10 into the tag while leaving the offset unchanged.\n\n3. The new entry width is 16 + 10 = 26 bits. Multiply by 1,024 entries.",
+  "key": "26 Kbits.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "unit": "Kbits",
+  "kind": "NAT",
+  "answer": "26"
+ },
+ {
+  "n": 144,
+  "page": 24,
+  "text": "True or false? Cached memory can outperform uncached memory even if a miss\ndoes not transfer a complete block from main memory into the cache.\nTrue\nFalse",
+  "solution": "1. A cache can store the requested word alone and satisfy later references to that word.\nThis exploits temporal locality.\n\n2. For example, repeated reads of one location can all hit after the first miss. A full\nadjacent block is unnecessary for those hits.",
+  "key": "True.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 145,
+  "page": 25,
+  "text": "True or false? Every cache miss causes a block to be transferred from main memory\nto the cache.\nTrue\nFalse",
+  "solution": "1. A write miss under a no-write-allocate policy can send data to lower memory without\nloading a block into the cache.\n\n2. Also, a first-level miss may be satisfied by another cache level, avoiding main memory\nentirely. Either case disproves “every.”",
+  "key": "False.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 146,
+  "page": 25,
+  "text": "True or false? The CPU can access other cache blocks while the cache services a\nmiss for a particular block.\nTrue\nFalse",
+  "solution": "1. A non-blocking cache can record an outstanding miss and continue servicing\nindependent hits. This is called hit-under-miss.\n\n2. A blocking cache stalls further requests until the first miss finishes. The cache type\ntherefore matters.",
+  "key": "True as a capability of non-blocking caches. Under the lecture’s blocking-cache assumption, false.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 147,
+  "page": 25,
+  "text": "True or false? Write-back caching can lead to inconsistent memory contents.\nTrue\nFalse",
+  "solution": "1. On a write hit the cache changes its local copy and marks the line dirty. The updated\nblock may reach memory only upon eviction or an explicit flush.\n\n2. During that interval, the cached value and main memory value differ. Coherence\nmechanisms manage which copy is current.",
+  "key": "True. A temporary difference is possible.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 148,
+  "page": 25,
+  "text": "True or false? A write-through cache has a lower effective hit rate than a write-back\ncache.\nTrue\nFalse",
+  "solution": "1. Under the lecture’s effective-hit definition, an access is effective only if it avoids a\nlower-level operation. Write-through sends every write onward.\n\n2. A write-back hit can update the cached copy only. With the same read behavior and\nsome write hits, this gives write-back more accesses that avoid lower memory.",
+  "key": "True under that definition with write hits. Ordinary tag hit rates need not differ, and read-only workloads can tie.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 149,
+  "page": 25,
+  "text": "True or false? A write hit in a write-back cache does not use the data bus.\nTrue\nFalse",
+  "solution": "1. On a write-back hit the CPU transfers data to the cache and the cache sets the dirty bit.\n\n2. There is normally no immediate transfer on the external main-memory data bus. The\nCPU-to-cache path still carries the written value.",
+  "key": "True for the external memory bus in the simple model. False if “data bus” includes the CPU-to-cache transfer.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 150,
+  "page": 25,
+  "text": "True or false? For a write operation in a write-through cache, an entire block of data\nis sent to main memory.\nTrue\nFalse",
+  "solution": "1. Write-through requires the lower level to receive the write when it is made.\n\n2. A byte or word write can update just that byte or word through byte enables or a\nsuitable bus transaction. The entire cache block need not be sent.",
+  "key": "False.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 151,
+  "page": 25,
+  "text": "True or false? A cache block to be replaced is always selected by a replacement\nalgorithm.\nTrue\nFalse",
+  "solution": "1. A replacement policy such as LRU is useful when several occupied ways are eligible for\neviction.\n\n2. In a direct-mapped cache the index fixes a single location. There is no choice among\nvictims. An empty line also needs no eviction.",
+  "key": "False.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 152,
+  "page": 25,
+  "text": "A disk has 16 platters, two surfaces per platter, 1K tracks per surface, 2K sectors\nper track and 2,048 bytes per sector. It rotates at 10,000 rpm and has a seek time\nof 10 ms. In cycle-stealing DMA mode, each available 64-bit word is transferred in 2\nns. For what percentage of the time is the CPU blocked?",
+  "solution": "1. During continuous transfer at 10,000 rpm, a revolution takes 60/10,000 s = 6 ms. One\nactive track supplies 2,048 × 2,048 = 4,194,304 bytes if K = 1,024.\n\n2. A 64-bit word is 8 bytes. There are 4,194,304 ÷ 8 = 524,288 DMA transfers per\nrevolution.\n\n3. CPU time blocked = 524,288 × 2 ns = 1,048,576 ns. Divide by 6,000,000 ns and\nmultiply by 100. Seek time is excluded from sustained transfer.",
+  "key": "17.48% with binary K. Rounding the track to 4,000,000 bytes as in the lecture gives 16.67%. Including seeks would require the transfer length.",
+  "lecture": "07",
+  "topic": "Cache organization and disk DMA",
+  "unit": "%",
+  "kind": "NAT",
+  "answer": "17.47:17.48;16.66:16.67"
+ },
+ {
+  "n": 153,
+  "page": 26,
+  "text": "True or false? A fully associative cache is the most expensive cache organization to\nimplement.\nTrue\nFalse",
+  "solution": "1. For a fixed cache capacity and block size, a fully associative lookup may match any line.\n\n2. A fast parallel implementation compares the requested tag with every valid line and\nselects the matching data. A direct-mapped lookup checks just one tag.",
+  "key": "True for the conventional parallel implementation at equal capacity.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 154,
+  "page": 26,
+  "text": "True or false? A hierarchy has L1 and L2 caches and main memory. L1 uses 4-byte\nblocks and L2 uses 16-byte blocks. A miss in both caches may lead to a violation of\nthe inclusion policy.\nTrue\nFalse",
+  "solution": "1. Inclusive caching requires each L1 block to be covered by an L2 block. One 16-byte L2\nline covers four 4-byte L1 lines.\n\n2. A miss at both levels can force L2 to evict a line whose subblocks are still in L1. Leaving\nthose subblocks valid would break inclusion.\n\n3. The controller prevents this by invalidating the affected L1 copies before the L2 eviction\ncompletes.",
+  "key": "True as a potential conflict. A correctly enforced inclusion policy prevents an actual violation.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 155,
+  "page": 26,
+  "text": "True or false? A CPU requests 30 main memory blocks during execution, of which\n16 are unique. If the cache holds 64 blocks, at most 16 cache misses can occur.\nTrue\nFalse",
+  "solution": "1. Sixteen distinct blocks give 16 compulsory misses from a cold start, but capacity alone\ndoes not determine conflicts.\n\n2. For example, in a 64-line direct-mapped cache, blocks 0 and 64 both use line 0.\nAlternating them repeatedly causes misses even though plenty of other lines are free.",
+  "key": "False. The 16-miss bound holds if the distinct blocks all stay resident.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 156,
+  "page": 26,
+  "text": "True or false? The CPU must pay the miss penalty every time a cache miss occurs.\nTrue\nFalse",
+  "solution": "1. A miss incurs a lower-level access, but the CPU may have independent operations it can\nperform during that access.\n\n2. A non-blocking cache or out-of-order processor can overlap the delay with useful work.\nOnly the uncovered part becomes processor stall time.",
+  "key": "False. The full miss latency need not appear as a CPU stall.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 157,
+  "page": 26,
+  "text": "True or false? A fully associative cache has no conflict misses.\nTrue\nFalse",
+  "solution": "1. A conflict miss occurs because placement restrictions prevent use of another available\nline.\n\n2. In a fully associative cache a block can occupy any line. Compulsory and capacity\nmisses remain possible, but set placement imposes no restriction.",
+  "key": "True under the standard three-category miss model.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 158,
+  "page": 26,
+  "text": "True or false? Under a multilevel cache inclusion policy, L2 can be filled with blocks\ncoming from either L1 or main memory.\nTrue\nFalse",
+  "solution": "1. In the basic inclusive hierarchy, L2 keeps a copy of every block in L1. A new block\ntypically arrives from lower memory and is also supplied to L1.\n\n2. A dirty L1 write-back can update an existing L2 copy. This is different from filling an\nabsent L2 entry from an L1 victim.",
+  "key": "False in the lecture’s inclusive fill model. Inclusion specifies residency and does not by itself define every permitted data path.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 159,
+  "page": 26,
+  "text": "True or false? Index bits provide the mapping for a main memory block in cache\nmemory.\nTrue\nFalse",
+  "solution": "1. Remove the offset bits to obtain the memory block number. In ordinary direct or\nset-associative mapping, its low index bits select the cache line or set.\n\n2. Within the selected set, a tag comparison identifies the requested block. A fully\nassociative cache is the special case with a single set and no index bits.",
+  "key": "True for indexed organizations.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 160,
+  "page": 26,
+  "text": "True or false? Byte or word offset bits are not used to determine whether a cache\naccess is a hit or a miss.\nTrue\nFalse",
+  "solution": "1. A lookup uses the index to select a set and compares the requested tag with valid\nstored tags.\n\n2. Once the matching block is identified, the offset selects a byte or word inside it. In a\nstandard cache the whole line shares a valid bit.",
+  "key": "True for an ordinary whole-line cache.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "options": [
+   "True",
+   "False"
+  ],
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 161,
+  "page": 26,
+  "text": "A disk rotates at r revolutions per second. Each track holds N bytes and b bytes\nmust be transferred. Which expression gives the transfer time T?\nA. 2b/(rN)     B. rb/N     C. rN/b     D. b/(rN)",
+  "solution": "1. A disk rotating r times per second passes N bytes per revolution, so its data rate is rN\nbytes/s.\n\n2. Divide the required byte count b by the byte rate. The units reduce to seconds.",
+  "key": "D — T = b/(rN).",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "MCQ",
+  "answer": "D"
+ },
+ {
+  "n": 162,
+  "page": 27,
+  "text": "A disk has average seek time Ts, N bytes per track and rotation speed r revolutions\nper second. Which expression gives the total average time to read or write b bytes?\nA. Ts + 1/(2r) + b/N\nB. Ts + 1/(2r) + b/(rN)\nC. Ts/(rN) + b/N\nD. Ts + 2r + b/(rN)",
+  "solution": "1. Start with average head movement time Ts. One revolution takes 1/r seconds, so the\nmean wait for a random sector is 1/(2r).\n\n2. Transfer time is b divided by the track throughput rN. Add the three successive delays.",
+  "key": "B — Ts + 1/(2r) + b/(rN).",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 163,
+  "page": 27,
+  "text": "A disk has an average seek time of 6 ms, rotates at 10,000 rpm and has 500\nsectors of 512 bytes per track. A file occupies 2,350 sectors on adjacent tracks of\nthe same cylinder. After the first track, the remaining tracks need no seek time.\nApproximately how many seconds does a sequential transfer take?",
+  "solution": "1. A revolution takes 60,000/10,000 = 6 ms. Average rotational latency is 3 ms. The file\ncovers ceil(2,350/500) = 5 tracks.\n\n2. Actual data transfer takes (2,350/500) × 6 = 28.2 ms. There is one 6 ms seek.\n\n3. The lecture charges a half-turn of latency on each track. Add 6 + 5 × 3 + 28.2 = 49.2\nms.\n\n4. With continuous aligned tracks and only the initial rotational wait, the time is instead 6\n+ 3 + 28.2 = 37.2 ms.",
+  "key": "0.0492 s under the lecture convention, or 0.0372 s with a single initial latency. Track alignment is unspecified.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "unit": "s",
+  "kind": "NAT",
+  "answer": "0.0492;0.0372"
+ },
+ {
+  "n": 164,
+  "page": 27,
+  "text": "A disk has an average seek time of 5 ms, rotates at 12,000 rpm and has 200\nsectors of 512 bytes per track. It has 20 recording surfaces. A 793 KB file (K = 2¹⁰)\nis stored sequentially by cylinder. Approximately how many seconds does a\nsequential transfer take?",
+  "solution": "1. File sectors = 793 × 1,024 ÷ 512 = 1,586. The file spans ceil(1,586/200) = 8 tracks and\nfits within one 20-surface cylinder when starting at its first track.\n\n2. One revolution takes 60,000/12,000 = 5 ms. Mean rotational delay is 2.5 ms. Data\ntransfer takes (1,586/200) × 5 = 39.65 ms.\n\n3. Using one seek and eight rotational waits gives 5 + 8 × 2.5 + 39.65 = 64.65 ms. An\naligned continuous read instead pays just one wait, giving 47.15 ms.",
+  "key": "0.06465 s with the lecture’s per-track wait, or 0.04715 s with one initial wait. A cylinder crossing could add another seek.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "unit": "s",
+  "kind": "NAT",
+  "answer": "0.06465;0.04715"
+ },
+ {
+  "n": 165,
+  "page": 27,
+  "text": "A disk has 16 surfaces, 512 tracks per surface, 512 sectors per track and 1 KB per\nsector. It rotates at 3,000 rpm and uses cycle-stealing DMA. Each DMA cycle\ntransfers a 4-byte word to or from memory. The memory cycle time is 40 ns. What\nis the maximum percentage of time the CPU is blocked during DMA?\nA. 10     B. 25     C. 40     D. 50",
+  "solution": "1. At 3,000 rpm, one revolution takes 20 ms. A track contains 512 × 1,024 = 524,288\nbytes.\n\n2. Each DMA transfer moves 4 bytes, so there are 131,072 transfers per revolution. Each\nblocks the CPU for 40 ns.\n\n3. Total blocked time = 131,072 × 40 ns = 5.24288 ms. The fraction is 5.24288/20 =\n0.262144.",
+  "key": "B — 25% is the nearest option. The exact binary-unit result is 26.2144%. The lecture rounds the track size to 500,000 bytes.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "MCQ",
+  "answer": "B"
+ },
+ {
+  "n": 166,
+  "page": 27,
+  "text": "A disk has 10 equally spaced tracks. The innermost and outermost diameters are 2\ncm and 20 cm. The innermost track stores 20 MB. Each track has 20 sectors. The\nhead starts at the beginning of sector 5 on the innermost track and moves at 10\nm/s. The disk rotates at a constant 3,000 rpm. How many milliseconds are needed\nto read 1 MB of contiguous data starting at sector 3 on the outermost track?",
+  "solution": "1. The radial distance is half the diameter difference. (20 − 2)/2 = 9 cm = 0.09 m. At 10\nm/s, seek time is 0.009 s = 9 ms.\n\n2. At 3,000 rpm a turn takes 20 ms. With 20 sectors per turn, one sector takes 1 ms.\nAssume aligned sectors and equal sector capacity across tracks.\n\n3. During the seek nine sectors pass, moving the position from sector 5 to sector 14. The\nforward distance to sector 3 is (3 − 14) mod 20 = 9 sectors, or 9 ms.\n\n4. Each sector holds 20 MB ÷ 20 = 1 MB. Reading one sector takes another 1 ms.",
+  "key": "9 + 9 + 1 = 19 ms.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "unit": "ms",
+  "kind": "NAT",
+  "answer": "19"
+ },
+ {
+  "n": 167,
+  "page": 28,
+  "text": "A four-stage pipeline has stage delays of 15, 12, 17 and 10 ns. Each interstage\nregister adds 5 ns. At a constant clock rate, how many nanoseconds are needed to\nprocess 1,000 data items?",
+  "solution": "1. The slowest stage takes 17 ns. Add one register delay to set the clock period at 17 + 5\n= 22 ns.\n\n2. A four-stage pipeline completes its first item after four cycles. Each of the remaining 999\nitems takes one additional cycle.\n\n3. Multiply 4 + 999 = 1,003 cycles by the clock period.",
+  "key": "1,003 × 22 = 22,066 ns.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "22066"
+ },
+ {
+  "n": 168,
+  "page": 28,
+  "text": "A non-pipelined 5 GHz processor has an average CPI of 4. It is upgraded to a\nfive-stage pipeline running at 4 GHz due to internal delays. Calculate the speedup in\neach case.\na) There are no stalls.\nb) 15% of instructions incur two stalls each.",
+  "solution": "1. The old processor takes 4 cycles ÷ 5 GHz = 0.8 ns per instruction. The pipeline’s cycle\ntime is 1 ÷ 4 GHz = 0.25 ns.\n\n2. Without stalls, steady-state CPI is 1. Speedup = 0.8/0.25 = 3.2.\n\n3. With stalls, the average CPI is 1 + 0.15 × 2 = 1.30. Time per instruction becomes 1.30 ×\n0.25 = 0.325 ns.",
+  "key": "a) 3.20×. b) 0.8/0.325 ≈ 2.46×. Both ignore initial fill for a long stream.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "Self-check",
+  "answer": "a) 3.20×. b) 0.8/0.325 ≈ 2.46×. Both ignore initial fill for a long stream."
+ },
+ {
+  "n": 169,
+  "page": 28,
+  "text": "A non-pipelined 2.5 GHz processor requires five cycles per instruction. Pipelining\noverhead limits a five-stage version to 2 GHz. In a program, 30% of instructions\nincur two branch stalls each and 1% incur ten cache-miss stalls each. Find the\nspeedup over the original processor to two decimal places.",
+  "solution": "1. The old processor takes 5 ÷ 2.5 GHz = 2 ns per instruction. The new cycle takes 1 ÷ 2\nGHz = 0.5 ns.\n\n2. Average branch penalty is 0.30 × 2 = 0.60 cycles. Average cache penalty is 0.01 × 10 =\n0.10 cycles.\n\n3. Assuming additive stalls, CPI = 1 + 0.60 + 0.10 = 1.70. New time per instruction = 1.70\n× 0.5 = 0.85 ns.",
+  "key": "Speedup = 2/0.85 ≈ 2.35×.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "NAT",
+  "answer": "2.35:2.353"
+ },
+ {
+  "n": 170,
+  "page": 28,
+  "text": "A non-pipelined 10 GHz processor has an average CPI of 5. It is upgraded to a\nsix-stage pipeline operating at 8 GHz. Assume no stalls. Determine the following\nquantities.\na) Speedup for 1,000 instructions\nb) Speedup under ideal conditions\nc) Pipeline CPI for 1,000 instructions\nd) Pipeline CPI under ideal conditions\ne) MIPS rating of the pipelined processor",
+  "solution": "1. The old time per instruction is 5/10 GHz = 0.5 ns. For 1,000 instructions this is 500 ns.\nThe new cycle takes 1/8 GHz = 0.125 ns.\n\n2. A six-stage pipeline needs 1,000 + 6 − 1 = 1,005 cycles. It takes 125.625 ns. Finite\nspeedup = 500/125.625 ≈ 3.9801.\n\n3. For a long stream the fill overhead vanishes. Ideal speedup = 0.5/0.125 = 4. Finite CPI =\n1,005/1,000 = 1.005 and ideal CPI = 1.\n\n4. MIPS = clock rate in MHz ÷ CPI. The 8,000 MHz pipeline delivers 8,000/1.005 ≈ 7,960.20\nMIPS for this run and 8,000 MIPS ideally.",
+  "key": "a) 3.98×. b) 4×. c) 1.005. d) 1. e) 8,000 ideal MIPS or 7,960.20 for 1,000 instructions.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "Self-check",
+  "answer": "a) 3.98×. b) 4×. c) 1.005. d) 1. e) 8,000 ideal MIPS or 7,960.20 for 1,000 instructions."
+ },
+ {
+  "n": 171,
+  "page": 29,
+  "text": "A five-stage pipeline executes a program of 100 instructions, I1 through I100. The\nonly branch is I24, targeting I20. It jumps to the target once. Branch targets are\ncalculated in stage 4, and the next instruction is not fetched until the target is\navailable. How many cycles are required?",
+  "solution": "1. The taken branch repeats I20 through I24 inclusive. The loop length is 24 − 20 + 1 = 5,\nso 105 instructions execute.\n\n2. I24 executes twice. It jumps once, then falls through. With no early fetch, both\nexecutions wait for stage 4. Each costs 4 − 1 = 3 stalls.\n\n3. A five-stage pipeline adds four fill cycles. Add two branch penalties to the 105 + 4 base\ncycles.",
+  "key": "105 + 4 + 2 × 3 = 115 cycles.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "NAT",
+  "answer": "115"
+ },
+ {
+  "n": 172,
+  "page": 29,
+  "text": "A five-stage pipeline executes a program of 100 instructions, I1 through I100. Its\nonly branch, I63, jumps to I50 four times. Branch targets are calculated in stage 4,\nand the next instruction is not fetched until the target is available. How many cycles\nare required?",
+  "solution": "1. The loop body I50 through I63 has 63 − 50 + 1 = 14 instructions. Four jumps repeat the\nbody four extra times, giving 100 + 4 × 14 = 156 instructions.\n\n2. The branch executes five times, including the final fall-through. Each execution incurs 4\n− 1 = 3 stalls because fetching waits for resolution.\n\n3. Add four fill cycles and 5 × 3 = 15 stall cycles.",
+  "key": "156 + 4 + 15 = 175 cycles.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "NAT",
+  "answer": "175"
+ },
+ {
+  "n": 173,
+  "page": 29,
+  "text": "A program contains 500 instructions, I1 through I500. A five-stage pipeline uses\ninstruction fetch, decode, operand fetch, execution and write-back. The next\ninstruction after a branch is not fetched until the branch target is available. Given\nthe three branches below, how many cycles does the program take?\nBranch       Target       Outcome\nI9           I45          Taken\nI217         I379         Not taken\nI431         I472         Taken",
+  "solution": "1. The taken jump from I9 to I45 skips I10 through I44, or 35 instructions. I217 is not taken.\nThe jump from I431 to I472 skips I432 through I471, or 40 instructions.\n\n2. The executed count is 500 − 35 − 40 = 425. Add four fill cycles for the five stages to\nget 429 cycles before branch stalls.\n\n3. Assume the target and outcome become available at the end of execution, stage 4. All\nthree branches then cost three stalls each, including the untaken one.",
+  "key": "429 + 3 × 3 = 438 cycles with stage-4 resolution. For resolution in stage r the general count is 429 + 3(r − 1).",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "NAT",
+  "answer": "438"
+ },
+ {
+  "n": 174,
+  "page": 29,
+  "text": "A seven-stage pipeline has stage delays of 100, 150, 190, 200, 400, 250 and 350 ns\nand operates at 40% efficiency. It is converted to a five-stage pipeline with delays\nof 100, 150, x, 200 and 140 ns. The new pipeline increases speedup by 100%. What\nis the maximum value of x in ns?",
+  "solution": "1. The question does not define efficiency or the speedup baseline. Under the finite-batch,\nstall-free model, efficiency = N/(N + k − 1). Set N/(N + 6) = 0.40 to obtain N = 4.\n\n2. The old clock is 400 ns. Four items take (4 + 6) × 400 = 4,000 ns. A 100% speedup\nincrease at a common baseline means half the execution time, or 2,000 ns.\n\n3. The new pipeline needs 4 + 5 − 1 = 8 cycles. Its period can be at most 2,000/8 = 250\nns. The known stages take at most 200 ns, so x can reach 250 ns.\n\n4. Alternatively, if efficiency means speedup divided by stage count for each pipeline, the\nold speedup is 0.40 × 7 = 2.8. Doubling it requires 5.6, beyond the ideal five-stage limit\nof 5.",
+  "key": "x = 250 ns under the finite-batch model with no register overhead. The alternative definition gives no feasible x. A unique answer requires the intended model.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "unit": "ns",
+  "kind": "NAT",
+  "answer": "250"
+ },
+ {
+  "n": 175,
+  "page": 29,
+  "text": "An ideal pipeline has no hazards or stalls, achieves 100% efficiency and has a CPI of\n1. A second pipeline achieves 62.5% efficiency because 20% of instructions cause x\nstalls each. Find x.",
+  "solution": "1. A fraction 0.20 of instructions adds x cycles per affected instruction. The average CPI\nbecomes 1 + 0.20x.\n\n2. Efficiency is ideal CPI divided by actual CPI. Set 0.625 = 1/(1 + 0.20x).\n\n3. Take reciprocals. 1 + 0.20x = 1.6, so 0.20x = 0.6.",
+  "key": "x = 0.6/0.20 = 3 stalls per affected instruction.",
+  "lecture": "08",
+  "topic": "Cache, disk access and pipelines",
+  "kind": "NAT",
+  "answer": "3"
+ }
+]
