@@ -41,7 +41,7 @@ function planGoal(questions,records,examDate,now=Date.now(),revisionDays=20){
  const reserve=Number.isInteger(revisionDays)&&revisionDays>=0&&revisionDays<=365?revisionDays:20;
  const target=examDate&&examDate!=='auto'?examDate:'2027-02-06';
  const deadline=dayStart(target);
- const daysLeft=Math.max(0,Math.floor((deadline-now)/DAY));
+ const daysLeft=Math.max(0,Math.ceil((deadline-now)/DAY));
  const studyDays=daysLeft-reserve;
  let remaining=0,newToday=0;
  const today=dateKey(now);
@@ -54,7 +54,8 @@ function planGoal(questions,records,examDate,now=Date.now(),revisionDays=20){
   else if(dateKey(first)===today)newToday++;
  }
  const reached=now>=deadline;
- const goal=reached||remaining===0?0:Math.ceil(remaining/Math.max(1,studyDays));
+ // Base the target on the start of the IST day. The ring already credits newToday.
+ const goal=reached?0:Math.ceil((remaining+newToday)/Math.max(1,studyDays));
  return {remaining,newToday,daysLeft,studyDays,goal,reached,revision:studyDays<=0,reserve};
 }
 function option(value,label,active){return '<option value="'+esc(value)+'" '+(value===active?'selected':'')+'>'+esc(label)+'</option>';}
@@ -76,7 +77,7 @@ function refresh(){
   return '<g class="activity-bar '+(active?'is-selected':'')+'" tabindex="0" role="button" aria-pressed="'+active+'" data-day="'+d.day+'" aria-label="'+esc(label)+'"><title>'+esc(label)+'</title><rect class="activity-hit" x="'+i*step+'" y="0" width="'+step+'" height="132" rx="4"/><rect class="activity-column '+(d.day===result.today?'is-today':'')+'" x="'+x+'" y="'+(105-Math.max(h,2))+'" width="'+barW+'" height="'+Math.max(h,2)+'" rx="4"/><text class="activity-count" x="'+(i*step+step/2)+'" y="'+(100-Math.max(h,2))+'" text-anchor="middle">'+d.total+'</text><text class="activity-date" x="'+(i*step+step/2)+'" y="122" text-anchor="middle">'+esc(d.day.slice(8))+'/'+esc(d.day.slice(5,7))+'</text></g>';
  }).join('');
  root.innerHTML='<div class="between activity-heading"><div><h2>Daily study activity</h2><p class="small muted">Your saved question history · IST</p></div><div class="row activity-filters"><label class="sr-only" for="activityRange">Date range</label><select id="activityRange">'+[['1','Today'],['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['all','All time']].map(([v,l])=>option(v,l,range)).join('')+'</select><label class="sr-only" for="activitySubject">Subject</label><select id="activitySubject">'+option('','All subjects',subject)+subjects.map(s=>option(s,s,subject)).join('')+'</select></div></div>'+
- '<div class="activity-today"><div class="activity-ring" role="img" aria-label="'+plan.newToday+' new questions today, daily goal '+g+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="activity-track" cx="60" cy="60" r="48"/><circle class="activity-ring-fill" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="'+pctGoal+' 100" transform="rotate(-90 60 60)"/></svg><div class="activity-ring-label"><strong>'+plan.newToday+'/'+g+'</strong><span>NEW TODAY</span></div></div><div class="activity-goal-copy"><h3>'+esc(headline)+'</h3><p class="small muted">Today’s accuracy: '+(today.total?(100*today.correct/today.total).toFixed(1)+'%':'—')+'</p><p class="small"><span class="activity-good">'+today.correct+' correct</span> · <span class="activity-bad">'+today.incorrect+' incorrect</span></p></div></div>'+
+ '<div class="activity-today"><div class="activity-ring" role="img" aria-label="'+plan.newToday+' new questions today, daily goal '+g+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="activity-track" cx="60" cy="60" r="48"/><circle class="activity-ring-fill" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="'+pctGoal+' 100" transform="rotate(-90 60 60)"/></svg><div class="activity-ring-label"><strong>'+plan.newToday+(g?'/'+g:'')+'</strong><span>NEW TODAY</span></div></div><div class="activity-goal-copy"><h3>'+esc(headline)+'</h3><p class="small muted">Today’s accuracy: '+(today.total?(100*today.correct/today.total).toFixed(1)+'%':'—')+'</p><p class="small"><span class="activity-good">'+today.correct+' correct</span> · <span class="activity-bad">'+today.incorrect+' incorrect</span></p></div></div>'+
  '<div class="between activity-chart-head"><span class="small muted">'+(range==='all'?'All recorded days':range==='1'?'Today':'Last '+range+' days')+'</span><div><label class="sr-only" for="activityMode">Counting method</label><select id="activityMode">'+option('unique','Unique questions',mode)+option('attempts','Total attempts',mode)+'</select></div></div>'+
  '<div class="activity-scroll"><svg class="activity-chart" viewBox="0 0 '+width+' 132" style="min-width:'+width+'px" aria-label="Daily activity bar chart"><line class="activity-axis" x1="0" y1="105" x2="'+width+'" y2="105"/>'+bars+'</svg></div>'+
  '<div class="activity-detail" aria-live="polite"><strong>'+esc(fmtDay(current.day,true))+'</strong><span>'+current.total+' '+(mode==='unique'?'questions':'attempts')+' · '+current.correct+' correct · '+current.incorrect+' incorrect · '+(current.total?(100*current.correct/current.total).toFixed(1)+'% accuracy':'no activity')+'</span></div>'+
@@ -94,7 +95,7 @@ function previewGoalSettings(){
  const raw=input.value.trim(),n=Number(raw);
  if(raw===''||!Number.isInteger(n)||n<0||n>365){preview.textContent='Enter a whole number from 0 to 365.';return;}
  const p=planGoal(Q,state.records,state.examDate,Date.now(),n);
- preview.textContent=p.reached?'Exam target date reached.':p.remaining===0?'All questions attempted. Daily target: 0.':p.revision?'Revision window reached. Catch-up target: '+p.goal+' questions (one-day minimum denominator).':p.remaining+' questions left ÷ ('+p.daysLeft+' − '+n+') = '+p.goal+' questions/day, rounded up.';
+ preview.textContent=p.reached?'Exam target date reached.':p.remaining===0?'All questions attempted.':p.revision?'Revision window reached. Catch-up target: '+p.goal+' questions (one-day minimum denominator).':(p.remaining+p.newToday)+' questions at the start of today ÷ ('+p.daysLeft+' − '+n+') = '+p.goal+' questions/day, rounded up.';
 }
 function refreshGoalSettings(){
  const input=$('revisionDaysInput');

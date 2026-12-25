@@ -90,6 +90,17 @@ async function checks(){
  assert.equal(A.sum(A.aggregate(Q,state.records,'','daily').days).total,1);
  assert.equal(A.key(A.dayOf(Date.parse('2026-12-24T18:30Z'))),'2026-12-25');
  assert(!A.bounds({today:1},'custom','2026-02-30','2026-03-01'));
+ const now=Date.parse('2027-02-05T13:00:00+05:30');
+ const sample=Q.slice(0,10), records={};
+ for(const q of sample.slice(0,5))records[q.id]={attempts:[{date:new Date(now).toISOString()}]};
+ const plan=window.GateActivity.planGoal(sample,records,'2027-02-06',now,0);
+ assert.equal(plan.daysLeft,1);assert.equal(plan.goal,10);assert.equal(plan.newToday,5);
+ assert.equal(window.GateAdvanced.forecast(sample,records,'2027-02-06',0,14,now).available,1);
+ assert.equal(window.GateActivity.planGoal(sample,records,'2027-02-06',now+86400000,0).goal,0);
+ for(const q of byId.values()){
+  assert(workedExplanation(q).length>0,q.id);
+  if(q.bank)assert.equal(discussionLink(q),'');
+ }
  for(const name of ['dashboard','practice','bank','tasks','accuracy','time','forecast','revision','weak','mistakes','bookmarks','mock','calculator','subjects','library','history','settings','bankHistory','bankLibrary','bankBookmarks','bankMistakes']){
   setView(name);assert(app.innerHTML.length>30,name);
  }

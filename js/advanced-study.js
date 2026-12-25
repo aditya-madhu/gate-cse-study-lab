@@ -12,7 +12,7 @@ function forecast(questions,records,examDate,reserve=20,period=14,now=Date.now()
  let done=0,recent=0,first=Infinity;
  for(const q of questions){const ts=(records[q.id]?.attempts||[]).map(a=>Date.parse(a.date)).filter(t=>Number.isFinite(t)&&t<=now);if(!ts.length)continue;const t=Math.min(...ts);done++;first=Math.min(first,t);if(t>=start)recent++;}
  const observed=Number.isFinite(first)?Math.min(period,Math.max(1,Math.floor((dayStart(today)-dayStart(dateKey(first)))/DAY)+1)):period;
- const pace=recent/observed,remaining=questions.length-done,available=Math.max(0,Math.floor((deadline-now)/DAY)),required=remaining?Math.ceil(remaining/Math.max(1,available)):0,days=remaining?(pace?Math.ceil(remaining/pace):null):0;
+ const pace=recent/observed,remaining=questions.length-done,available=Math.max(0,Math.ceil((deadline-now)/DAY)),required=remaining?Math.ceil(remaining/Math.max(1,available)):0,days=remaining?(pace?Math.ceil(remaining/pace):null):0;
  return {done,remaining,recent,observed,pace,available,required,days,deadline,finish:days===null?null:dayStart(today)+days*DAY,onTrack:days!==null&&days<=available};
 }
 const forecastData=()=>forecast(Q,state.records,state.examDate,state.revisionDays??20,horizon);
