@@ -79,6 +79,17 @@ async function checks(){
   const toggle=(index,on)=>{selection=changeRevisionSelection(selection,options,index,on);return revisionSelection(options,selection).list};
   assert.equal(toggle(1,true).length,options[1].list.length);
   const pair=toggle(2,true);
+  assert.equal(sessionSize('',pair.length),pair.length);
+  for(const bad of ['0','-1','2.5','1e2','a',String(pair.length+1)])assert.equal(sessionSize(bad,pair.length),0);
+  assert.equal(sessionSize('10',pair.length),10);
+  const snapshot=pair.slice();
+  assert.deepEqual(sessionList(pair,5,false),pair.slice(0,5));
+  const mixed=sessionList(pair,10,true,()=>0.99);
+  assert.equal(new Set(mixed).size,10);
+  assert.deepEqual(pair,snapshot);
+  const fixed=sessionList([1,2,3,4],2,true,()=>0);
+  assert.deepEqual(fixed,[2,3]);
+  assert.equal(sessionList(pair,pair.length,true).length,pair.length);
   assert.equal(pair.length,options[1].list.length+options[2].list.length);
   assert.equal(new Set(pair.map(q=>q.id)).size,pair.length);
   assert(pair.every(q=>!!q.bank===bank&&[options[1].subject,options[2].subject].includes(q.subject)));

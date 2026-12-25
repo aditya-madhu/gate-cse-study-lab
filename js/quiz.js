@@ -28,7 +28,42 @@ function renderQuiz(){
 }
 function filtered(){return Q.filter(q=>(!filters.subject||q.subject===filters.subject)&&(!filters.topic||q.topic===filters.topic)&&(!filters.subtopic||q.subtopic===filters.subtopic)&&matches(q,filters.status)&&(!filters.query||[q.id,q.title,q.subtopic,q.year,q.sourceId].join(' ').toLowerCase().includes(filters.query.toLowerCase())));}
 function selectHtml(id,label,options,value){return `<div class="field"><label for="${id}">${label}</label><select id="${id}">${options.map(([v,t])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;}
-function renderPractice(){window.GateFocus?.syncFullscreen();let sess=state.session;if(sess&&!sess.done){renderQuiz();return;}let pool=Q.filter(q=>!filters.subject||q.subject===filters.subject),topics=uniq(pool.map(q=>q.topic)),subs=uniq(pool.filter(q=>!filters.topic||q.topic===filters.topic).map(q=>q.subtopic)),list=filtered();app.innerHTML=`<div class="stack">${sess?.done?`<section class="panel"><h2>Session complete</h2><p class="muted">Your progress and attempts have been saved. Create another practice session below.</p></section>`:''}<section class="panel stack"><h2>Build your practice session</h2><div class="filtergrid">${selectHtml('fSubject','Subject',[['','All subjects'],...subjects.map(s=>[s,s])],filters.subject)}${selectHtml('fTopic','Topic',[['','All topics'],...topics.map(s=>[s,s])],filters.topic)}${selectHtml('fSubtopic','Subtopic',[['','All subtopics'],...subs.map(s=>[s,s])],filters.subtopic)}${selectHtml('fStatus','Question status',Object.entries(STATUS),filters.status)}</div><div class="row"><div class="field" style="flex:1"><label for="fQuery">Search question ID, concept or year</label><input id="fQuery" value="${esc(filters.query)}" placeholder="e.g. cache, 2025, DBMS_014"></div><div class="field"><label for="fOrder">Order</label><select id="fOrder"><option value="source">Guide order</option><option value="recent">Newest first</option><option value="shuffle">Shuffle</option></select></div></div><div class="between"><strong id="matchCount">${list.length} matching questions</strong><div class="row"><button id="resetFilters">Reset filters</button><button class="primary" id="startBtn" ${!list.length?'disabled':''}>Start practice</button></div></div></section><section class="panel"><h2 class="sectiontitle">Matching questions</h2><div id="matchList">${matchList(list)}</div></section></div>`;for(const [id,key] of [['fSubject','subject'],['fTopic','topic'],['fSubtopic','subtopic'],['fStatus','status']])$(id).onchange=e=>{filters[key]=e.target.value;if(key==='subject'){filters.topic='';filters.subtopic='';}if(key==='topic')filters.subtopic='';renderPractice();};$('fOrder').value=filters.order||'source';$('fOrder').onchange=e=>{filters.order=e.target.value;};$('fQuery').oninput=e=>{filters.query=e.target.value;let a=filtered();$('matchCount').textContent=a.length+' matching questions';$('matchList').innerHTML=matchList(a);$('startBtn').disabled=!a.length;};$('resetFilters').onclick=()=>{filters={subject:'',topic:'',subtopic:'',status:'all',query:''};renderPractice();};$('startBtn').onclick=()=>{let a=filtered(),o=$('fOrder').value;if(o==='recent')a.sort((a,b)=>b.year-a.year);if(o==='shuffle')for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}startSession(a,false,STATUS[filters.status]);};}
+function sessionSize(value,total){
+ const raw=value.trim();
+ if(!raw)return total;
+ const n=Number(raw);
+ return /^\d+$/.test(raw)&&n>=1&&n<=total?n:0;
+}
+function sessionList(pool,size,shuffle,random=Math.random){
+ // Shuffle the full combined pool before taking a subset. Never reorder the source.
+ const rows=pool.slice();
+ if(shuffle)for(let i=rows.length-1;i>0;i--){
+  const j=Math.floor(random()*(i+1));
+  [rows[i],rows[j]]=[rows[j],rows[i]];
+ }
+ return rows.slice(0,size);
+}
+function sizeField(id){
+ return `<div class="session-size"><label for="${id}">Questions to practise</label>
+ <input id="${id}" type="text" inputmode="numeric" autocomplete="off" aria-describedby="${id}Hint" placeholder="All">
+ <small id="${id}Hint" class="muted" aria-live="polite"></small></div>`;
+}
+function updateSize(input,hint,start,total){
+ const size=sessionSize(input.value,total);
+ const invalid=total>0&&!size;
+ input.setAttribute('aria-invalid',String(invalid));
+ hint.textContent=invalid?'Enter a whole number from 1 to '+total+'.':total?total+' available':'No questions selected';
+ start.disabled=!size;
+ start.textContent=size?'Start practice · '+size:'Start practice';
+ return size;
+}
+function setupSize(total){
+ return updateSize($('practiceSize'),$('practiceSizeHint'),$('startBtn'),total);
+}
+function renderPractice(){window.GateFocus?.syncFullscreen();let sess=state.session;if(sess&&!sess.done){renderQuiz();return;}let pool=Q.filter(q=>!filters.subject||q.subject===filters.subject),topics=uniq(pool.map(q=>q.topic)),subs=uniq(pool.filter(q=>!filters.topic||q.topic===filters.topic).map(q=>q.subtopic)),list=filtered();app.innerHTML=`<div class="stack">${sess?.done?`<section class="panel"><h2>Session complete</h2><p class="muted">Your progress and attempts have been saved. Create another practice session below.</p></section>`:''}<section class="panel stack"><h2>Build your practice session</h2><div class="filtergrid">${selectHtml('fSubject','Subject',[['','All subjects'],...subjects.map(s=>[s,s])],filters.subject)}${selectHtml('fTopic','Topic',[['','All topics'],...topics.map(s=>[s,s])],filters.topic)}${selectHtml('fSubtopic','Subtopic',[['','All subtopics'],...subs.map(s=>[s,s])],filters.subtopic)}${selectHtml('fStatus','Question status',Object.entries(STATUS),filters.status)}</div><div class="row"><div class="field" style="flex:1"><label for="fQuery">Search question ID, concept or year</label><input id="fQuery" value="${esc(filters.query)}" placeholder="e.g. cache, 2025, DBMS_014"></div><div class="field"><label for="fOrder">Order</label><select id="fOrder"><option value="source">Guide order</option><option value="recent">Newest first</option><option value="shuffle">Shuffle</option></select></div>${sizeField("practiceSize")}</div><div class="between"><strong id="matchCount">${list.length} matching questions</strong><div class="row"><button id="resetFilters">Reset filters</button><button class="primary" id="startBtn" ${!list.length?'disabled':''}>Start practice</button></div></div></section><section class="panel"><h2 class="sectiontitle">Matching questions</h2><div id="matchList">${matchList(list)}</div></section></div>`;for(const [id,key] of [['fSubject','subject'],['fTopic','topic'],['fSubtopic','subtopic'],['fStatus','status']])$(id).onchange=e=>{filters[key]=e.target.value;if(key==='subject'){filters.topic='';filters.subtopic='';}if(key==='topic')filters.subtopic='';renderPractice();};$('practiceSize').value=filters.size||'';
+setupSize(list.length);
+$('practiceSize').oninput=e=>{filters.size=e.target.value;setupSize(filtered().length);};
+$('fOrder').value=filters.order||'source';$('fOrder').onchange=e=>{filters.order=e.target.value;};$('fQuery').oninput=e=>{filters.query=e.target.value;let a=filtered();$('matchCount').textContent=a.length+' matching questions';$('matchList').innerHTML=matchList(a);setupSize(a.length);};$('resetFilters').onclick=()=>{filters={subject:'',topic:'',subtopic:'',status:'all',query:''};renderPractice();};$('startBtn').onclick=()=>{let a=filtered(),o=$('fOrder').value;if(o==='recent')a.sort((a,b)=>b.year-a.year);const size=setupSize(a.length);if(size)startSession(sessionList(a,size,o==='shuffle'),false,STATUS[filters.status]);};}
 function matchList(list){return list.length?`<div class="tablewrap" style="max-height:480px"><table><thead><tr><th>Question</th><th>Subject / topic</th><th>${list.some(q=>q.bank)?'Year / set':'Year'}</th><th>Status</th><th class="num">Attempts</th></tr></thead><tbody>${list.map(q=>`<tr><td><button class="linkbutton" data-action="single" data-value="${q.id}">${esc(q.id)}</button></td><td>${esc(q.subject)}<br><span class="small muted">${esc(q.subtopic)}</span></td><td>${q.year}</td><td><div class="row">${tag(q)}</div></td><td class="num">${rec(q).attempts.length}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No questions match these filters.</div>';}
 const revisionItems=[['previouswrong','Previously incorrect','Every question you have ever answered incorrectly, even after correcting it.'],['unattempted','Never attempted','Questions with no submitted answers yet.'],['bookmarked','Bookmarks','Questions saved for your revision.'],['review','Marked for review','Questions you explicitly flagged for a revisit.'],['correct','Correctly solved','Questions whose latest answer was correct.'],['repeatwrong','Repeatedly wrong','Questions with two or more incorrect historical attempts.'],['incorrect','Practice Until Correct','Cycle through currently incorrect questions; remove each only after a correct answer.'],['combinedrevision','Combined revision','Questions currently incorrect, bookmarked or marked for review. Includes any matching question only once.']];
 let bankScope='',revisionSubjectFilter='';
@@ -79,17 +114,23 @@ function chooseRevision(bank,kind,subject=bank?bankCatalog[bankScope]?.[0]:revis
    ${choices.map(({label,list},i)=>`<label>
     <input type="checkbox" name="revisionChoice" value="${i}" ${i===initial?'autofocus':''} ${!list.length?'disabled':''}>
     <span>${esc(label)}</span><strong>${list.length}</strong></label>`).join('')}
+  </div><div class="pick-settings">
+   ${sizeField('revisionSize')}
+   <label class="pick-shuffle"><input type="checkbox" id="revisionShuffle"> Shuffle all selected questions together</label>
   </div><div class="pick-actions"><button type="button">Cancel</button>
   <button type="button" class="primary" aria-live="polite" disabled>Start practice</button></div>`;
  const [cancel,start]=dialog.querySelectorAll('button');
- const boxes=dialog.querySelectorAll('input');
+ const boxes=dialog.querySelectorAll('[name=revisionChoice]');
+ const limit=dialog.querySelector('#revisionSize'),shuffle=dialog.querySelector('#revisionShuffle');
+ const hint=dialog.querySelector('#revisionSizeHint');
  function update(){
   boxes.forEach((box,i)=>{box.checked=selected.has(i);});
   const count=revisionSelection(choices,selected).list.length;
-  start.disabled=!count;
-  start.textContent=count?'Start practice · '+count:'Start practice';
+  updateSize(limit,hint,start,count);
  }
+ limit.oninput=update;
  dialog.onchange=({target})=>{
+  if(target.name!=='revisionChoice')return;
   selected=changeRevisionSelection(selected,choices,Number(target.value),target.checked);
   update();
  };
@@ -97,9 +138,11 @@ function chooseRevision(bank,kind,subject=bank?bankCatalog[bankScope]?.[0]:revis
  dialog.onclose=()=>dialog.remove();
  start.onclick=()=>{
   const choice=revisionSelection(revisionChoices(bank,kind,subject,topic),selected);
+  const size=updateSize(limit,hint,start,choice.list.length);
+  if(!size)return;
+  const rows=sessionList(choice.list,size,shuffle.checked);
   dialog.close();
-  if(!choice.list.length){toast('No matching questions.');return;}
-  startSession(choice.list,kind==='incorrect',title+' · '+choice.label);
+  startSession(rows,kind==='incorrect',title+' · '+choice.label);
  };
  document.body.append(dialog);
  update();dialog.showModal();
@@ -304,6 +347,7 @@ function bankSetup(code){
       ${selectHtml('bankLecture','Lecture',[['','All lectures'],...uniq(list.map(q=>q.lecture)).map(l=>[l,l+' · '+list.find(q=>q.lecture===l).topic])],'')}
       ${selectHtml('bankStatus','Question status',Object.entries(STATUS),'all')}
       ${selectHtml('bankOrder','Order',[['source','PDF order'],['shuffle','Shuffle']],'source')}
+      ${sizeField('practiceSize')}
       </div><div class="field"><label for="bankQuery">Search by ID, topic or question text</label>
       <input id="bankQuery" type="search" placeholder="e.g. Q012"></div>
       <div class="between"><strong id="bankMatches" role="status"></strong>
@@ -316,19 +360,17 @@ function bankSetup(code){
         [q.id,q.topic,q.text].join(' ').toLowerCase().includes(term));
       $('bankMatches').textContent=pool.length+' matching questions';
       $('bankList').innerHTML=matchList(pool);
-      $('startBtn').disabled=!pool.length;
+      setupSize(pool.length);
     }
+    $('practiceSize').oninput=()=>setupSize(pool.length);
     $('bankLecture').onchange=$('bankStatus').onchange=$('bankQuery').oninput=refresh;
     $('bankReset').onclick=()=>{
-      $('bankLecture').value=$('bankQuery').value='';
+      $('practiceSize').value=$('bankLecture').value=$('bankQuery').value='';
       $('bankStatus').value='all';$('bankOrder').value='source';refresh();
     };
     $('startBtn').onclick=()=>{
-      const rows=pool.slice();
-      if($('bankOrder').value==='shuffle')for(let i=rows.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));[rows[i],rows[j]]=[rows[j],rows[i]];
-      }
-      startSession(rows,false,'Super 1500 · '+code);
+      const size=setupSize(pool.length);
+      if(size)startSession(sessionList(pool,size,$('bankOrder').value==='shuffle'),false,'Super 1500 · '+code);
     };
     refresh();
   }).catch(err=>{
