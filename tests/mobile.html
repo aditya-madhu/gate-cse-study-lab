@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Lab responsive layout tests</title>
+<style>
+body{font:16px system-ui;background:#101824;color:#eef5ff;margin:24px}
+button,select{font:inherit;padding:8px}iframe{display:block;border:1px solid #526177;background:white}
+pre{white-space:pre-wrap}section{overflow:auto}
+</style>
+<h1>Responsive layout tests</h1>
+<p>Temporary practice data. Cloud access is disabled in this preview.</p>
+<label>Width <select id="width"></select></label> <button id="run" disabled>Check layouts</button>
+<pre id="report" role="status">Preparing preview…</pre>
+<section><iframe title="Study Lab preview" width="390" height="844"></iframe></section>
+<script>
+'use strict';
+const sizes=[320,360,390,430,540,720,768,820,1024];
+const frame=document.querySelector('iframe'), report=document.querySelector('#report');
+const picker=document.querySelector('#width'),run=document.querySelector('#run');
+for(const w of sizes)picker.add(new Option(w+' px',w,false,w===390));
+picker.onchange=()=>{frame.width=picker.value};
+const tick=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+async function prepare(){
+ const [page,boot]=await Promise.all(['../index.html','../js/app.js'].map(async path=>{
+  const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path);return r.text();
+ }));
+ const doc=new DOMParser().parseFromString(page,'text/html');
+ doc.querySelectorAll('script').forEach(s=>s.remove());
+ const base=doc.createElement('base');base.href=new URL('../',location.href);doc.head.prepend(base);
+ const ready=new Promise(resolve=>frame.onload=resolve);
+ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;await ready;
+ const win=frame.contentWindow,d=frame.contentDocument;
+ const temp=new Map();
+ Object.defineProperty(win,'localStorage',{value:{
+  setItem:(k,v)=>temp.set(k,String(v)),getItem:k=>temp.get(k)??null,removeItem:k=>temp.delete(k)
+ }});
+ const modules=boot.match(/const scripts=\[([^\]]+)\]/)[1].match(/[a-z-]+/g);
+ for(const name of modules){
+  if(name==='cloud-sync')continue;
+  await new Promise((resolve,reject)=>{
+   const s=d.createElement('script');s.src='js/'+name+'.js'+boot.match(/\.js(\?v=\w+)/)[1];
+   s.onload=resolve;s.onerror=()=>reject(Error(name));d.head.append(s);
+  });
+  if(name==='data-loader')await win.GateData.init();
+ }
+ d.querySelector('#cloudStatus').textContent='Offline layout test';
+ report.textContent='Ready';run.disabled=false;
+ run.onclick=async()=>{
+  run.disabled=picker.disabled=true;
+  let count=0,failures=[];
+  function measure(page){
+   const width=d.documentElement.clientWidth;count++;
+   const overflow=[...d.querySelectorAll('h1,h2,summary,button,select,input,textarea,.panel,.profile-content')].filter(el=>{
+    const r=el.getBoundingClientRect();
+    return r.width && (r.left < -1||r.right>width+1)&&!el.closest('.tablewrap,.nav,.activity-scroll,.qnums,.ai-scroll,.ti-scroll');
+   });
+   if(d.documentElement.scrollWidth>width+1||overflow.length)failures.push(width+' '+page+' '+d.documentElement.scrollWidth+' '+overflow.slice(0,4).map(e=>e.id||e.className||e.tagName).join(','));
+  }
+  try{
+   for(const w of sizes){
+    frame.width=w;report.textContent='Checking '+w+' px…';await tick();
+    for(const b of d.querySelectorAll('#nav [data-view]')){
+     b.click();measure(b.dataset.view);
+     if(b.dataset.view==='dashboard'){
+      const menu=d.querySelector('#profileMenu');menu.open=true;measure('account');menu.open=false;
+     }
+     if(b.dataset.view==='bank'){
+      for(const folder of d.querySelectorAll('#app details'))folder.open=true;
+      measure('folders');
+     }
+    }
+   }
+   report.textContent=count+' checks • '+failures.length+' possible overflows\n'+failures.join('\n');
+  }catch(e){report.textContent=e.message}
+  finally{picker.onchange();d.querySelector('#nav button').click();run.disabled=picker.disabled=false;}
+ };
+}
+prepare().catch(e=>report.textContent=e.message);
+</script></html>
