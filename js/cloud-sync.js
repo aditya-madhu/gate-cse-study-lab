@@ -25,9 +25,16 @@ function applyCloud(){if(!user)return;let out=empty();let entries=new Map(remote
 // Never lose a locally cached attempt if a delayed cloud snapshot does not yet include it.
 for(let [id,r] of Object.entries(state.records)){if(r.attempts.length){let dst=out.records[id]??=blank();dst.attempts=sorted([...dst.attempts,...r.attempts]);}}
 for(const kind of ['library','mistakes','mocks','tasks'])for(const [id,v] of Object.entries(state[kind]||{})){const prev=out[kind][id];if(!prev||v.updated>prev.updated)out[kind][id]=v;}
-if(entries.has('bankSession')&&out.session?.ids?.every?.(id=>byId.get(id)?.bank))out.session=null;let next=validateState(out);for(let r of Object.values(next.records))r.attempts=sorted(r.attempts);let active=inQuiz()&&sessionQuestion();if(active)next[sessionSlot()]=clone(currentSession());let changedState=!equal(next,state);state=next;baseline=clone(state);saveLocal();if(changedState&&!active&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))render();else if(changedState)document.documentElement.dataset.theme=state.theme;window.GatePlan?.refresh();window.GateActivity?.refresh();if(changedState)window.GateWeakTopics?.refresh();window.GateAdvanced?.refreshForecast();if(changedState&&view==='tasks')window.GateTasks?.refreshList();}
+if(entries.has('bankSession')&&out.session?.ids?.every?.(id=>byId.get(id)?.bank))out.session=null;let next=validateState(out);for(let r of Object.values(next.records))r.attempts=sorted(r.attempts);let active=inQuiz()&&sessionQuestion();if(active)next[sessionSlot()]=clone(currentSession());let changedState=!equal(next,state);// Preserve the object bound to the mock controls on equivalent snapshots.
+for(const [id,m] of Object.entries(next.mocks)){
+ if(equal(m,state.mocks[id]))next.mocks[id]=state.mocks[id];
+}
+const mock=view==='mock'&&window.GateMock?.current();state=next;baseline=clone(state);saveLocal();if(mock&&mock!==window.GateMock.current())render();else if(changedState&&!active&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))render();else if(changedState)document.documentElement.dataset.theme=state.theme;window.GatePlan?.refresh();window.GateActivity?.refresh();if(changedState)window.GateWeakTopics?.refresh();window.GateAdvanced?.refreshForecast();if(changedState&&view==='tasks')window.GateTasks?.refreshList();}
 function stopAccount(){epoch++;clearTimeout(timer);if(stop){stop();stop=null;}flushing=false;serverSeen=false;remote.clear();lastError='';lastSync='';}
-async function account(u){stopAccount();user=u;let gen=epoch;if(!u){storageKey=KEY;state=validateState(readLocal(KEY)||empty());baseline=clone(state);resetAttempt();setView('dashboard');paint();return;}
+async function account(u){
+ // The initial guest notification may arrive after the user has begun studying.
+ if(!u&&!user&&storageKey===KEY){paint();return;}
+ stopAccount();user=u;let gen=epoch;if(!u){storageKey=KEY;state=validateState(readLocal(KEY)||empty());baseline=clone(state);resetAttempt();setView('dashboard');paint();return;}
 storageKey=acctKey(u.uid);state=validateState(readLocal(storageKey)||empty());baseline=clone(state);resetAttempt();setView('dashboard');paint();
 // Guest data remains separate. Explicit consent is needed before attaching it to an account.
 let guest=readLocal(KEY),migrationKey=`${storageKey}.guestMigrationAsked`;

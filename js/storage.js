@@ -47,7 +47,7 @@ function cleanExtras(o,out){
  }
  for(const [id,v] of Object.entries(o.mocks||{})){
   if(!validKey(id)||!v||!Number.isFinite(v.updated)||!Number.isFinite(v.started)||!Number.isFinite(v.deadline)||v.deadline<=v.started||!Array.isArray(v.ids))continue;
-  const ids=uniq(v.ids.filter(k=>byId.has(k))).slice(0,65);if(!ids.length)continue;
+  const ids=uniq(v.ids.filter(k=>byId.has(k)&&!byId.get(k).bank)).slice(0,65);if(!ids.length)continue;
   const answers={},review={};for(const k of ids){if(typeof v.answers?.[k]==='string')answers[k]=v.answers[k].slice(0,200);if(v.review?.[k])review[k]=true;}
   out.mocks[id]={ids,answers,review,index:Math.max(0,Math.min(ids.length-1,Number.isInteger(v.index)?v.index:0)),started:v.started,deadline:v.deadline,updated:v.updated,submitted:!!v.submitted,label:cleanText(v.label,100)};
  }
@@ -67,7 +67,7 @@ out.session=restoreSession(o.session,false);
 out.bankSession=restoreSession(o.bankSession,true)||restoreSession(o.session,true);
 cleanExtras(o,out);return out;}
 try{const raw=localStorage.getItem(KEY);if(raw)state=validateState(JSON.parse(raw));else localStorage.setItem(KEY,JSON.stringify(state));}catch(e){storageError='Local storage is unavailable or could not be read. Your session may not persist; export a backup before closing.';}
-function saveLocal(){try{localStorage.setItem(storageKey,JSON.stringify(state));storageError='';}catch(e){storageError='Progress could not be saved to this browser. Export a JSON backup now to preserve your work.';} $('storageWarning').textContent=storageError;updateSide();}
+function saveLocal(){try{localStorage.setItem(storageKey,JSON.stringify(state));storageError='';}catch(e){storageError='Progress could not be saved to this browser. Export a JSON backup now to preserve your work.';} $('storageWarning').textContent=storageError;updateSide();refreshRail();}
 function save(){saveLocal();window.GateCloud?.changed();}
 function rec(q){return state.records[typeof q==='string'?q:q.id]||{attempts:[],bookmarked:false,review:false,note:''};}
 function ensure(q){const id=typeof q==='string'?q:q.id;return state.records[id]||(state.records[id]={attempts:[],bookmarked:false,review:false,note:''});}

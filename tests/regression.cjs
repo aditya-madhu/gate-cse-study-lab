@@ -1,0 +1,118 @@
+// Run with node tests/regression.cjs from the project root. No network or user state.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const elements=new Map(), disk=new Map();
+function element(){
+ const classes=new Set();
+ return {get value(){return this.val||""},set value(v){this.val=String(v)},style:{},dataset:{},focus(){},before(){},remove(){},replaceChildren(){},append(){},
+ classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},toggle(x,v){v?classes.add(x):classes.delete(x)},contains:x=>classes.has(x)},
+ getAttribute(){},setAttribute(){},querySelectorAll:()=>[],querySelector:()=>get('child'),addEventListener(k,f){const old=this[k];this[k]=e=>{old?.(e);f(e)}}};
+}
+function get(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)}
+const document={getElementById:get,body:element(),documentElement:element(),createElement:element,
+ querySelectorAll:()=>[],querySelector:element,addEventListener(){}};
+const env={navigator:{onLine:true},document,assert,performance,console,crypto,confirm:()=>true,setTimeout(){},clearTimeout(){},setInterval(){},
+ localStorage:{setItem:(k,v)=>disk.set(k,v),getItem:k=>disk.get(k)},
+ fetch:async path=>({ok:true,json:()=>JSON.parse(fs.readFileSync(path.split('?')[0]))}),
+ window:{scrollTo(){},addEventListener(){}}};
+vm.createContext(env);
+function load(name){vm.runInContext(fs.readFileSync('js/'+name+'.js','utf8'),env,{filename:name+'.js'})}
+async function test(){
+ load('data-loader');
+ await env.window.GateData.init();
+ for(const name of ['storage','dashboard','quiz','history-settings','study-tools','advanced-study','calculator','mock-tests','accuracy-math','time-math','daily-activity','weak-topics','tasks','study-plan','accuracy-charts','accuracy','time-charts','time-insights'])load(name);
+ env.renderBookmarks=env.window.renderBookmarks;
+ await vm.runInContext('('+checks.toString()+')()',env);
+}
+async function checks(){
+ assert.equal(subjects.length,13);
+ await Promise.all(subjects.map(window.GateData.loadSubject));
+ await Promise.all(Object.keys(bankCatalog).map(loadBank));
+ assert.equal(byId.size,1173);
+ for(const q of byId.values()){
+  assert(q.solution.trim()&&(q.bank?q.text:q.images.length),q.id);
+  if(q.kind==='Self-check'){assert(q.key);continue;}
+  if(q.kind==='NAT'){
+   for(const range of q.answer.split(';'))for(const x of range.split(':'))assert(isCorrect(q,x),q.id);
+   assert(!isCorrect(q,'NaN'));
+  }else{
+   const letters=answerLetters(q);
+   assert(letters.length&&isCorrect(q,letters.slice().reverse().join(', ')),q.id);
+   for(const l of letters)assert(answerControls(q).includes('data-choice="'+l+'"'),q.id);
+   assert(!isCorrect(q,''),q.id);
+  }
+ }
+ const [p]=Q,[b]=bankQuestions;
+ const old=validateState({records:{},session:{ids:[p.id,b.id],index:1}});
+ assert.equal(old.session.ids[0],p.id);assert.equal(old.bankSession.ids[0],b.id);
+ for(const q of [p,b]){
+  startSession([q]);$('bookmarkBtn').onclick();$('reviewBtn').onclick();
+  $('notes').oninput({target:{value:q.id}});
+  submit(q,'wrong');submit(q,'wrong');
+  assert.equal(rec(q).attempts.length,1);
+  assert.equal($('railIncorrect').textContent,1);
+  assert.equal($('railBookmarks').textContent,1);
+ }
+ state=validateState(JSON.parse(localStorage.getItem(KEY)));
+ for(const bank of [true,false]){
+  for(const kind of ['bookmarked','review','combinedrevision','previouswrong','incorrect']){
+   const pool=revisionPool(bank,kind);assert.equal(pool.length,1);assert.equal(pool[0],bank?b:p);
+  }
+  setView(bank?'bankQuiz':'practice');assert.equal(sessionQuestion(),bank?b:p);
+  assert.equal(rec(sessionQuestion()).note,sessionQuestion().id);
+ }
+ setView('practice');$('retryBtn').onclick();submit(p,p.answer);
+ assert.equal($('railCorrect').textContent,1);
+ assert.equal(revisionPool(false,'incorrect').length,0);
+ setView('history');$('historySubject').onchange({target:{value:subjects[1]}});
+ assert(!app.innerHTML.includes(p.id));assert(app.innerHTML.includes('Total attempts</div><strong>0'));
+ filters.subject=subjects[0];setView('revision');$('revisionSubject').onchange({target:{value:subjects[1]}});
+ assert.equal(filters.subject,subjects[0]);assert(revisionPool(false,'all').every(x=>x.subject===subjects[1]));
+ const M=window.GateMock,C=window.GateCalculator,A=window.GateAccuracyMath,T=window.GateTimeMath;
+ for(let i=0;i<30;i++){
+  const list=M.generate(Q,{},true);
+  assert.equal(new Set(list.map(q=>q.id)).size,65);
+  const answers=Object.fromEntries(list.map(q=>[q.id,q.kind==='NAT'?q.answer.split(/[:;]/)[0]:q.answer]));
+  const score=M.score({answers,ids:Object.keys(answers)},Q,isCorrect);
+  assert.equal(score.marks,100);assert.equal(score.correct,65);
+ }
+ for(const s of subjects)assert(M.generate(Q,{},false,s).every(q=>q.subject===s));
+ const nat=Q.find(q=>q.kind==='NAT');
+ setView('mock');$('sectionMock').onclick();
+ const mock=M.current();mock.ids[0]=nat.id;M.render();
+ $('mockNat').oninput({target:{value:'12.5'}});assert($('mockProgress').textContent.endsWith('1 answered'));
+ $('mockNat').oninput({target:{value:''}});assert($('mockProgress').textContent.endsWith('0 answered'));
+ mock.deadline=Date.now()-1;M.render();assert(mock.submitted);
+ assert.equal(stats(Q).attempts,2);
+ for(const [exp,val] of [['sin(30)',.5],['2^3^2',512],['-2^2',-4],['5!',120],['sqrt(81)',9]])assert(Math.abs(C.evaluate(exp)-val)<1e-8);
+ for(const exp of ['1/0','(-2)!','sqrt(-1)','1+'])assert.throws(()=>C.evaluate(exp));
+ assert.equal(A.sum(A.aggregate(Q,state.records).days).total,2);
+ assert.equal(T.sum(T.aggregate(Q,state.records).days).timed,2);
+ assert.equal(A.sum(A.aggregate(Q,state.records,'','daily').days).total,1);
+ assert.equal(A.key(A.dayOf(Date.parse('2026-12-24T18:30Z'))),'2026-12-25');
+ assert(!A.bounds({today:1},'custom','2026-02-30','2026-03-01'));
+ for(const name of ['dashboard','practice','bank','tasks','accuracy','time','forecast','revision','weak','mistakes','bookmarks','mock','calculator','subjects','library','history','settings','bankHistory','bankLibrary','bankBookmarks','bankMistakes']){
+  setView(name);assert(app.innerHTML.length>30,name);
+ }
+ setView('tasks');$('taskAdd').onclick();
+ $('taskTitle').value='Read SQL';$('taskSubject').value=subjects[0];$('taskNote').value='practice';
+ $('taskForm').onsubmit({preventDefault(){}});
+ const key=Object.keys(state.tasks)[0];assert.equal(state.tasks[key].title,'Read SQL');
+ app.change({target:{matches:s=>s==='[data-task-toggle]',dataset:{taskToggle:key},checked:true}});
+ assert(state.tasks[key].done);
+ app.click({target:{matches:()=>false,closest:s=>s==='[data-task-delete]'?{dataset:{taskDelete:key}}:null}});
+ assert(state.tasks[key].deleted);
+ for(const name of ['library','bankLibrary']){
+  setView(name);$('noteNew').onclick();$('noteTitle').value=name;$('noteSave').onclick();
+  assert($('noteList').innerHTML.includes('bankLibrary')===(name==='bankLibrary'));
+ }
+ assert.equal(Object.keys(validateState(state).library).length,2);
+ setView('settings');$('revisionDaysInput').value='-2';$('revisionDaysSave').onclick();assert.equal(state.revisionDays,null);
+ $('revisionDaysInput').value='14';$('revisionDaysSave').onclick();assert.equal(state.revisionDays,14);
+ assert(window.GatePlan.countdownAt('2027-02-06',Date.parse('2027-02-05T18:30:00Z')).reached);
+ const original=state;await $('restoreFile').onchange({target:{files:[{text:async()=>'bad'}]}});assert.equal(state,original);
+ const backup=JSON.stringify({format:FORMAT,questionCount:690,data:state});
+ state=empty();await $('restoreFile').onchange({target:{files:[{text:async()=>backup}]}});
+ assert.equal(state.revisionDays,14);assert.equal(stats(Q).attempts,2);assert.equal(stats(bankQuestions).attempts,1);
+ console.log('Passed question data, scoring, sessions, revision, backup, mock, calculator and analytics checks');
+}
+test().catch(err=>{console.error(err);process.exitCode=1});
