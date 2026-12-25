@@ -319,3 +319,15 @@ html:fullscreen,html:-webkit-full-screen{background:var(--bg);color:var(--ink);o
 .worked-pyq .sketch circle{fill:var(--panel)}
 .worked-pyq figcaption{text-align:center;font-size:.92em;color:var(--muted);margin:8px auto 0;line-height:1.45;max-width:55ch}
 @media(max-width:520px){.worked-pyq figure{padding:8px}.worked-pyq :is(th,td){padding:.5em .4em}}
+
+/* Question Bank */
+.bank-folders summary{display:flex;align-items:center;gap:13px;list-style:none;font-size:17px}
+.bank-folders summary::-webkit-details-marker{display:none}
+.bank-folders summary svg{color:var(--brand);flex:none}
+.bank-folders summary small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.bank-folders summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px auto}
+.bank-folders details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.bank-subject{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.bank-subject a{padding:9px 13px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:650}
+.bank-subject a:hover{border-color:var(--brand);text-decoration:underline}
+.bank-folders :is(summary,a):focus-visible{outline:3px solid var(--brand);outline-offset:3px}
