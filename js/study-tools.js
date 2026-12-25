@@ -31,7 +31,7 @@ function bookmarkList(){
  app.innerHTML='<div class="stack"><section class="panel stack"><div class="between"><div><h2>Saved questions</h2><p class="muted small">Your existing bookmarks are organized automatically by subject. No duplicate records are created.</p></div><span class="tag bookmark">★ '+all.length+' saved</span></div><div class="bookmark-groups">'+button('',all.length)+subjects.map(s=>button(s,counts.get(s))).join('')+'</div></section><section class="panel stack"><div class="between"><div><h2>'+esc(bookmarkSubject||'All bookmarked questions')+'</h2><p class="small muted">'+list.length+' matching bookmarked questions</p></div><div class="row">'+selectHtml('bookmarkTopic','Topic',[['','All topics'],...topics.map(t=>[t,t])],bookmarkTopic)+'<button class="primary" id="practiceBookmarks" '+(!list.length?'disabled':'')+'>Practice these bookmarks</button></div></div>'+matchList(list)+'</section></div>';
  app.querySelectorAll('[data-bookmark-subject]').forEach(b=>b.onclick=()=>{bookmarkSubject=b.dataset.bookmarkSubject;bookmarkTopic='';bookmarkList();});
  $('bookmarkTopic').onchange=e=>{bookmarkTopic=e.target.value;bookmarkList();};
- $('practiceBookmarks').onclick=()=>startSession(list,false,'Bookmarked · '+(bookmarkSubject||'All subjects'));
+ $('practiceBookmarks').onclick=()=>chooseRevision(fromBank,'bookmarked',bookmarkSubject,bookmarkTopic);
 }
 window.renderBookmarks=bookmarkList;
 function buildContext(q){

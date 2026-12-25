@@ -36,6 +36,51 @@ function revisionPool(bank,kind){
  const source=bank?bankQuestions:Q;
  return source.filter(q=>(bank?(!bankScope||q.bank===bankScope):(!revisionSubjectFilter||q.subject===revisionSubjectFilter))&&matches(q,kind));
 }
+function revisionChoices(bank,kind,subject='',topic=''){
+ const pool=(bank?bankQuestions:Q).filter(q=>matches(q,kind));
+ const names=bank?bankSubjects.map(([key,label])=>[bankCatalog[key][0],label]):subjects.map(s=>[s,s]);
+ const choices=[{label:'All subjects',list:pool,selected:!subject&&!topic}];
+ for(const [name,label] of names){
+  choices.push({label,list:pool.filter(q=>q.subject===name),selected:!topic&&name===subject});
+ }
+ if(topic)choices.unshift({label:'Current topic · '+topic,list:pool.filter(q=>q.topic===topic&&(!subject||q.subject===subject)),selected:true});
+ return choices;
+}
+function chooseRevision(bank,kind,subject=bank?bankCatalog[bankScope]?.[0]:revisionSubjectFilter,topic=''){
+ const title=revisionItems.find(([id])=>id===kind)?.[1];
+ if(!title)return;
+ const choices=revisionChoices(bank,kind,subject,topic);
+ const initial=choices.findIndex(c=>c.selected&&c.list.length);
+ const dialog=document.createElement('dialog');
+ dialog.className='revision-picker';
+ dialog.setAttribute('aria-labelledby','pickTitle');
+ dialog.innerHTML=`<div><div class="eyebrow">${bank?'Question Bank':'Practice'} · ${esc(title)}</div>
+  <h2 id="pickTitle">Choose a subject</h2></div>
+  <div class="pick-list" role="radiogroup" aria-labelledby="pickTitle">
+   ${choices.map(({label,list},i)=>`<label>
+    <input type="radio" name="revisionChoice" value="${i}" ${i===initial?'checked autofocus':''} ${!list.length?'disabled':''}>
+    <span>${esc(label)}</span><strong>${list.length}</strong></label>`).join('')}
+  </div><div class="pick-actions"><button type="button">Cancel</button>
+  <button type="button" class="primary" disabled>Start practice</button></div>`;
+ const [cancel,start]=dialog.querySelectorAll('button');
+ const selectedChoice=()=>dialog.querySelector('input:checked')?.value;
+ function update(){
+  const count=choices[selectedChoice()]?.list.length||0;
+  start.disabled=!count;
+  start.textContent=count?'Start practice · '+count:'Start practice';
+ }
+ dialog.onchange=update;
+ cancel.onclick=()=>dialog.close();
+ dialog.onclose=()=>dialog.remove();
+ start.onclick=()=>{
+  const choice=revisionChoices(bank,kind,subject,topic)[selectedChoice()];
+  dialog.close();
+  if(!choice?.list.length){toast('No matching questions.');return;}
+  startSession(choice.list,kind==='incorrect',title+' · '+choice.label);
+ };
+ document.body.append(dialog);
+ update();dialog.showModal();
+}
 function renderRevision(bank=false){
  const target=bank?$('bankRevision'):app;
  const options=bank?bankSubjects:subjects.map(s=>[s,s]);
@@ -47,9 +92,10 @@ function renderRevision(bank=false){
     </select></div>
   <div class="revisiongrid">${revisionItems.map(([f,t,desc])=>{
    const count=revisionPool(bank,f).length;
+   const elsewhere=!count&&(bank?bankScope:revisionSubjectFilter)&&(bank?bankQuestions:Q).some(q=>matches(q,f));
    return `<section class="panel revisioncard"><div class="between"><h2>${esc(t)}</h2><span class="count">${count}</span></div>
     <p class="muted">${esc(desc)}</p>
-    <button ${f==='incorrect'?'class="primary"':''} ${!count?'disabled':''} data-action="${bank?'bankRevision':'revision'}" data-value="${f}">${f==='incorrect'?'Practice Until Correct':'Start revision'}</button></section>`;
+    <button ${f==='incorrect'?'class="primary"':''} ${!count&&!elsewhere?'disabled':''} data-action="${bank?'bankRevision':'revision'}" data-value="${f}">${elsewhere?'Choose another subject':f==='incorrect'?'Practice Until Correct':'Start revision'}</button></section>`;
   }).join('')}</div>
   ${bank?`<div class="panel row">
     <button data-view="bankBookmarks">★ Bookmarks</button>

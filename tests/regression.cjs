@@ -60,6 +60,21 @@ async function checks(){
   setView(bank?'bankQuiz':'practice');assert.equal(sessionQuestion(),bank?b:p);
   assert.equal(rec(sessionQuestion()).note,sessionQuestion().id);
  }
+ for(const bank of [true,false]){
+  for(const [kind] of revisionItems){
+   const options=revisionChoices(bank,kind);
+   assert.equal(options.length,bank?5:14);
+   const all=options[0].list;
+   assert.equal(all.length,revisionPool(bank,kind).length);
+   assert.equal(options.slice(1).reduce((n,c)=>n+c.list.length,0),all.length);
+   assert(all.every(q=>!!q.bank===bank&&matches(q,kind)));
+  }
+  const question=bank?b:p;
+  const chosen=revisionChoices(bank,'bookmarked',question.subject);
+  assert.equal(chosen.find(c=>c.selected).list[0],question);
+  const topic=revisionChoices(bank,'bookmarked',question.subject,question.topic);
+  assert.equal(topic[0].list[0],question);assert(topic[0].selected);
+ }
  setView('practice');$('retryBtn').onclick();submit(p,p.answer);
  assert.equal($('railCorrect').textContent,1);
  assert.equal(revisionPool(false,'incorrect').length,0);

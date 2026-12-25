@@ -354,3 +354,19 @@ section.bank-written{white-space:normal}
 #bankRevision .revisioncard p{margin-bottom:14px}
 
 #bankBack{font:inherit;letter-spacing:inherit;text-transform:inherit}
+
+/* Keep the subject list scrollable and the confirm button visible on phones. */
+.revision-picker{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(450px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(12px,4vw,22px);box-shadow:0 18px 60px #0004}
+.revision-picker[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
+.revision-picker::backdrop{background:#060a13b3}
+.revision-picker h2{margin:4px 0 0}
+.pick-list{display:grid;gap:6px;overflow:auto;overscroll-behavior:contain;padding:2px}
+.pick-list label{display:flex;align-items:center;gap:11px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink);font-size:14px;margin:0}
+.pick-list input{width:16px;height:16px;min-height:0;flex:none;accent-color:var(--brand);margin:0}
+.pick-list strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.pick-list span{overflow-wrap:anywhere}
+.pick-list label:has(:checked){background:var(--brandsoft);color:var(--brand);border-color:var(--brand)}
+.pick-list label:has(:disabled){color:var(--muted);cursor:default}
+.pick-list label:focus-within{outline:2px solid var(--brand)}
+.pick-actions{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.pick-actions button{padding:10px;white-space:normal}
