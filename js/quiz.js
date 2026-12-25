@@ -41,41 +41,64 @@ function revisionChoices(bank,kind,subject='',topic=''){
  const names=bank?bankSubjects.map(([key,label])=>[bankCatalog[key][0],label]):subjects.map(s=>[s,s]);
  const choices=[{label:'All subjects',list:pool,selected:!subject&&!topic}];
  for(const [name,label] of names){
-  choices.push({label,list:pool.filter(q=>q.subject===name),selected:!topic&&name===subject});
+  choices.push({subject:name,label,list:pool.filter(q=>q.subject===name),selected:!topic&&name===subject});
  }
  if(topic)choices.unshift({label:'Current topic · '+topic,list:pool.filter(q=>q.topic===topic&&(!subject||q.subject===subject)),selected:true});
  return choices;
+}
+// All subjects and a filtered topic are shortcuts. Individual subjects combine.
+function changeRevisionSelection(selected,choices,index,checked){
+ const next=new Set(selected);
+ if(!checked)next.delete(index);
+ else if(choices[index].list.length){
+  if(!choices[index].subject)next.clear();
+  else for(const i of next)if(!choices[i].subject)next.delete(i);
+  next.add(index);
+ }
+ return next;
+}
+function revisionSelection(choices,selected){
+ const picked=choices.filter((c,i)=>selected.has(i)&&c.list.length);
+ const list=picked.flatMap(c=>c.list);
+ const label=picked.length>2?picked.length+' subjects':picked.map(c=>c.label).join(' + ');
+ return {list,label};
 }
 function chooseRevision(bank,kind,subject=bank?bankCatalog[bankScope]?.[0]:revisionSubjectFilter,topic=''){
  const title=revisionItems.find(([id])=>id===kind)?.[1];
  if(!title)return;
  const choices=revisionChoices(bank,kind,subject,topic);
  const initial=choices.findIndex(c=>c.selected&&c.list.length);
+ let selected=new Set(initial<0?[]:[initial]);
  const dialog=document.createElement('dialog');
  dialog.className='revision-picker';
  dialog.setAttribute('aria-labelledby','pickTitle');
  dialog.innerHTML=`<div><div class="eyebrow">${bank?'Question Bank':'Practice'} · ${esc(title)}</div>
-  <h2 id="pickTitle">Choose a subject</h2></div>
-  <div class="pick-list" role="radiogroup" aria-labelledby="pickTitle">
+  <h2 id="pickTitle">Choose subjects</h2>
+  <p class="small muted" id="pickHint">Select one or more subjects, or choose All subjects.</p></div>
+  <div class="pick-list" role="group" aria-labelledby="pickTitle" aria-describedby="pickHint">
    ${choices.map(({label,list},i)=>`<label>
-    <input type="radio" name="revisionChoice" value="${i}" ${i===initial?'checked autofocus':''} ${!list.length?'disabled':''}>
+    <input type="checkbox" name="revisionChoice" value="${i}" ${i===initial?'autofocus':''} ${!list.length?'disabled':''}>
     <span>${esc(label)}</span><strong>${list.length}</strong></label>`).join('')}
   </div><div class="pick-actions"><button type="button">Cancel</button>
-  <button type="button" class="primary" disabled>Start practice</button></div>`;
+  <button type="button" class="primary" aria-live="polite" disabled>Start practice</button></div>`;
  const [cancel,start]=dialog.querySelectorAll('button');
- const selectedChoice=()=>dialog.querySelector('input:checked')?.value;
+ const boxes=dialog.querySelectorAll('input');
  function update(){
-  const count=choices[selectedChoice()]?.list.length||0;
+  boxes.forEach((box,i)=>{box.checked=selected.has(i);});
+  const count=revisionSelection(choices,selected).list.length;
   start.disabled=!count;
   start.textContent=count?'Start practice · '+count:'Start practice';
  }
- dialog.onchange=update;
+ dialog.onchange=({target})=>{
+  selected=changeRevisionSelection(selected,choices,Number(target.value),target.checked);
+  update();
+ };
  cancel.onclick=()=>dialog.close();
  dialog.onclose=()=>dialog.remove();
  start.onclick=()=>{
-  const choice=revisionChoices(bank,kind,subject,topic)[selectedChoice()];
+  const choice=revisionSelection(revisionChoices(bank,kind,subject,topic),selected);
   dialog.close();
-  if(!choice?.list.length){toast('No matching questions.');return;}
+  if(!choice.list.length){toast('No matching questions.');return;}
   startSession(choice.list,kind==='incorrect',title+' · '+choice.label);
  };
  document.body.append(dialog);

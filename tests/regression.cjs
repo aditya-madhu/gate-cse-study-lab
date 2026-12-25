@@ -74,6 +74,21 @@ async function checks(){
   assert.equal(chosen.find(c=>c.selected).list[0],question);
   const topic=revisionChoices(bank,'bookmarked',question.subject,question.topic);
   assert.equal(topic[0].list[0],question);assert(topic[0].selected);
+  const options=revisionChoices(bank,'unattempted');
+  let selection=new Set([0]);
+  const toggle=(index,on)=>{selection=changeRevisionSelection(selection,options,index,on);return revisionSelection(options,selection).list};
+  assert.equal(toggle(1,true).length,options[1].list.length);
+  const pair=toggle(2,true);
+  assert.equal(pair.length,options[1].list.length+options[2].list.length);
+  assert.equal(new Set(pair.map(q=>q.id)).size,pair.length);
+  assert(pair.every(q=>!!q.bank===bank&&[options[1].subject,options[2].subject].includes(q.subject)));
+  assert.equal(toggle(1,false).length,options[2].list.length);
+  assert.equal(toggle(2,false).length,0);
+  toggle(1,true);assert.equal(toggle(0,true).length,options[0].list.length);
+  assert.equal(selection.size,1);
+  const withTopic=changeRevisionSelection(new Set([0]),topic,2,true);
+  assert(!withTopic.has(0));
+
  }
  setView('practice');$('retryBtn').onclick();submit(p,p.answer);
  assert.equal($('railCorrect').textContent,1);
