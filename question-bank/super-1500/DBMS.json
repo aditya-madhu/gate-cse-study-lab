@@ -746,5 +746,27 @@
   "topic": "Transactions and locking",
   "kind": "MCQ",
   "answer": "C"
+ },
+ {
+  "n": 69,
+  "page": 21,
+  "text": "A database relation R has 6 attributes {A, B, C, D, E, F}. “CD” is known to be a candidate key of relation R. There may be other candidate keys, which are unknown. What is the maximum number of candidate keys that R could simultaneously have?",
+  "solution": "1. A candidate key is minimal. Once CD is a key, no other key can contain both C and D. Neither C nor D can be a key alone.\n\n2. There are C(6, 3) = 20 triples. Four contain CD (ACD, BCD, CDE and CDF). That leaves 16 triples. None contains another, so all 16 can coexist with CD. For example, declare each of these 17 sets to determine all attributes and impose no other dependencies.\n\n3. Why can’t mixing sizes beat 16 other keys? Replace the smallest remaining keys of size below 3 by all their one-attribute extensions that avoid CD. Each singleton has at least 4 extensions and each pair at least 3. Each new pair can be reached at most twice, and each new triple at most 3 times. So the number of sets cannot decrease. None can contain or be contained in an untouched key, since the original keys were incomparable.\n\n4. Similarly, shrink the largest sets above size 3 by one attribute at a time. Each produces at least 4 subsets and each subset comes from at most 3 such sets. Again, the count cannot decrease. We end with at most 16 allowed triples. Including CD, the maximum is 16 + 1 = 17.",
+  "key": "17",
+  "lecture": "Extra",
+  "topic": "Candidate keys and superkeys",
+  "kind": "NAT",
+  "answer": "17"
+ },
+ {
+  "n": 70,
+  "page": 21,
+  "text": "A relation R has only 2 candidate key with 1 and 2 attributes, respectively. These are total 40 super keys of R. Then the total number of attributes in the relation R is _____.",
+  "solution": "1. Let n be the number of attributes. Name the keys A and BC. The two-attribute key cannot include A because it would then have a proper subset that is already a key.\n\n2. Every superkey contains at least one candidate key. There are 2^(n−1) sets containing A and 2^(n−2) containing BC. The other attributes can be included or excluded independently.\n\n3. Sets containing ABC were counted twice. Subtract their count once by inclusion–exclusion. This gives 2^(n−1) + 2^(n−2) − 2^(n−3) = 40.\n\n4. Factor out 2^(n−3). Then (4 + 2 − 1) × 2^(n−3) = 40, so 2^(n−3) = 8 = 2³. Thus n = 6. Check: 32 + 16 − 8 = 40.",
+  "key": "6",
+  "lecture": "Extra",
+  "topic": "Candidate keys and superkeys",
+  "kind": "NAT",
+  "answer": "6"
  }
 ]

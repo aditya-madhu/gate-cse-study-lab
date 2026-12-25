@@ -68,7 +68,7 @@ function renderQuestionBank(){
     ['COA', 175, 29, 'COA_Practice_175.pdf'],
     ['Operating System', 103, 23, 'OS_Practice.pdf'],
     ['Digital Electronics', 137, 28, 'DE_Practice.pdf'],
-    ['DBMS', 68, 20, 'DBMS_Practice.pdf']
+    ['DBMS', 70, 21, 'DBMS_Practice.pdf?v=70']
   ];
   const folderIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1 1 0 0 1 1-1h6l3 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7ZM2 9h20"/></svg>';
   app.innerHTML = `<div class="stack bank-folders">

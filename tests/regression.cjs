@@ -27,7 +27,7 @@ async function checks(){
  assert.equal(subjects.length,13);
  await Promise.all(subjects.map(window.GateData.loadSubject));
  await Promise.all(Object.keys(bankCatalog).map(loadBank));
- assert.equal(byId.size,1173);
+ assert.equal(byId.size,1175);
  for(const q of byId.values()){
   assert(q.solution.trim()&&(q.bank?q.text:q.images.length),q.id);
   if(q.kind==='Self-check'){assert(q.key);continue;}

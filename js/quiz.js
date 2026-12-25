@@ -318,7 +318,7 @@ function solutionDiagram(id){
 const bankLoads = new Map();
 function loadBank(code){
   if(!bankLoads.has(code)){
-    const request=fetch('question-bank/super-1500/'+code+'.json?v=super24').then(async response=>{
+    const request=fetch('question-bank/super-1500/'+code+'.json?v=super70').then(async response=>{
       if(!response.ok)throw Error('Could not fetch the practice file. Check your connection.');
       const rows=await response.json(), list=bankQuestions.filter(q=>q.bank===code);
       if(!Array.isArray(rows)||rows.length!==list.length||rows.some((r,i)=>r.n!==list[i].n||!r.text||!r.answer||!r.solution))
