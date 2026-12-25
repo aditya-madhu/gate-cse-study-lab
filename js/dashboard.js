@@ -97,6 +97,7 @@ function renderQuestionBank(){
       <p class="small muted">${esc(byId.get(state.bankSession.ids[state.bankSession.index])?.bank)} · Question ${state.bankSession.index+1} of ${state.bankSession.ids.length}</p></div>
       <button data-view="bankQuiz">Resume</button></div>`:''}
     <div id="bankRevision"></div>
+    <section class="panel activity-panel" id="bankDailyActivity" aria-label="Question Bank daily study activity"></section>
   </div>`;
   renderRevision(true);
 }

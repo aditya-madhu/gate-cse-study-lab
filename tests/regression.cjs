@@ -165,6 +165,39 @@ async function checks(){
  const backup=JSON.stringify({format:FORMAT,questionCount:690,data:state});
  state=empty();await $('restoreFile').onchange({target:{files:[{text:async()=>backup}]}});
  assert.equal(state.revisionDays,14);assert.equal(stats(Q).attempts,2);assert.equal(stats(bankQuestions).attempts,1);
+ // A shared subject name must never cause attempts from one collection to
+ // appear in the other's chart, goal, totals, or streak.
+ {
+  const prior=state;
+  state=empty();
+  const bankQ=bankQuestions[0],pyq=Q.find(q=>q.subject===bankQ.subject);
+  const day=new Date().toISOString();
+  ensure(bankQ).attempts=[{id:'a',date:day,correct:false},{id:'b',date:day,correct:true}];
+  const bankHTML=()=>$('bankDailyActivity').innerHTML;
+  const mainHTML=()=>$('dailyActivity').innerHTML;
+  const filter=(key,value)=>$('activity'+key).onchange({target:{value}});
+  setView('dashboard');
+  assert(mainHTML().includes('0 new questions today'));
+  assert(mainHTML().includes('0</strong><span>Study streak'));
+  setView('bank');
+  assert(bankHTML().includes('1 new questions today'));
+  assert(bankHTML().includes('1</strong><span>Study streak'));
+  assert(bankHTML().includes('1</strong><span>Period total'));
+  filter('Mode','attempts');filter('Range','30');
+  assert(bankHTML().includes('2</strong><span>Period total'));
+  const snapshot=bankHTML();
+  ensure(pyq).attempts=[{id:'c',date:day,correct:false}];
+  window.GateActivity.refresh();assert.equal(bankHTML(),snapshot);
+  filter('Subject',bankCatalog.OS[0]);
+  assert(bankHTML().includes('0</strong><span>Period total'));
+  setView('dashboard');
+  assert(mainHTML().includes('1</strong><span>Period total'));
+  assert(mainHTML().includes('Last 7 days')&&mainHTML().includes('1 incorrect'));
+  setView('bank');assert(bankHTML().includes('0</strong><span>Period total'));
+  filter('Subject','');assert.equal(bankHTML(),snapshot);
+  filter('Mode','unique');filter('Range','7');
+  state=prior;
+ }
  console.log('Passed question data, scoring, sessions, revision, backup, mock, calculator and analytics checks');
 }
 test().catch(err=>{console.error(err);process.exitCode=1});
