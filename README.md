@@ -176,6 +176,14 @@ Days without submissions show no accuracy, rather than an artificial 0%. Correct
 
 ## Revision and study planning
 
+### Revise Super 1500 questions
+
+Open **Question Bank**, expand **Super 1500** and select a subject. To revisit saved questions, use **Bookmarks** inside Question Bank. The main Practice bookmarks use a separate collection.
+
+For a mixed session, select multiple subjects in the revision controls, choose the question count and enable **Shuffle all selected questions together**. The app shuffles the combined pool before taking the requested number. A short session can therefore contain more questions from one subject than another.
+
+Check **Daily study activity** inside Question Bank for these attempts. The main dashboard tracks the Practice collection separately.
+
 ### Targeted revision
 
 | Revision option | Questions included |
