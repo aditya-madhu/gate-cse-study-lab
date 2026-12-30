@@ -8,7 +8,7 @@
 
 **[Open the live Study Lab ↗](https://aditya-madhu.github.io/gate-cse-study-lab/)** · [Run locally](#run-locally) · [Android widgets](#android-companion) · [Architecture](#architecture-and-synchronization)
 
-**690 previous-year questions** across 13 subjects · **485 Super 1500 questions** across 4 subjects
+**690 previous-year questions** across 13 subjects · **535 Super 1500 questions** across 5 subjects
 
 </div>
 
@@ -30,7 +30,7 @@
 
 | | Practice | Question Bank → Super 1500 |
 | --- | --- | --- |
-| Coverage | 690 selected GATE PYQs | 485 questions from four subject sets |
+| Coverage | 690 selected GATE PYQs | 535 questions from five subject sets |
 | Find questions by | Subject, topic, subtopic, year or ID | Subject, lecture, status, ID or question text |
 | Answer formats | 356 MCQ · 119 MSQ · 215 NAT | 209 MCQ · 26 MSQ · 192 NAT · 58 self-check |
 | Review | Question images, explanations and GATE Overflow links | Worked solutions and downloadable practice PDFs |
@@ -55,11 +55,12 @@ The [Practice index](data/index.json) references 737 distinct question images an
 | Super 1500 set | Questions |
 | --- | ---: |
 | [Computer Organization & Architecture](question-bank/super-1500/COA.json) | 175 |
-| [Operating System](question-bank/super-1500/OS.json) | 103 |
+| [Operating System](question-bank/super-1500/OS.json) | 117 |
 | [Digital Electronics](question-bank/super-1500/DE.json) | 137 |
-| [Database Management Systems](question-bank/super-1500/DBMS.json) | 70 |
+| [Database Management Systems](question-bank/super-1500/DBMS.json) | 87 |
+| [Algorithms](question-bank/super-1500/ALG.json) | 19 |
 
-**Super 1500** is the collection name. The [current folder](question-bank/super-1500/) contains the four sets above. **AIMT** has no PDFs yet.
+**Super 1500** is the collection name. The [current folder](question-bank/super-1500/) contains the five sets above. **AIMT** has no PDFs yet.
 
 </details>
 

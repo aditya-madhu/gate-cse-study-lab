@@ -1163,5 +1163,163 @@
   ],
   "kind": "MCQ",
   "answer": "B"
+ },
+ {
+  "n": 104,
+  "page": 24,
+  "text": "A computer has a 4 MHz processor. A direct memory access (DMA) controller transfers 8 bytes from a device to main memory in one stolen cycle at regular intervals. If DMA uses 1% of processor cycles, what is the data transfer rate in bits per second?\nA. 2,560,000\nB. 256,000\nC. 3,200\nD. 32,000",
+  "solution": "Each of the 40,000 stolen cycles carries 64 bits. The rate is therefore 40,000 × 64 = 2,560,000 bit/s, or 2.56 Mbit/s.",
+  "key": "A · 2,560,000 bit/s",
+  "lecture": "07",
+  "topic": "DMA and interrupts",
+  "kind": "MCQ",
+  "answer": "A"
+ },
+ {
+  "n": 105,
+  "page": 24,
+  "text": "A DMA module transfers one 8-bit character from a device to memory per stolen CPU cycle. The CPU clock is 2 MHz and the DMA module takes 0.5% of cycles at regular intervals. What is the device’s transfer rate in bits per second?",
+  "solution": "The DMA controller takes one cycle in every 200. It can transfer 2,000,000 ÷ 200 = 10,000 characters per second. Each character already contains 8 bits, so the rate is 10,000 × 8. bit/s = cycles/s × fraction of cycles stolen × bits per stolen cycle",
+  "key": "80,000 bit/s",
+  "lecture": "07",
+  "topic": "DMA and interrupts",
+  "kind": "NAT",
+  "answer": "80000"
+ },
+ {
+  "n": 106,
+  "page": 25,
+  "text": "A device sends data one byte at a time at 20 KB/s. Each interrupt takes x microseconds. The transfer time between the interface register and the CPU or memory is negligible. What value of x gives a minimum performance gain of 20 over program-controlled I/O? Assume continuous polling in programmed I/O and one interrupt per byte. Measure gain as the ratio of CPU time spent servicing the same amount of data. Use 1 KB = 1,000 bytes for this rate.",
+  "solution": "Polling occupies the full 50 µs between bytes. For a gain of at least 20, the CPU can spend at most 50/20 = 2.5 µs on each interrupt. The device still delivers 20,000 bytes per second.",
+  "key": "2.5 µs per interrupt at exactly 20× gain",
+  "lecture": "07",
+  "topic": "DMA and interrupts",
+  "kind": "NAT",
+  "answer": "2.5"
+ },
+ {
+  "n": 107,
+  "page": 25,
+  "text": "Can the data format of an I/O device be independent of the CPU’s data format?\nA. Yes\nB. No",
+  "solution": "For example, a UART receives bits in sequence and presents the assembled byte in a register the CPU can read. Device drivers can also convert encodings when software needs a different representation.",
+  "key": "Yes · The interface can convert the data",
+  "lecture": "07",
+  "topic": "DMA and interrupts",
+  "kind": "MCQ",
+  "answer": "A",
+  "options": [
+   "Yes",
+   "No"
+  ]
+ },
+ {
+  "n": 108,
+  "page": 26,
+  "text": "A computer supports 505 distinct three-address instructions, each exactly 33 bits long. Memory is word-addressable with 32 bits per word. What is the maximum memory size in KBytes?",
+  "solution": "505 opcodes require 9 bits, leaving (33 − 9)/3 = 8 bits per address. Each of the three equal address fields independently selects one of the same 256 words. A word holds four bytes, so the addressable memory is 256 × 4 = 1,024 bytes.",
+  "key": "1 KB · 1,024 bytes",
+  "lecture": "08",
+  "topic": "Instructions and control memory",
+  "kind": "NAT",
+  "answer": "1"
+ },
+ {
+  "n": 109,
+  "page": 26,
+  "text": "A RISC machine uses 4-byte instructions. Conditional and unconditional branches use a signed byte offset relative to the next instruction in sequence. A program contains instructions I1 to I200. Its only branch, I117, targets I53. What is the decimal offset?",
+  "solution": "The reference address is I118. The target is 53 − 118 = −65 instruction slots away. Each slot occupies 4 bytes, giving −65 × 4 = −260 bytes. The minus sign indicates a backward branch.",
+  "key": "−260 bytes",
+  "lecture": "08",
+  "topic": "Instructions and control memory",
+  "kind": "NAT",
+  "answer": "-260"
+ },
+ {
+  "n": 110,
+  "page": 27,
+  "text": "A two-address register-memory machine uses its first operand as both a source register and the destination. X, Y, Z and M are in memory. How many registers are needed to translate the following code without spilling any temporary to memory? Allow commutative addition and register-to-register instructions.\nt1 = X + Y\nt2 = t1 + Z\nt3 = t2 + t1\nt4 = t2 + M\nt5 = t3 - t4",
+  "solution": "Both t1 and t2 must be available for t3. Addition is commutative, so use t1 + t2. This overwrites t1 at its last use and keeps t2 for t4. Two registers suffice.",
+  "key": "2 registers",
+  "lecture": "08",
+  "topic": "Instructions and control memory",
+  "kind": "NAT",
+  "answer": "2"
+ },
+ {
+  "n": 111,
+  "page": 27,
+  "text": "A control unit supports 64 instructions with 64 control words per instruction. Each microinstruction contains 122 horizontal control signals, a field selecting one of seven multiplexer inputs, and a next-address field. How much control memory is required in bits?",
+  "solution": "64 × 64 = 4096 words require 12 address bits. Seven inputs need 3 selector bits. The microinstruction width is 122 + 3 + 12 = 137 bits. Multiply by the number of words to get 4,096 × 137 = 561,152 bits. Divide by 1,024 to express the result in kibibits.",
+  "key": "561,152 bits · 548 Kibit · 68.5 KiB",
+  "lecture": "08",
+  "topic": "Instructions and control memory",
+  "kind": "NAT",
+  "answer": "561152"
+ },
+ {
+  "n": 112,
+  "page": 28,
+  "text": "In IEEE 754 single precision, which exponent and mantissa fields represent the smallest number strictly greater than zero? The sign bit is 0 in all four choices.\nExponent and stored fraction, respectively\nA. 00000001 00000000000000000000001\nB. 00000001 00000000000000000000000\nC. 00000000 00000000000000000000000\nD. 00000000 00000000000000000000001",
+  "solution": "For a subnormal number the exponent field is all zeros and the leading significand bit is 0. Set only the last fraction bit to 1. This gives 2⁻¹²⁶ × 2⁻²³ = 2⁻¹⁴⁹. Choice C is zero, and choice B is the smallest positive normal number.",
+  "key": "D · 2⁻¹⁴⁹",
+  "lecture": "09",
+  "topic": "Floating point, memory and caches",
+  "kind": "MCQ",
+  "answer": "D"
+ },
+ {
+  "n": 113,
+  "page": 28,
+  "text": "A main memory unit is 32 bits wide and holds 2 GB. It uses 64M × 8-bit RAM chips. If there are x horizontal rows of chips with y chips in each row, what is 10x + y?",
+  "solution": "A row must supply 32 bits, so y = 32/8 = 4. Each chip holds 64 MiB. Four chips together hold 256 MiB. For 2,048 MiB, x = 2,048/256 = 8. Hence 10 × 8 + 4 = 84.",
+  "key": "84 · x = 8 rows and y = 4 chips per row",
+  "lecture": "09",
+  "topic": "Floating point, memory and caches",
+  "kind": "NAT",
+  "answer": "84"
+ },
+ {
+  "n": 114,
+  "page": 29,
+  "text": "Without a cache, a memory access takes 200 ns. A serially accessed cache takes 50 ns to check. What hit rate reduces the effective memory access time to 84 ns? Give your answer as a percentage to two decimal places.",
+  "solution": "The average time spent on misses beyond the lookup is 84 − 50 = 34 ns. The miss rate is 34/200 = 0.17, so h = 1 − 0.17 = 0.83.",
+  "key": "83% hit rate",
+  "lecture": "09",
+  "topic": "Floating point, memory and caches",
+  "kind": "NAT",
+  "answer": "83"
+ },
+ {
+  "n": 115,
+  "page": 29,
+  "text": "A hierarchically accessed cache has a 70% hit ratio and is nine times as fast as main memory. The original average memory access time is 90 ns. After a program runs, this average increases by 40%. What is the new hit ratio? Assume fixed access times. If a cache lookup takes C, a miss adds 9C for main memory. Give your answer as a percentage to two decimal places.",
+  "solution": "The initial time is 3.7C. The new time is 1.4 × 3.7C = 5.18C. The miss rate is now 4.18/9. The hit ratio is its complement, 1 − 4.18/9 ≈ 0.53556. As expected, the hit rate decreased when the average time increased.",
+  "key": "Approximately 53.56%",
+  "lecture": "09",
+  "topic": "Floating point, memory and caches",
+  "kind": "NAT",
+  "answer": "53.56"
+ },
+ {
+  "n": 116,
+  "page": 30,
+  "text": "A direct-mapped cache has a data capacity of 256 KB. The CPU generates x-bit addresses with 15 tag bits. What is the value of 2^x in G, where G = 2³⁰? Assume byte addressing.",
+  "solution": "Add the tag bits to get x = 15 + 18 = 33. Then 2³³ = 8 × 2³⁰, so the requested value is 8. With byte addressing, this is an 8 GiB address space.",
+  "key": "8 G · x = 33 bits",
+  "lecture": "09",
+  "topic": "Floating point, memory and caches",
+  "kind": "NAT",
+  "answer": "8"
+ },
+ {
+  "n": 117,
+  "page": 30,
+  "text": "A direct-mapped cache holds 64 bytes in 16-byte blocks. Main memory holds 256 bytes. The four valid cache lines have the binary tags below. Which pair of decimal main-memory byte addresses is present in the cache?\nLine → tag: 00 → 10, 01 → 10, 10 → 00, 11 → 01\nA. 54 and 135\nB. 151 and 137\nC. 157 and 181\nD. 37 and 55",
+  "solution": "The upper four bits are tag followed by line index. The cached ranges are 128–143, 144–159, 32–47 and 112–127. Byte 151 is in the range 144 to 159, and byte 137 is in the range 128 to 143. Each other pair contains a miss. The absent addresses are 54 in A, 181 in C and 55 in D.",
+  "key": "B · 151 and 137",
+  "lecture": "09",
+  "topic": "Floating point, memory and caches",
+  "kind": "MCQ",
+  "answer": "B"
  }
 ]

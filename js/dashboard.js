@@ -8,7 +8,7 @@ function progress(s){return `<div class="progress" aria-label="${s.correct} corr
 function statCard(name,num,cl='',sub=''){return `<div class="stat ${cl}"><div class="small muted">${esc(name)}</div><strong>${esc(num)}</strong>${sub?`<div class="tiny muted">${esc(sub)}</div>`:''}</div>`;}
 function statCards(s){return `<div class="statgrid">${statCard('Total questions',s.total)}${statCard('Unattempted',s.unattempted)}${statCard('Attempted',s.attempted,'',percent(s.attempted,s.total)+' completion')}${statCard('Correctly solved',s.correct,'good')}${statCard('Incorrectly solved',s.incorrect,'bad')}${statCard('Bookmarked',s.bookmarked,'bookmark')}${statCard('Marked for review',s.review,'review')}${statCard('Current accuracy',s.attempted?percent(s.correct,s.attempted):'—','','Latest results only')}</div>`;}
 function statTable(groups,withPlan=false){return `<div class="tablewrap"><table><thead><tr><th>Subject / topic</th><th class="num">Total</th><th class="num">Unattempted</th><th class="num">Attempted</th><th class="num">Correct</th><th class="num">Incorrect</th><th class="num">Accuracy</th><th class="num">Completion</th><th>Progress</th>${withPlan?PLAN_FIELDS.map(([,label])=>`<th class="plan-heading">${esc(label)}</th>`).join(''):''}</tr></thead><tbody>${groups.map(({name,qs,action})=>{let s=stats(qs);return `<tr><td>${action?`<button class="linkbutton" data-action="${action.type}" data-value="${esc(action.value)}">${esc(name)}</button>`:esc(name)}</td><td class="num">${s.total}</td><td class="num">${s.unattempted}</td><td class="num">${s.attempted}</td><td class="num" style="color:var(--good)">${s.correct}</td><td class="num" style="color:var(--bad)">${s.incorrect}</td><td class="num">${s.attempted?percent(s.correct,s.attempted):'—'}</td><td class="num">${percent(s.attempted,s.total)}</td><td style="min-width:105px">${progress(s)}</td>${withPlan?PLAN_FIELDS.map(([f,label])=>`<td class="plan-cell"><input class="plan-check" type="checkbox" data-plan-subject="${esc(name)}" data-plan-field="${f}" aria-label="${esc(name+' — '+label)}" title="${esc(label)}" ${state.milestones[name]?.[f]===true?'checked':''}></td>`).join(''):''} </tr>`}).join('')}</tbody></table></div>`;}
-const bankSubjects=[['COA','COA'],['OS','Operating System'],['DE','Digital Electronics'],['DBMS','DBMS']];
+const bankSubjects=[['COA','COA'],['OS','Operating System'],['DE','Digital Electronics'],['DBMS','DBMS'],['ALG','Algorithms']];
 const bankSubjectNames=bankSubjects.map(([code])=>bankCatalog[code][0]);
 function setView(v){
  if(view!==v&&inQuiz())window.GateCloud?.leaveQuiz?.();
@@ -66,9 +66,10 @@ function renderSubjects(){let arr=subjectDetail?Q.filter(q=>q.subject===subjectD
 function renderQuestionBank(){
   const sets = [
     ['COA', 175, 29, 'COA_Practice_175.pdf'],
-    ['Operating System', 103, 23, 'OS_Practice.pdf'],
+    ['Operating System', 117, 30, 'OS_Practice.pdf?v=117'],
     ['Digital Electronics', 137, 28, 'DE_Practice.pdf'],
-    ['DBMS', 70, 21, 'DBMS_Practice.pdf?v=70']
+    ['DBMS', 87, 30, 'DBMS_Practice.pdf?v=87'],
+    ['Algorithms', 19, 10, 'ALG_Practice.pdf']
   ];
   const folderIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1 1 0 0 1 1-1h6l3 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7ZM2 9h20"/></svg>';
   app.innerHTML = `<div class="stack bank-folders">
