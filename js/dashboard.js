@@ -8,14 +8,14 @@ function progress(s){return `<div class="progress" aria-label="${s.correct} corr
 function statCard(name,num,cl='',sub=''){return `<div class="stat ${cl}"><div class="small muted">${esc(name)}</div><strong>${esc(num)}</strong>${sub?`<div class="tiny muted">${esc(sub)}</div>`:''}</div>`;}
 function statCards(s){return `<div class="statgrid">${statCard('Total questions',s.total)}${statCard('Unattempted',s.unattempted)}${statCard('Attempted',s.attempted,'',percent(s.attempted,s.total)+' completion')}${statCard('Correctly solved',s.correct,'good')}${statCard('Incorrectly solved',s.incorrect,'bad')}${statCard('Bookmarked',s.bookmarked,'bookmark')}${statCard('Marked for review',s.review,'review')}${statCard('Current accuracy',s.attempted?percent(s.correct,s.attempted):'—','','Latest results only')}</div>`;}
 function statTable(groups,withPlan=false){return `<div class="tablewrap"><table><thead><tr><th>Subject / topic</th><th class="num">Total</th><th class="num">Unattempted</th><th class="num">Attempted</th><th class="num">Correct</th><th class="num">Incorrect</th><th class="num">Accuracy</th><th class="num">Completion</th><th>Progress</th>${withPlan?PLAN_FIELDS.map(([,label])=>`<th class="plan-heading">${esc(label)}</th>`).join(''):''}</tr></thead><tbody>${groups.map(({name,qs,action})=>{let s=stats(qs);return `<tr><td>${action?`<button class="linkbutton" data-action="${action.type}" data-value="${esc(action.value)}">${esc(name)}</button>`:esc(name)}</td><td class="num">${s.total}</td><td class="num">${s.unattempted}</td><td class="num">${s.attempted}</td><td class="num" style="color:var(--good)">${s.correct}</td><td class="num" style="color:var(--bad)">${s.incorrect}</td><td class="num">${s.attempted?percent(s.correct,s.attempted):'—'}</td><td class="num">${percent(s.attempted,s.total)}</td><td style="min-width:105px">${progress(s)}</td>${withPlan?PLAN_FIELDS.map(([f,label])=>`<td class="plan-cell"><input class="plan-check" type="checkbox" data-plan-subject="${esc(name)}" data-plan-field="${f}" aria-label="${esc(name+' — '+label)}" title="${esc(label)}" ${state.milestones[name]?.[f]===true?'checked':''}></td>`).join(''):''} </tr>`}).join('')}</tbody></table></div>`;}
-const bankSubjects=[['COA','COA'],['OS','Operating System'],['DE','Digital Electronics'],['DBMS','DBMS'],['ALG','Algorithms']];
+const bankSubjects=[['COA','COA'],['OS','Operating System'],['DE','Digital Electronics'],['DBMS','DBMS'],['ALG','Algorithms'],['GO1','GO Test 1'],['GO2','GO Test 2']];
 const bankSubjectNames=bankSubjects.map(([code])=>bankCatalog[code][0]);
 function setView(v){
  if(view!==v&&inQuiz())window.GateCloud?.leaveQuiz?.();
  if(v==='bankQuiz'&&(!state.bankSession||state.bankSession.done))v='bank';
  if(view!==v&&['library','bankLibrary'].includes(view)&&!['library','bankLibrary'].includes(v))window.GateAdvanced?.clearEditor();
  view=v;window.GateFocus?.syncFullscreen(true);syncQuestionClock();document.documentElement.dataset.view=v;$('profileMenu').open=false;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===(v.startsWith('bank')?'bank':v)));let meta={
- bankQuiz:['Question Bank','Super 1500','Practise your Question Bank set.'],
+ bankQuiz:['Question Bank','Practice','Practise your Question Bank set.'],
  bankBookmarks:['Question Bank','Bookmarks','Saved questions from the Question Bank.'],
  bankMistakes:['Question Bank','Mistake notebook','Review mistakes from Question Bank sessions.'],
  bankHistory:['Question Bank','Attempt history','Results from Question Bank sessions.'],
@@ -90,8 +90,22 @@ function renderQuestionBank(){
       }).join('')}
     </details>
     <details class="panel">
-      <summary>${folderIcon}<span>AIMT<small>0 PDFs</small></span></summary>
-      <p class="bank-subject muted">No PDFs added yet.</p>
+      <summary>${folderIcon}<span>AIMT<small>2 tests · 130 questions</small></span></summary>
+      ${['GO1','GO2'].map(code=>{
+        const list=bankQuestions.filter(q=>q.bank===code),name=bankCatalog[code][0];
+        const marks=list.map(q=>rec(q).attempts.find(a=>a.id==='report-'+q.id)).filter(Boolean);
+        const right=marks.filter(a=>a.correct).length;
+        const summary=stats(list);
+        return `<section class="between bank-subject"><div><h3>${name}</h3>
+          <p class="small muted">65 questions · 100 marks · ${summary.attempted} attempted</p>
+          ${marks.length?`<p class="small">Original report · ${right} correct · ${marks.length-right} incorrect · ${65-marks.length} unattempted · ${marks.reduce((s,a)=>s+a.marks,0).toFixed(2)}/100</p>`:''}</div>
+          <button class="primary" data-action="bankPractice" data-value="${code}" aria-label="Practice ${name} online">Practice</button></section>`;
+      }).join('')}
+      <details class="bank-subject"><summary>Import GO test responses</summary>
+        <div class="stack"><p class="small muted">Paste one line per test. Start with GO1 or GO2 and the report date (YYYY-MM-DD), then enter each attempted question as number:answer:seconds. For example, GO1 2026-12-29 1:B:90 11:AC:45. Omit unanswered questions. Saved report entries are skipped.</p>
+        <textarea id="goResponses" rows="4" aria-label="GO test responses"></textarea>
+        <button id="goImport">Import responses</button><p role="status" id="goFeedback"></p></div>
+      </details>
     </details>
     ${state.bankSession&&!state.bankSession.done?`<div class="panel between">
       <div><strong>${esc(state.bankSession.label)}</strong>
@@ -101,4 +115,17 @@ function renderQuestionBank(){
     <section class="panel activity-panel" id="bankDailyActivity" aria-label="Question Bank daily study activity"></section>
   </div>`;
   renderRevision(true);
+  $('goImport').onclick=async()=>{
+    const button=$('goImport'),feedback=$('goFeedback'),owner=storageKey;
+    button.disabled=true;
+    try{
+      const rows=await gradeReports($('goResponses').value);
+      if(owner!==storageKey||!button.isConnected)return;
+      const added=recordReports(rows);
+      if(added)save();
+      renderQuestionBank();
+      $('goImport').closest('details').parentElement.open=true;
+      toast(added+' report attempts added');
+    }catch(err){feedback.textContent=err.message;button.disabled=false;}
+  };
 }

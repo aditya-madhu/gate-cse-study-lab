@@ -27,7 +27,18 @@ async function checks(){
  assert.equal(subjects.length,13);
  await Promise.all(subjects.map(window.GateData.loadSubject));
  await Promise.all(Object.keys(bankCatalog).map(loadBank));
- assert.equal(byId.size,1225);
+ assert.equal(byId.size,1355);
+ for(const code of ['GO1','GO2']){
+  const test=bankQuestions.filter(q=>q.bank===code);
+  assert.equal(test.length,65);
+  assert.equal(test.reduce((n,q)=>n+q.marks,0),100);
+  assert(test.every(q=>q.aimt&&q.figure&&q.id.startsWith('AIMT_')));
+  const sample=await gradeReports(code+' 2026-12-29 1:'+test[0].answer+':30');
+  assert(sample[0].attempt.correct);
+  assert.equal(recordReports(sample),1);
+  assert.equal(recordReports(sample),0);
+  delete state.records[test[0].id];
+ }
  for(const q of byId.values()){
   assert(q.solution.trim()&&(q.bank?q.text:q.images.length),q.id);
   if(q.kind==='Self-check'){assert(q.key);continue;}
@@ -63,7 +74,7 @@ async function checks(){
  for(const bank of [true,false]){
   for(const [kind] of revisionItems){
    const options=revisionChoices(bank,kind);
-   assert.equal(options.length,bank?6:14);
+   assert.equal(options.length,bank?8:14);
    const all=options[0].list;
    assert.equal(all.length,revisionPool(bank,kind).length);
    assert.equal(options.slice(1).reduce((n,c)=>n+c.list.length,0),all.length);

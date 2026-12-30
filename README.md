@@ -8,7 +8,7 @@
 
 **[Open the live Study Lab ↗](https://aditya-madhu.github.io/gate-cse-study-lab/)** · [Run locally](#run-locally) · [Android widgets](#android-companion) · [Architecture](#architecture-and-synchronization)
 
-**690 previous-year questions** across 13 subjects · **535 Super 1500 questions** across 5 subjects
+**690 previous-year questions** across 13 subjects · **535 Super 1500 questions** across 5 subjects · **130 AIMT questions**
 
 </div>
 
@@ -60,7 +60,7 @@ The [Practice index](data/index.json) references 737 distinct question images an
 | [Database Management Systems](question-bank/super-1500/DBMS.json) | 87 |
 | [Algorithms](question-bank/super-1500/ALG.json) | 19 |
 
-**Super 1500** is the collection name. The [current folder](question-bank/super-1500/) contains the five sets above. **AIMT** has no PDFs yet.
+**Super 1500** is the collection name. The [current folder](question-bank/super-1500/) contains the five sets above. **AIMT** includes GO Test 1 and GO Test 2, each with 65 questions and a 100-mark answer key. Use **Import GO test responses** in AIMT to record prior attempts. Omit unanswered questions. Imported results stay in the active progress store and sync when signed in.
 
 </details>
 
