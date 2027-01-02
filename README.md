@@ -202,6 +202,24 @@ gradle --no-daemon testDebugUnitTest assembleDebug
 | [Sync](js/cloud-sync.js) · [Backup](js/history-settings.js) | Queue changes, merge records and restore exports. |
 | [Android source](android-companion/) · [Build workflow](.github/workflows/android-companion.yml) | Build and test the companion APK. |
 
+## Development checks
+
+The deployed web app still runs directly from static files. Development checks use Node 22 or newer, Python 3.11 or newer and Chromium. Run these commands in the project root.
+
+```sh
+npm ci
+python3 -m pip install playwright
+python3 -m playwright install chromium
+npm run verify
+```
+
+Set `CHROMIUM` to use an existing browser executable. Set `SCREENSHOT_DIR` to a directory outside the repository to retain the rendered pages. The browser tests use isolated storage, synthetic submissions and a local HTTP server. Firestore synchronization uses two simulated clients. These checks do not sign into a live account.
+
+- `npm run build` checks the static entry point, question images, diagrams, data and Android resources.
+- `npm run lint` checks each script and the shared browser scope. `npm run typecheck` checks JavaScript with TypeScript and applies strict checking to the validation module.
+- `npm test` runs the Node regression and sync suites. `npm run test:browser` checks interaction regressions, layouts and automated WCAG A/AA rules.
+- The Android build and JVM unit tests run in the companion workflow described above.
+
 ## Verification and limitations
 
 - Source answer keys, explanations and discussion links have not all been independently verified. Include the collection and question ID when [reporting an issue](https://github.com/aditya-madhu/gate-cse-study-lab/issues).

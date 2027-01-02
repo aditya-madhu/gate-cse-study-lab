@@ -1,5 +1,5 @@
 /* Daily activity derived from existing attempts, using Indian calendar days. */
-(()=>{
+function createGateActivity() {
 'use strict';
 const DAY=86400000, IST=19800000;
 const dateKey=ms=>new Date(ms+IST).toISOString().slice(0,10);
@@ -89,11 +89,11 @@ function refresh(){
  '<div class="activity-scroll"><svg class="activity-chart" viewBox="0 0 '+width+' 132" style="min-width:'+width+'px" aria-label="Daily activity bar chart"><line class="activity-axis" x1="0" y1="105" x2="'+width+'" y2="105"/>'+bars+'</svg></div>'+
  '<div class="activity-detail" aria-live="polite"><strong>'+esc(fmtDay(current.day,true))+'</strong><span>'+current.total+' '+(mode==='unique'?'questions':'attempts')+' · '+current.correct+' correct · '+current.incorrect+' incorrect · '+(current.total?(100*current.correct/current.total).toFixed(1)+'% accuracy':'no activity')+'</span></div>'+
  '<div class="activity-metrics"><div><strong>'+sum+'</strong><span>Period total</span></div><div><strong>'+best+'</strong><span>Best day</span></div><div><strong>'+avg.toFixed(1)+'</strong><span>Daily average</span></div><div><strong>'+streak(result)+'</strong><span>Study streak (days)</span></div></div><p class="tiny muted activity-foot">'+(mode==='unique'?'Each question counts once per day; correctness uses its last attempt that day.':'Every submitted answer counts, including retries.')+' Zero-activity days are included in averages. The goal ring counts first attempts today across all '+(bank?'Question Bank':'Practice')+' subjects, regardless of chart filters. Retries do not count toward the goal. Change revision days in Backup & settings.</p>';
- $('activityRange').onchange=e=>{prefs.range=e.target.value;prefs.selectedDay='';refresh();};
- $('activitySubject').onchange=e=>{prefs.subject=e.target.value;prefs.selectedDay='';refresh();};
- $('activityMode').onchange=e=>{prefs.mode=e.target.value;refresh();};
- const pick=el=>{prefs.selectedDay=el.dataset.day;const sc=root.querySelector('.activity-scroll'),pos=sc.scrollLeft;refresh();root.querySelector('.activity-scroll').scrollLeft=pos;root.querySelector('[data-day="'+prefs.selectedDay+'"]')?.focus({preventScroll:true});};
- root.querySelectorAll('[data-day]').forEach(el=>{el.onclick=()=>pick(el);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el);}};});
+ $('activityRange').onchange=e=>{prefs.range=changedField(e).value;prefs.selectedDay='';refresh();};
+ $('activitySubject').onchange=e=>{prefs.subject=changedField(e).value;prefs.selectedDay='';refresh();};
+ $('activityMode').onchange=e=>{prefs.mode=changedField(e).value;refresh();};
+ const pick=el=>{prefs.selectedDay=el.dataset.day;const sc=root.querySelector('.activity-scroll'),pos=sc.scrollLeft;refresh();root.querySelector('.activity-scroll').scrollLeft=pos;/** @type {SVGElement} */(root.querySelector('[data-day="'+prefs.selectedDay+'"]'))?.focus({preventScroll:true});};
+ /** @type {NodeListOf<SVGElement>} */(root.querySelectorAll('[data-day]')).forEach(el=>{el.onclick=()=>pick(el);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el);}};});
  const sc=root.querySelector('.activity-scroll');if(rows.length>7)sc.scrollLeft=sc.scrollWidth;
 }
 function previewGoalSettings(){
@@ -117,7 +117,6 @@ function bindGoalSettings(){
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();button.click();}};
  refreshGoalSettings();
 }
-window.GateActivity={refresh,aggregate,periodRows,streak,planGoal,bindGoalSettings};
 function rollover(){
  const day=dateKey(Date.now());
  if(day===lastDay)return;
@@ -127,4 +126,6 @@ function rollover(){
 }
 setInterval(rollover,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollover();});
-})();
+return {refresh,aggregate,periodRows,streak,planGoal,bindGoalSettings};
+}
+window.GateActivity=createGateActivity();

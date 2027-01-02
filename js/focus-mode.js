@@ -1,5 +1,5 @@
 /* Device-local focus reminders. No destination-tab inspection or cloud data. */
-(()=>{
+function createGateFocus() {
 'use strict';
 const KEY_FOCUS='gateStudyLab.focus.v1';
 const QUOTES=[
@@ -21,10 +21,10 @@ const dayKey=(ms=Date.now())=>new Date(ms+19800000).toISOString().slice(0,10);
 const zero=day=>({day,count:0,ms:0});
 let data={settings:{...defaults},today:zero(dayKey())};
 function load(){
- try{const saved=JSON.parse(localStorage.getItem(KEY_FOCUS)||'null');if(saved&&typeof saved==='object'){for(const k of Object.keys(defaults))if(typeof saved.settings?.[k]==='boolean')data.settings[k]=saved.settings[k];const t=saved.today;if(t?.day===dayKey()&&Number.isFinite(t.count)&&Number.isFinite(t.ms)&&t.count>=0&&t.ms>=0)data.today={day:t.day,count:Math.floor(t.count),ms:t.ms};else data.today=zero(dayKey());}}catch{}
+ try{const saved=JSON.parse(localStorage.getItem(KEY_FOCUS)||'null');if(saved&&typeof saved==='object'){for(const k of Object.keys(defaults))if(typeof saved.settings?.[k]==='boolean')data.settings[k]=saved.settings[k];const t=saved.today;if(t?.day===dayKey()&&Number.isFinite(t.count)&&Number.isFinite(t.ms)&&t.count>=0&&t.ms>=0)data.today={day:t.day,count:Math.floor(t.count),ms:t.ms};else data.today=zero(dayKey());}}catch{ /* Use the default focus preferences. */ }
  if(data.today.day!==dayKey())data.today=zero(dayKey());
 }
-function persist(){try{localStorage.setItem(KEY_FOCUS,JSON.stringify(data));}catch{}}
+function persist(){try{localStorage.setItem(KEY_FOCUS,JSON.stringify(data));}catch{ /* Keep the in-memory settings for this session. */ }}
 load();
 let away=null,exemptUntil=0,authUntil=0,noticeTimer=null,notice=null,lastQuote=-1,previousFocus=null;
 const reminder=$('focusReminder'),config=$('focusConfig');
@@ -100,12 +100,12 @@ function update(){
  $('focusToggle').setAttribute('aria-pressed',String(enabled));
  $('focusStrip').classList.toggle('focus-off',!enabled);
  $('focusStats').textContent='Today: '+data.today.count+' '+(data.today.count===1?'departure':'departures')+' · '+duration(data.today.ms)+' away';
- $('focusEnabled').checked=enabled;$('focusExceptions').checked=data.settings.exceptions;for(const [id,k] of Object.entries(fullscreenSettings)){$(id).checked=data.settings[k];if(['chatException','overflowException','calcException'].includes(k))$(id).disabled=!data.settings.exceptions;}updateFullscreenUI();
+ $('focusEnabled').checked=enabled;$('focusExceptions').checked=data.settings.exceptions;for(const [id,k] of Object.entries(fullscreenSettings)){/** @type {HTMLInputElement} */($(id)).checked=data.settings[k];if(['chatException','overflowException','calcException'].includes(k))/** @type {HTMLInputElement} */($(id)).disabled=!data.settings.exceptions;}updateFullscreenUI();
  $('focusNotify').checked=data.settings.notify&&notifySupported()&&Notification.permission==='granted';
  $('focusNotify').disabled=!notifySupported()||(notifySupported()&&Notification.permission==='denied');
  $('focusPermission').textContent=permissionText();
 }
-function cancelNotice(){clearTimeout(noticeTimer);noticeTimer=null;if(notice){try{notice.close();}catch{}notice=null;}}
+function cancelNotice(){clearTimeout(noticeTimer);noticeTimer=null;if(notice){try{notice.close();}catch{ /* The notification may already be closed. */ }notice=null;}}
 function setEnabled(value){load();data.settings.enabled=value;if(!value){away=null;exemptUntil=authUntil=returnGrace=0;cancelNotice();leaveFullscreen();if(reminder.open)reminder.close();}persist();update();}
 function allowStudyExit(kind='other'){if(!data.settings.exceptions)return false;const k={chat:'chatException',overflow:'overflowException',calculator:'calcException'}[kind];if(k&&!data.settings[k])return false;exemptUntil=Date.now()+12000;clearExit();return true;}
 function allowAuthExit(){if(data.settings.exceptions)authUntil=Date.now()+12000;}
@@ -157,33 +157,34 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)startAway(D
 // Capture intentional link clicks before the browser hides the current tab.
 function exemptLink(e){
  if(e.defaultPrevented)return;
- const a=e.target.closest?.('a[href]');
- if(a){try{const u=new URL(a.href,location.href),h=u.hostname.toLowerCase();const officialCalculator=(h==='www.tcsion.com'||h==='tcsion.com')&&u.pathname==='/OnlineAssessment/ScientificCalculator/Calculator.html'&&u.protocol==='https:';const officialMocks=h==='gate2027.iitm.ac.in'&&u.pathname.replace(/\/$/,'')==='/mock_test_links'&&u.protocol==='https:';const allowed=officialCalculator||officialMocks||h==='gateoverflow.in'||h.endsWith('.gateoverflow.in')||h==='chatgpt.com'||h.endsWith('.chatgpt.com')||(u.origin===location.origin&&a.closest('#helpImages'));if(allowed&&(a.target==='_blank'||e.ctrlKey||e.metaKey||e.button===1)&&!a.hasAttribute('download'))allowStudyExit(officialCalculator?'calculator':h==='gateoverflow.in'||h.endsWith('.gateoverflow.in')?'overflow':h==='chatgpt.com'||h.endsWith('.chatgpt.com')?'chat':'other');}catch{}}
- if(e.target.closest?.('#cloudLogin'))allowAuthExit();
+ const a=eventElement(e).closest?.('a');
+ if(a?.href){try{const u=new URL(a.href,location.href),h=u.hostname.toLowerCase();const officialCalculator=(h==='www.tcsion.com'||h==='tcsion.com')&&u.pathname==='/OnlineAssessment/ScientificCalculator/Calculator.html'&&u.protocol==='https:';const officialMocks=h==='gate2027.iitm.ac.in'&&u.pathname.replace(/\/$/,'')==='/mock_test_links'&&u.protocol==='https:';const allowed=officialCalculator||officialMocks||h==='gateoverflow.in'||h.endsWith('.gateoverflow.in')||h==='chatgpt.com'||h.endsWith('.chatgpt.com')||(u.origin===location.origin&&a.closest('#helpImages'));if(allowed&&(a.target==='_blank'||e.ctrlKey||e.metaKey||e.button===1)&&!a.hasAttribute('download'))allowStudyExit(officialCalculator?'calculator':h==='gateoverflow.in'||h.endsWith('.gateoverflow.in')?'overflow':h==='chatgpt.com'||h.endsWith('.chatgpt.com')?'chat':'other');}catch{ /* Unknown destinations do not qualify for a focus exception. */ }}
+ if(eventElement(e).closest?.('#cloudLogin'))allowAuthExit();
 }
 document.addEventListener('click',exemptLink,true);
 document.addEventListener('auxclick',exemptLink,true);
 $('focusToggle').onclick=()=>setEnabled(!data.settings.enabled);
 function showConfig(){load();update();openDialog(config);}
 $('focusSettings').onclick=showConfig;
-document.addEventListener('click',e=>{if(e.target.closest?.('#focusSettingsInPage'))showConfig();});
+document.addEventListener('click',e=>{if(eventElement(e).closest?.('#focusSettingsInPage'))showConfig();});
 $('focusConfigClose').onclick=()=>closeDialog(config);
 $('focusDismiss').onclick=closeReminder;$('focusContinue').onclick=closeReminder;$('focusResume').onclick=()=>{closeReminder();if(activeStudy()&&!fullscreenElement()&&canFullscreen())requestFullscreen();};
 $('focusDisable').onclick=()=>setEnabled(false);
-$('focusEnabled').onchange=e=>setEnabled(e.target.checked);
-$('focusExceptions').onchange=e=>{load();data.settings.exceptions=e.target.checked;exemptUntil=authUntil=returnGrace=0;persist();update();};
-for(const [id,k] of Object.entries(fullscreenSettings))$(id).onchange=e=>{load();data.settings[k]=e.target.checked;if(k==='fullscreenReminder'&&!e.target.checked)clearExit();if(k==='tabReminder'&&!e.target.checked)cancelNotice();persist();update();};
+$('focusEnabled').onchange=e=>setEnabled(changedInput(e).checked);
+$('focusExceptions').onchange=e=>{load();data.settings.exceptions=changedInput(e).checked;exemptUntil=authUntil=returnGrace=0;persist();update();};
+for(const [id,k] of Object.entries(fullscreenSettings))$(id).onchange=e=>{load();data.settings[k]=changedInput(e).checked;if(k==='fullscreenReminder'&&!changedInput(e).checked)clearExit();if(k==='tabReminder'&&!changedInput(e).checked)cancelNotice();persist();update();};
 $('focusNotify').onchange=async e=>{
- const checked=e.target.checked;
+ const checked=changedInput(e).checked;
  if(!checked){load();data.settings.notify=false;persist();cancelNotice();update();return;}
  if(!notifySupported()){update();return;}
  let permission=Notification.permission;
- try{if(permission==='default')permission=await Notification.requestPermission();}catch{}
+ try{if(permission==='default')permission=await Notification.requestPermission();}catch{ /* The in-page reminder is still available. */ }
  load();data.settings.notify=permission==='granted';persist();update();
 };
 $('focusPreview').onclick=()=>{closeDialog(config);showReminder(0,true);};
 $('focusReset').onclick=()=>{if(!confirm('Reset today’s focus counters on this browser? Your question progress is not affected.'))return;load();data.today=zero(dayKey());persist();update();};
 window.addEventListener('storage',e=>{if(e.key===KEY_FOCUS){load();if(!data.settings.enabled){away=null;cancelNotice();closeReminder();leaveFullscreen();}update();}});
-window.GateFocus={allowStudyExit,syncFullscreen,requestFullscreen};
 update();setInterval(updateCountdown,1000);setInterval(()=>{if(data.today.day!==dayKey())update();syncFullscreen();},1000);
-})();
+return {allowStudyExit,syncFullscreen,requestFullscreen};
+}
+window.GateFocus=createGateFocus();

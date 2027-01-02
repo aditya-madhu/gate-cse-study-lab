@@ -58,8 +58,8 @@ async function device(){
  await a('window.mock.flush()');
  for(const run of [a,b]){
   run("assert.equal(stats(bankQuestions.filter(q=>q.aimt)).attempts,3);assert.equal(stats(Q).attempts,2)");
-  run("assert.equal(status(byId.get('AIMT_GO1_Q001')),'correct');assert.equal(status(byId.get('AIMT_GO1_Q002')),'incorrect')");
-  run("assert.equal(status(byId.get('AIMT_GO2_Q002')),'unattempted')");
+  run("assert.equal(questionStatus(byId.get('AIMT_GO1_Q001')),'correct');assert.equal(questionStatus(byId.get('AIMT_GO1_Q002')),'incorrect')");
+  run("assert.equal(questionStatus(byId.get('AIMT_GO2_Q002')),'unattempted')");
   await run(sample+'.then(rows=>assert.equal(recordReports(rows),0))');
  }
  await b('window.mock.account(null)');b("assert.equal(stats(Q).attempts,0)");

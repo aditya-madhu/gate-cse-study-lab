@@ -1,5 +1,5 @@
 /* Historical accuracy calculations. Pure functions; no network or writes. */
-(function(root){
+function createGateAccuracyMath() {
 'use strict';
 const DAY=86400000, IST=19800000;
 const dayOf=ms=>Math.floor((ms+IST)/DAY);
@@ -74,5 +74,6 @@ function summarize(result,start,end,rows){
  const a=rate(last),b=rate(prior);
  return {period,overall,today,best,worst,active,last,prior,change:a===null||b===null?null:a-b};
 }
-root.GateAccuracyMath={dayOf,key,fromKey,emptyDay,rate,aggregate,sum,bounds,rowsFor,summarize};
-})(typeof window==='undefined'?globalThis:window);
+return {dayOf,key,fromKey,emptyDay,rate,aggregate,sum,bounds,rowsFor,summarize};
+}
+window.GateAccuracyMath=createGateAccuracyMath();

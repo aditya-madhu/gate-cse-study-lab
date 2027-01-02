@@ -1,5 +1,5 @@
 /* Time Insights page — daily stopwatch averages and pace trends. */
-(()=>{
+function createGateTimeInsights() {
 'use strict';
 const M=window.GateTimeMath,D=window.GateAccuracyMath,C=window.GateAccuracyCharts,T=window.GateTimeCharts;
 const fmt=T.fmtTime;
@@ -14,10 +14,10 @@ function render(){
  const today=D.dayOf(Date.now());
  if(account!==storageKey){account=storageKey;subject='';mode='all';range='30';start='';end='';reset();}
  if(!start)start=D.key(today-29);if(!end)end=D.key(today);
- app.innerHTML='<div class="stack ai-page ti-page"><section class="panel stack"><div class="eyebrow">PERFORMANCE ANALYTICS</div><h2>Time insights</h2><p class="small muted">Measure average solving time from submitted question stopwatch records. Dates are in IST.</p><div class="ai-filters"><div class="field"><label for="tiSubject">Subject</label><select id="tiSubject">'+opt('','All subjects',subject)+subjects.map(s=>opt(s,s,subject)).join('')+'</select></div><div class="field"><label for="tiMode">Counting method</label><select id="tiMode">'+opt('all','All attempts (including retries)',mode)+opt('first','First-ever attempt per question',mode)+opt('daily','First attempt per question each day',mode)+'</select></div><div class="field"><label for="tiRange">Date range</label><select id="tiRange">'+[['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['all','All time'],['custom','Custom range']].map(([v,l])=>opt(v,l,range)).join('')+'</select></div></div><div class="ai-custom" id="tiCustom" '+(range==='custom'?'':'hidden')+'><div class="field"><label for="tiStart">From</label><input id="tiStart" type="date" max="'+D.key(today)+'" value="'+esc(start)+'"></div><div class="field"><label for="tiEnd">To</label><input id="tiEnd" type="date" max="'+D.key(today)+'" value="'+esc(end)+'"></div><button type="button" id="tiApply">Apply dates</button></div><p class="tiny muted">Missing durations are excluded from averages; actual recorded zero-second answers are included. Mock sessions are separate.</p></section><div id="tiContent" class="stack"></div></div>';
- $('tiSubject').onchange=e=>{subject=e.target.value;reset();refresh();};
- $('tiMode').onchange=e=>{mode=e.target.value;reset();refresh();};
- $('tiRange').onchange=e=>{range=e.target.value;$('tiCustom').hidden=range!=='custom';reset();refresh();};
+ app.innerHTML='<div class="stack ai-page ti-page"><section class="panel stack"><p class="small muted">Measure average solving time from submitted question stopwatch records. Dates are in IST.</p><div class="ai-filters"><div class="field"><label for="tiSubject">Subject</label><select id="tiSubject">'+opt('','All subjects',subject)+subjects.map(s=>opt(s,s,subject)).join('')+'</select></div><div class="field"><label for="tiMode">Counting method</label><select id="tiMode">'+opt('all','All attempts',mode)+opt('first','First per question',mode)+opt('daily','First per question each day',mode)+'</select></div><div class="field"><label for="tiRange">Date range</label><select id="tiRange">'+[['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['all','All time'],['custom','Custom range']].map(([v,l])=>opt(v,l,range)).join('')+'</select></div></div><div class="ai-custom" id="tiCustom" '+(range==='custom'?'':'hidden')+'><div class="field"><label for="tiStart">From</label><input id="tiStart" type="date" max="'+D.key(today)+'" value="'+esc(start)+'"></div><div class="field"><label for="tiEnd">To</label><input id="tiEnd" type="date" max="'+D.key(today)+'" value="'+esc(end)+'"></div><button type="button" id="tiApply">Apply dates</button></div><p class="tiny muted">Missing durations are excluded from averages; actual recorded zero-second answers are included. Mock sessions are separate.</p></section><div id="tiContent" class="stack"></div></div>';
+ $('tiSubject').onchange=e=>{subject=changedField(e).value;reset();refresh();};
+ $('tiMode').onchange=e=>{mode=changedField(e).value;reset();refresh();};
+ $('tiRange').onchange=e=>{range=changedField(e).value;$('tiCustom').hidden=range!=='custom';reset();refresh();};
  $('tiApply').onclick=()=>{const a=$('tiStart').value,b=$('tiEnd').value;if(!D.bounds({today:D.dayOf(Date.now()),days:new Map()},'custom',a,b)){toast('Choose valid dates in order, ending no later than today (IST).');return;}start=a;end=b;reset();refresh();};
  refresh();
 }
@@ -51,7 +51,7 @@ function selectDay(d){
  if(!cache||d<cache.a||d>cache.b)return;selected=d;page=Math.floor((cache.b-d)/H);
  const cp=Math.floor((cache.b-d)/N);
  if(cp!==chartPage){chartPage=cp;charts();}
- else{for(const el of app.querySelectorAll('svg [data-ti-day]')){const active=Number(el.dataset.tiDay)===d;el.classList.toggle('selected',active);el.setAttribute('aria-pressed',String(active));}detail();}
+ else{for(const el of /** @type {NodeListOf<SVGElement>} */(app.querySelectorAll('svg [data-ti-day]'))){const active=Number(el.dataset.tiDay)===d;el.classList.toggle('selected',active);el.setAttribute('aria-pressed',String(active));}detail();}
  history();
 }
 function refresh(){
@@ -67,9 +67,10 @@ function refresh(){
  root.innerHTML=(!p.timed?'<div class="notice">No recorded stopwatch times match these filters. Submit practice answers with the question timer to populate this page.</div>':'')+'<div class="ai-stats">'+metric("Today's average",M.avg(s.today),count(s.today))+metric('Selected period average',M.avg(p),count(p))+metric('7-day rolling average',M.avg(s.last),'Window ends '+C.fmt(z))+metric('All-time average',M.avg(s.overall),count(s.overall))+metric('Fastest average day',s.fastest?.average??null,s.fastest?C.fmt(s.fastest.day,true)+' · '+count(s.fastest):'No timed submissions')+metric('Slowest average day',s.slowest?.average??null,s.slowest?C.fmt(s.slowest.day,true)+' · '+count(s.slowest):'No timed submissions')+'</div><section class="panel stack"><div class="between"><div><h2>Week-over-week pace</h2><p class="small muted">Seven days ending '+esc(C.fmt(z,true))+' versus the previous seven</p></div><strong class="ai-change '+(s.change===null?'muted':s.change<=0?'ai-good':'ai-bad')+'">'+delta+'</strong></div><div class="ai-week"><div><span class="small muted">Current window · '+s.last.timed+' timed</span><strong>'+fmt(M.avg(s.last))+'</strong></div><div><span class="small muted">Previous window · '+s.prior.timed+' timed</span><strong>'+fmt(M.avg(s.prior))+'</strong></div></div><p class="tiny muted">Faster is not always better. Compare with Accuracy insights and consider question difficulty.</p></section><section class="panel stack"><h2>Selected-period timing breakdown</h2><div class="ai-stats">'+metric('Correct answers',div(p.correctSeconds,p.correct),p.correct+' timed correct')+metric('Incorrect answers',div(p.wrongSeconds,p.wrong),p.wrong+' timed incorrect')+metric('Total recorded time',p.timed?p.seconds:null,(p.total-p.timed)+' submissions without valid timings')+'</div></section><div id="tiCharts" class="stack"></div>'+subjectPanel(r,a,z)+'<section class="panel stack"><h2>Daily timing history</h2><p class="small muted">Newest first · every calendar day in the selected period.</p><div id="tiHistory" class="stack"></div></section>';
  charts();history();
 }
-app.addEventListener('click',e=>{if(view==='time'){const el=e.target.closest('[data-ti-day]');if(el)selectDay(Number(el.dataset.tiDay));}});
-app.addEventListener('keydown',e=>{if(view==='time'&&e.target.matches('svg [data-ti-day]')&&['Enter',' '].includes(e.key)){e.preventDefault();selectDay(Number(e.target.dataset.tiDay));}});
+app.addEventListener('click',e=>{if(view==='time'){const el=/** @type {SVGElement} */(eventElement(e).closest('[data-ti-day]'));if(el)selectDay(Number(el.dataset.tiDay));}});
+app.addEventListener('keydown',e=>{if(view==='time'&&eventElement(e).matches('svg [data-ti-day]')&&['Enter',' '].includes(e.key)){e.preventDefault();selectDay(Number(eventElement(e).dataset.tiDay));}});
 function tick(){if(view==='time'&&(lastState!==state||lastDay!==D.dayOf(Date.now())))refresh();}
 setInterval(tick,2000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
-window.GateTimeInsights={render,refresh};
-})();
+return {render,refresh};
+}
+window.GateTimeInsights=createGateTimeInsights();

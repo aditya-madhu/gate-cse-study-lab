@@ -1,5 +1,5 @@
 /* Timing statistics for submitted practice attempts. */
-(()=>{
+function createGateTimeMath() {
 'use strict';
 const D=window.GateAccuracyMath;
 const blank=day=>({day,total:0,timed:0,seconds:0,correct:0,correctSeconds:0,wrong:0,wrongSeconds:0,fast:0,medium:0,slow:0});
@@ -52,5 +52,6 @@ function summarize(result,start,end,rows){
  for(const r of rows)if(r.timed){if(!fastest||r.average<=fastest.average)fastest=r;if(!slowest||r.average>=slowest.average)slowest=r;}
  return {period,overall,today,last,prior,fastest,slowest,change:a===null||b===null?null:a-b};
 }
-window.GateTimeMath={aggregate,sum,rowsFor,summarize,avg};
-})();
+return {aggregate,sum,rowsFor,summarize,avg};
+}
+window.GateTimeMath=createGateTimeMath();

@@ -107,7 +107,8 @@ class Application(unittest.TestCase):
         self.assertTrue(self.run_js("""return [...document.querySelectorAll('g[data-day]')].every(bar=>{
           const visible=[...bar.querySelectorAll('text')].map(t=>t.textContent).join(' ');
           return bar.getAttribute('aria-label').includes(visible)
-        }) && document.querySelectorAll('.study-progress [role=img]').length===1 &&
+        }) && document.querySelectorAll('.subject-progress [role=img]').length===subjects.length &&
+        document.querySelector('.study-ring[role=img]')?.hasAttribute('aria-label') &&
         $('themeBtn').getAttribute('aria-label').includes('Theme')"""))
         for view in ['history','bankHistory']:
             self.run_js(f"setView('{view}')")

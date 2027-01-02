@@ -1,5 +1,5 @@
 /* SVG time charts, using the existing analytics theme. */
-(()=>{
+function createGateTimeCharts() {
 'use strict';
 const C=window.GateAccuracyCharts,D=window.GateAccuracyMath;
 const fmtTime=v=>v===null?'—':Math.floor(Math.round(v)/60)+'m '+String(Math.round(v)%60).padStart(2,'0')+'s';
@@ -46,5 +46,6 @@ function heatmap(rows,selected){
  }).join('');
  return '<div class="ai-scroll" data-ti-scroll><svg class="ai-heat" viewBox="0 0 '+w+' 165" style="width:'+w+'px;min-width:'+w+'px" role="group" aria-label="Average time calendar">'+labels+cells+'</svg></div>';
 }
-window.GateTimeCharts={fmtTime,chart,heatmap};
-})();
+return {fmtTime,chart,heatmap};
+}
+window.GateTimeCharts=createGateTimeCharts();

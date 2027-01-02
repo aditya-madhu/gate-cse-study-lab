@@ -80,7 +80,7 @@ async function prepare(){
      frame.width=w;await tick();
      win.bankSetup('DE');await tick();measure('session setup');
      click('#startBtn');measure('practice');
-     if(d.querySelectorAll('.phone-options .choice').length!==4)throw Error('Missing answer choices');
+     if(d.querySelectorAll('.answer-options .choice').length!==4)throw Error('Missing answer choices');
      for(const id of ['#bookmarkBtn','#reviewBtn'])if(d.querySelector(id).getAttribute('aria-pressed')!=='true')click(id);
      click('#navigatorToggle');measure('navigator');
      click('.qnum[data-value="11"]');measure('diagram');

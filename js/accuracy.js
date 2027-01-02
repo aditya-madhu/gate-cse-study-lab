@@ -1,5 +1,5 @@
 /* Accuracy Insights page: derives views from the current account's attempt history. */
-(()=>{
+function createGateAccuracy() {
 'use strict';
 const M=window.GateAccuracyMath,C=window.GateAccuracyCharts;
 const {fmt,percent}=C;
@@ -14,10 +14,10 @@ function render(){
  if(account!==storageKey){account=storageKey;subject='';mode='all';range='30';start='';end='';resetSelection();}
  const draftStart=$('aiStart')?.value,draftEnd=$('aiEnd')?.value;
  if(!start)start=M.key(today-29);if(!end)end=M.key(today);
- app.innerHTML='<div class="stack ai-page"><section class="panel stack"><div class="eyebrow">PERFORMANCE ANALYTICS</div><h2>Accuracy insights</h2><p class="small muted">Track your daily performance using your saved answer history. Dates are in IST.</p><div class="ai-filters"><div class="field"><label for="aiSubject">Subject</label><select id="aiSubject">'+opt('','All subjects',subject)+subjects.map(s=>opt(s,s,subject)).join('')+'</select></div><div class="field"><label for="aiMode">Counting method</label><select id="aiMode">'+opt('all','All attempts (including retries)',mode)+opt('first','First-ever attempt per question',mode)+opt('daily','First attempt per question each day',mode)+'</select></div><div class="field"><label for="aiRange">Date range</label><select id="aiRange">'+[['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['all','All time'],['custom','Custom range']].map(([v,l])=>opt(v,l,range)).join('')+'</select></div></div><div id="aiCustom" class="ai-custom" '+(range==='custom'?'':'hidden')+'><div class="field"><label for="aiStart">From</label><input id="aiStart" type="date" max="'+M.key(today)+'" value="'+esc(draftStart||start)+'"></div><div class="field"><label for="aiEnd">To</label><input id="aiEnd" type="date" max="'+M.key(today)+'" value="'+esc(draftEnd||end)+'"></div><button id="aiApply" type="button">Apply dates</button></div><p id="aiHelp" class="tiny muted"></p></section><div class="stack" id="aiContent"></div></div>';
- $('aiSubject').onchange=e=>{subject=e.target.value;resetSelection();refresh();};
- $('aiMode').onchange=e=>{mode=e.target.value;resetSelection();refresh();};
- $('aiRange').onchange=e=>{range=e.target.value;$('aiCustom').hidden=range!=='custom';resetSelection();refresh();};
+ app.innerHTML='<div class="stack ai-page"><section class="panel stack"><p class="small muted">Track your daily performance using your saved answer history. Dates are in IST.</p><div class="ai-filters"><div class="field"><label for="aiSubject">Subject</label><select id="aiSubject">'+opt('','All subjects',subject)+subjects.map(s=>opt(s,s,subject)).join('')+'</select></div><div class="field"><label for="aiMode">Counting method</label><select id="aiMode">'+opt('all','All attempts',mode)+opt('first','First per question',mode)+opt('daily','First per question each day',mode)+'</select></div><div class="field"><label for="aiRange">Date range</label><select id="aiRange">'+[['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['all','All time'],['custom','Custom range']].map(([v,l])=>opt(v,l,range)).join('')+'</select></div></div><div id="aiCustom" class="ai-custom" '+(range==='custom'?'':'hidden')+'><div class="field"><label for="aiStart">From</label><input id="aiStart" type="date" max="'+M.key(today)+'" value="'+esc(draftStart||start)+'"></div><div class="field"><label for="aiEnd">To</label><input id="aiEnd" type="date" max="'+M.key(today)+'" value="'+esc(draftEnd||end)+'"></div><button id="aiApply" type="button">Apply dates</button></div><p id="aiHelp" class="tiny muted"></p></section><div class="stack" id="aiContent"></div></div>';
+ $('aiSubject').onchange=e=>{subject=changedField(e).value;resetSelection();refresh();};
+ $('aiMode').onchange=e=>{mode=changedField(e).value;resetSelection();refresh();};
+ $('aiRange').onchange=e=>{range=changedField(e).value;$('aiCustom').hidden=range!=='custom';resetSelection();refresh();};
  $('aiApply').onclick=()=>{const a=$('aiStart').value,b=$('aiEnd').value;if(!M.bounds({today:M.dayOf(Date.now()),days:new Map()},'custom',a,b)){toast('Choose valid dates in order, ending no later than today (IST).');return;}start=a;end=b;resetSelection();refresh();};
  refresh();
 }
@@ -51,7 +51,7 @@ function selectDay(d){
  selected=d;page=Math.floor((cache.b-d)/HISTORY_SIZE);
  if(cp!==chartPage){chartPage=cp;drawCharts();}
  else{
-  for(const el of app.querySelectorAll('svg [data-ai-day]')){const active=Number(el.dataset.aiDay)===d;el.classList.toggle('selected',active);el.setAttribute('aria-pressed',String(active));}
+  for(const el of /** @type {NodeListOf<SVGElement>} */(app.querySelectorAll('svg [data-ai-day]'))){const active=Number(el.dataset.aiDay)===d;el.classList.toggle('selected',active);el.setAttribute('aria-pressed',String(active));}
   detail();
  }
  history();
@@ -71,10 +71,11 @@ function refresh(){
  root.innerHTML=noData+'<div class="ai-stats">'+metric("Today's accuracy",M.rate(s.today),count(s.today)+' today')+metric('Selected period',M.rate(s.period),count(s.period)+' · '+s.active+' active days')+metric('7-day rolling accuracy',M.rate(s.last),'Window ends '+fmt(z))+metric('Overall accuracy',M.rate(s.overall),s.overall.total+' all-time submissions')+metric('Highest daily accuracy',s.best?.accuracy??null,s.best?fmt(s.best.day,true)+' · '+count(s.best):'No submissions','good')+metric('Lowest daily accuracy',s.worst?.accuracy??null,s.worst?fmt(s.worst.day,true)+' · '+count(s.worst):'No submissions','bad')+'</div><section class="panel stack"><div class="between"><div><h2>Week-over-week comparison</h2><p class="small muted">Seven days ending '+esc(fmt(z,true))+' versus the preceding seven days</p></div><strong class="ai-change '+(s.change===null?'muted':s.change>=0?'ai-good':'ai-bad')+'">'+delta+'</strong></div><div class="ai-week"><div><span class="small muted">Current window · '+s.last.total+' submitted</span><strong>'+percent(M.rate(s.last))+'</strong></div><div><span class="small muted">Previous window · '+s.prior.total+' submitted</span><strong>'+percent(M.rate(s.prior))+'</strong></div></div><p class="tiny muted">'+(s.change===null?'Both windows need submissions for comparison.':s.change>0?'Accuracy improved.':s.change<0?'Accuracy declined.':'Accuracy is unchanged.')+' Consider question difficulty and sample size.</p></section><div id="aiCharts" class="stack"></div>'+comparison(result,a,z)+'<section class="panel stack"><h2>Daily performance history</h2><p class="small muted">Newest first · all selected calendar days.</p><div id="aiHistory" class="stack"></div></section>';
  drawCharts();history();
 }
-app.addEventListener('click',e=>{if(view==='accuracy'){const el=e.target.closest('[data-ai-day]');if(el)selectDay(Number(el.dataset.aiDay));}});
-app.addEventListener('keydown',e=>{if(view==='accuracy'&&e.target.matches('svg [data-ai-day]')&&['Enter',' '].includes(e.key)){e.preventDefault();selectDay(Number(e.target.dataset.aiDay));}});
+app.addEventListener('click',e=>{if(view==='accuracy'){const el=/** @type {SVGElement} */(eventElement(e).closest('[data-ai-day]'));if(el)selectDay(Number(el.dataset.aiDay));}});
+app.addEventListener('keydown',e=>{if(view==='accuracy'&&eventElement(e).matches('svg [data-ai-day]')&&['Enter',' '].includes(e.key)){e.preventDefault();selectDay(Number(eventElement(e).dataset.aiDay));}});
 function tick(){if(view==='accuracy'&&(lastState!==state||lastDay!==M.dayOf(Date.now())))refresh();}
 setInterval(tick,2000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
-window.GateAccuracy={render,refresh};
-})();
+return {render,refresh};
+}
+window.GateAccuracy=createGateAccuracy();

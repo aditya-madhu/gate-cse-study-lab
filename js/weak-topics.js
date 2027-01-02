@@ -1,5 +1,5 @@
 /* Explainable topic-level recommendations derived from private saved attempts. */
-(()=>{
+function createGateWeakTopics() {
 'use strict';
 const SLOW=180,MAX_TOPICS=5;
 let size=15,subjectFilter='';
@@ -54,8 +54,8 @@ function refresh(){
  if(!$('weakTopicSubject')){
   root.innerHTML='<div class="between weak-head"><div><h2>Topics requiring attention</h2><p class="small muted">Personalized from your attempt history</p></div><div class="field"><label for="weakTopicSubject">Subject</label><select id="weakTopicSubject"><option value="">All subjects</option>'+subjects.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('')+'</select></div></div><div id="weakTopicResults"></div><div class="weak-actions"><div class="field"><label for="weakSessionSize">Session size</label><select id="weakSessionSize">'+[5,10,15,20,30].map(n=>'<option value="'+n+'">'+n+' questions</option>').join('')+'</select></div><button type="button" class="primary" id="practiceWeakest">▷ Practice weakest topics</button></div><p id="weakSessionHint" class="small muted" role="status"></p><details class="weak-method"><summary>How topics are ranked</summary><p class="small muted">Latest-answer error rate (65%), questions with at least two incorrect attempts (20%), and latest recorded solving times of 3 minutes or more (15%). Scores are discounted for small samples; missing times do not count as slow. Fewer than 3 distinct attempted questions is an early signal, not a reliable assessment. Unattempted topics are not classified as weak. Recommendations use up to the five highest-ranked topics.</p></details>';
   $('weakTopicSubject').value=subjectFilter;$('weakSessionSize').value=String(size);
-  $('weakTopicSubject').onchange=e=>{subjectFilter=subjects.includes(e.target.value)?e.target.value:'';refresh();};
-  $('weakSessionSize').onchange=e=>{const n=Number(e.target.value);size=[5,10,15,20,30].includes(n)?n:15;refresh();};
+  $('weakTopicSubject').onchange=e=>{subjectFilter=subjects.includes(changedField(e).value)?changedField(e).value:'';refresh();};
+  $('weakSessionSize').onchange=e=>{const n=Number(changedField(e).value);size=[5,10,15,20,30].includes(n)?n:15;refresh();};
   $('practiceWeakest').onclick=()=>{const {ranked}=analyze(Q,state.records,subjectFilter),list=chooseSession(ranked,size);if(!list.length){toast('No weak-topic questions available yet. Try more questions first.');refresh();return;}startSession(list,false,'Weak topics practice');};
  }
  const result=analyze(Q,state.records,subjectFilter),top=result.ranked.slice(0,MAX_TOPICS),session=chooseSession(result.ranked,size);
@@ -68,5 +68,6 @@ function refresh(){
  $('practiceWeakest').disabled=!session.length;
  $('weakSessionHint').textContent=session.length?session.length+' recommended questions · incorrect first, then unseen questions, then slow or repeatedly missed answers.': 'Personalized practice becomes available when a weak signal is detected.';
 }
-window.GateWeakTopics={refresh,analyze,chooseSession};
-})();
+return {refresh,analyze,chooseSession};
+}
+window.GateWeakTopics=createGateWeakTopics();

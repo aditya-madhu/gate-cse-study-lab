@@ -10,7 +10,7 @@ const sorted=as=>[...new Map(as.map(a=>[a.id,a])).values()].sort(StudyContracts.
 let auth,db,F,A,user=null,stop=null,baseline=clone(state),timer,flushing=false,epoch=0,ready=false,serverSeen=false,remote=new Map(),lastError='',lastSync='',memoryPending=new Map();
 const prefix=uid=>`${KEY}.cloud.${uid}.pending.`;
 const acctKey=uid=>`${KEY}.cloud.${uid}.state`;
-function readLocal(k){try{let v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function readLocal(k){try{let v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch{return null;}}
 function cachedState(key){
  const data=readLocal(key);
  if(!data)return null;
@@ -20,9 +20,9 @@ function cachedState(key){
   return null;
  }
 }
-function pending(uid){let all=new Map();try{let pre=prefix(uid);for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(pre)){let v=readLocal(k);if(v?.docId&&v?.token)all.set(v.docId,v);}}}catch(e){}for(let [k,v] of memoryPending)if(k.startsWith(prefix(uid)))all.set(v.docId,v);return [...all.values()];}
-function queue(docId,data){if(!user)return;let uid=user.uid,k=prefix(uid)+docId,op={docId,data,token:crypto.randomUUID?.()||`${Date.now()}-${Math.random()}`};try{localStorage.setItem(k,JSON.stringify(op));memoryPending.delete(k);}catch(e){memoryPending.set(k,op);lastError='Browser storage is full. Export a backup before closing.';}}
-function clearOp(uid,op){let k=prefix(uid)+op.docId;if(memoryPending.get(k)?.token===op.token)memoryPending.delete(k);try{if(readLocal(k)?.token===op.token)localStorage.removeItem(k);}catch(e){}}
+function pending(uid){let all=new Map();try{let pre=prefix(uid);for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(pre)){let v=readLocal(k);if(v?.docId&&v?.token)all.set(v.docId,v);}}}catch{ /* Continue with the in-memory queue. */ }for(let [k,v] of memoryPending)if(k.startsWith(prefix(uid)))all.set(v.docId,v);return [...all.values()];}
+function queue(docId,data){if(!user)return;let uid=user.uid,k=prefix(uid)+docId,op={docId,data,token:crypto.randomUUID?.()||`${Date.now()}-${Math.random()}`};try{localStorage.setItem(k,JSON.stringify(op));memoryPending.delete(k);}catch{memoryPending.set(k,op);lastError='Browser storage is full. Export a backup before closing.';}}
+function clearOp(uid,op){let k=prefix(uid)+op.docId;if(memoryPending.get(k)?.token===op.token)memoryPending.delete(k);try{if(readLocal(k)?.token===op.token)localStorage.removeItem(k);}catch{ /* The same write token can be replayed on reconnect. */ }}
 function docKey(qid,field){return `q_${qid}_${field}`;}
 function attemptKey(qid,id){return `a_${qid}_${encodeURIComponent(id)}`;}
 let deferredSession=null;
@@ -64,7 +64,7 @@ async function account(u){
 storageKey=acctKey(u.uid);state=cachedState(storageKey)||empty();baseline=clone(state);resetAttempt();setView('dashboard');paint();
 // Guest data remains separate. Explicit consent is needed before attaching it to an account.
 let guest=cachedState(KEY),migrationKey=`${storageKey}.guestMigrationAsked`;
-if(guest?.records&&(guest.session||guest.bankSession||Object.keys(guest.records).length||Object.keys(guest.milestones||{}).length||guest.examDate||guest.revisionDays!=null||Object.keys(guest.library||{}).length||Object.keys(guest.mistakes||{}).length||Object.keys(guest.mocks||{}).length||Object.keys(guest.tasks||{}).length)&&!readLocal(migrationKey)){let yes=confirm('Import the guest progress on this device into this Google account? Your original guest progress will remain separate. Choose Cancel to keep it local.');try{localStorage.setItem(migrationKey,'true');}catch(e){}if(yes){state=mergeBackup(guest,true);save();render();}}
+if(guest?.records&&(guest.session||guest.bankSession||Object.keys(guest.records).length||Object.keys(guest.milestones||{}).length||guest.examDate||guest.revisionDays!=null||Object.keys(guest.library||{}).length||Object.keys(guest.mistakes||{}).length||Object.keys(guest.mocks||{}).length||Object.keys(guest.tasks||{}).length)&&!readLocal(migrationKey)){let yes=confirm('Import the guest progress on this device into this Google account? Your original guest progress will remain separate. Choose Cancel to keep it local.');try{localStorage.setItem(migrationKey,'true');}catch{ /* The migration prompt may appear again next time. */ }if(yes){state=mergeBackup(guest,true);save();render();}}
 listen(u,gen);schedule(50);}
 function listen(u,gen){
  stop?.();stop=null;serverSeen=false;
@@ -79,5 +79,5 @@ $('cloudSync').onclick=()=>{
  paint();schedule(0);
 };
 window.addEventListener('online',()=>{paint();schedule(0);});window.addEventListener('offline',paint);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user)schedule(0);});
-(async()=>{try{const [M,AA,FF]=await Promise.all([import(CDN+'firebase-app.js'),import(CDN+'firebase-auth.js'),import(CDN+'firebase-firestore.js')]);A=AA;F=FF;let app=M.initializeApp(config);auth=A.getAuth(app);db=F.getFirestore(app);ready=true;A.onAuthStateChanged(auth,account,e=>{lastError=e.message;paint();});paint();}catch(e){lastError='Firebase unavailable. Guest mode still works; reload when connected.';paint();}})();
+(async()=>{try{const [M,AA,FF]=await Promise.all([import(CDN+'firebase-app.js'),import(CDN+'firebase-auth.js'),import(CDN+'firebase-firestore.js')]);A=AA;F=FF;let app=M.initializeApp(config);auth=A.getAuth(app);db=F.getFirestore(app);ready=true;A.onAuthStateChanged(auth,account,e=>{lastError=e.message;paint();});paint();}catch{lastError='Firebase unavailable. Guest mode still works; reload when connected.';paint();}})();
 })();

@@ -3,18 +3,6 @@
   :root {
     --edge:clamp(16px,5vw,28px);
     --safe:env(safe-area-inset-bottom,0px);
-    --accent:#315bd9;
-    --on-accent:white;
-    --brand:#315bd9;
-    --brandsoft:#e8eeff;
-    --line:#dde2ec;
-    --muted:#58667e;
-    --bg:#f5f7fb;
-    --shadow:none;
-  }
-  html[data-theme=dark] {
-    --bg:#10141d;--panel:#191f2b;--ink:#f1f4fc;--muted:#a6b1c6;--line:#303949;
-    --brand:#a1bcff;--brandsoft:#26385e;--accent:#a5beff;--on-accent:#102758;
   }
   body {font-family:Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
   .shell,.shell.sidebar-hidden {display:block}
@@ -51,9 +39,8 @@
   html[data-view^=bank] .phone-tabs [data-view=bank] svg,
   html[data-view=revision] .phone-tabs [data-view=revision] svg {background:var(--brandsoft)}
   html:not([data-view=dashboard]) .workspace-rail {display:none}
-  .panel {border-radius:18px;padding:16px}
+  .panel {border-radius:var(--radius-card);padding:16px}
   .stack {gap:14px;grid-template-columns:minmax(0,1fr)}
-  button.primary,.primary:hover {background:var(--accent);color:var(--on-accent);border-color:transparent}
   input,textarea,select {font-size:16px;max-width:100%}
   .filtergrid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .filtergrid .field {min-width:0;align-content:start}
@@ -69,32 +56,32 @@
   .row:has(>#startBtn) {width:100%;flex-wrap:nowrap}
   .row:has(>#startBtn) button {font-size:13px;min-height:46px;border-radius:24px;padding:8px 10px}
   #startBtn {flex:1}
-  :is(#bankList,#matchList) :is(table,tbody) {display:block;min-width:0}
-  :is(#bankList,#matchList) thead {display:none}
-  :is(#bankList,#matchList) tr {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  .match-results :is(table,tbody) {display:block;min-width:0}
+  .match-results thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .match-results tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,42%);align-items:center;
     gap:5px 12px;padding:12px 0;border-top:1px solid var(--line)}
-  :is(#bankList,#matchList) td {background:none;border:0;padding:0;white-space:normal;font-size:12px}
-  :is(#bankList,#matchList) td:first-child button {font-size:14px}
-  :is(#bankList,#matchList) td:nth-child(4) {grid-area:1/2}
-  :is(#bankList,#matchList) td:nth-child(4) .row {justify-content:flex-end}
-  :is(#bankList,#matchList) td:nth-child(3) {grid-area:3/1;color:var(--muted)}
-  :is(#bankList,#matchList) td:last-child::before {content:'Attempts  ';color:var(--muted)}
-  :is(#bankList,#matchList) td:last-child {grid-area:3/2}
+  .match-results td {background:none;border:0;padding:0;white-space:normal;font-size:12px}
+  .match-results td:first-child button {font-size:14px}
+  .match-results td:nth-child(4) {grid-area:1/2}
+  .match-results td:nth-child(4) .row {justify-content:flex-end}
+  .match-results td:nth-child(3) {grid-area:3/1;color:var(--muted)}
+  .match-results td:last-child::before {content:'Attempts  ';color:var(--muted)}
+  .match-results td:last-child {grid-area:3/2}
   .field>label {font-size:13px}
-  .bank-subject .row {gap:8px}
+  .bank-subject .row {gap:var(--space-sm)}
   .bank-subject a {padding:10px 4px;border:0;font-size:13px}
   .bank-subject button.primary {border-radius:24px;padding:10px 16px}
   .bank-folders>details>summary {min-height:48px}
   .bank-folders>details>summary svg {width:44px;height:44px;padding:10px;background:var(--brandsoft);border-radius:13px}
   .bank-folders>details:nth-child(2)>summary svg {color:var(--bookmark);background:var(--bookmarksoft)}
   .bank-folders>.panel:has([data-view=bankQuiz]) {order:-1;border-color:var(--brand)}
-  .revisiongrid {grid-template-columns:minmax(0,1fr);gap:0;background:var(--panel);border-radius:18px;border:1px solid var(--line)}
+  .revisiongrid {grid-template-columns:minmax(0,1fr);gap:0;background:var(--panel);border-radius:var(--radius-card);border:1px solid var(--line)}
   .revisiongrid .revisioncard,#bankRevision .revisiongrid .revisioncard {
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;
     border:0;border-radius:0;padding:14px 0;margin:0 14px;background:transparent;
   }
   .revisiongrid .revisioncard+.revisioncard {border-top:1px solid var(--line)!important}
-  .revisioncard .between {justify-content:flex-start;gap:8px}
+  .revisioncard .between {justify-content:flex-start;gap:var(--space-sm)}
   .revisioncard h2 {font-size:15px}
   .revisiongrid .revisioncard p,#bankRevision .revisiongrid .revisioncard p {font-size:12px;margin:0;color:var(--muted)}
   .revisiongrid .revisioncard button,#bankRevision .revisiongrid .revisioncard button {
@@ -102,14 +89,7 @@
   }
   html[data-view=dashboard] :is(#app,.dashboard-left) {display:contents}
   html[data-view=dashboard] .workspace-rail {grid-row:2;align-items:stretch}
-  .workspace-rail .exam-countdown {height:100%;border-radius:18px}
-  .study-hero {padding:18px}
-  .study-actions button {min-height:44px}
-  .study-actions .primary {width:100%;border-radius:24px;font-size:15px}
-  .study-actions button:not(.primary) {flex:1;border:none;background:transparent;color:var(--brand);padding:4px}
-  .study-hero .study-progress {order:-1}
-  .study-hero>div:first-child {order:-2}
-  .study-hero>div:nth-child(2):not(:has(+.study-actions [data-action=resume])) {display:none}
+  .workspace-rail .exam-countdown {height:100%;border-radius:var(--radius-card)}
   #toast {bottom:calc(90px + var(--safe))}
 
   /* Navigation and study sheets use native modal focus and Android back dismissal. */
@@ -145,7 +125,7 @@
   .sheet-body #quizNavigator>.row .review {color:var(--review)}
   .sheet-body #quizNavigator {display:grid;position:static;gap:12px;border:0;padding:0}
   .sheet-body #quizNavigator>.between:first-child,.sheet-body #quizNavigator>.tiny {display:none}
-  .sheet-body .qnums {grid-template-columns:repeat(auto-fit,minmax(44px,1fr));max-height:48dvh;gap:8px;padding:4px}
+  .sheet-body .qnums {grid-template-columns:repeat(auto-fit,minmax(44px,1fr));max-height:48dvh;gap:var(--space-sm);padding:4px}
   .sheet-body .qnum {font-size:14px;height:48px;padding:5px 0}
   .sheet-body .qnum .flags:empty {display:none}
 
@@ -191,13 +171,6 @@
   .bank-diagram img {max-height:48dvh;object-fit:contain}
   #answerArea .field {gap:12px}
   #answerArea .field>label {font-weight:500;color:var(--muted)}
-  .choicegrid.phone-options {grid-template-columns:minmax(0,1fr);gap:11px}
-  .phone-options .choice {display:flex;align-items:center;gap:14px;min-height:64px;
-    padding:12px 14px;text-align:left;font-size:16px;font-weight:500;line-height:1.45;border-radius:16px;overflow-wrap:anywhere}
-  .phone-options .choice span:nth-child(2) {flex:1;min-width:0;white-space:pre-line}
-  .option-letter {display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;
-    background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--muted)}
-  .choice:is(.selected,.incorrect,.correct) .option-letter {background:var(--panel);color:inherit;border-color:currentColor}
   .quiz-actions:has(> .row:only-child) {display:none}
   .quiz-actions #retryBtn {margin-left:auto}
   .quiz-actions #lastBtn {border:0;background:none;color:var(--brand);padding:8px 0}

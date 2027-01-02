@@ -3,3 +3,5 @@ Thumbs.db
 __pycache__/
 *.pyc
 GATE_Progress_*.json
+
+node_modules/

@@ -1,6 +1,6 @@
 /* Phone navigation and practice controls. Keep the same session and input handlers
    as the desktop layout, including when rotating the device. */
-window.GateMobile = (() => {
+function createGateMobile() {
   'use strict';
   const phone = matchMedia('(max-width: 930px)');
   const paths = {
@@ -47,10 +47,10 @@ window.GateMobile = (() => {
   tabs.innerHTML=[['dashboard','home','Home'],['practice','practice','Practice'],['bank','bank','Bank'],['revision','revision','Revision'],['','menu','More']]
     .map(([page,symbol,title])=>`<button ${page?'data-view="'+page+'"':'aria-haspopup="dialog"'}>${icon(symbol)}${title}</button>`).join('');
   document.body.append(tabs);
-  tabs.lastElementChild.onclick=menu;
+  tabs.querySelector('button:last-child').addEventListener('click',menu);
   const menuIcons={dashboard:'home',accuracy:'chart',time:'clock',forecast:'trend',weak:'target',
     mistakes:'flag',bookmarks:'bookmark',mock:'clock',calculator:'calc',subjects:'grid',library:'notes',history:'revision'};
-  for(const button of $('nav').querySelectorAll('[data-view]')){
+  for(const button of /** @type {NodeListOf<HTMLButtonElement>} */($('nav').querySelectorAll('[data-view]'))){
     const key=button.dataset.view;
     button.insertAdjacentHTML('afterbegin',icon(menuIcons[key]||key));
   }
@@ -88,7 +88,7 @@ window.GateMobile = (() => {
   }
   sheet.oncancel=e=>{e.preventDefault();dismiss();};
   sheet.addEventListener('click',e=>{
-    if(e.target===sheet||e.target.closest('button[data-view],button[data-action="jump"]'))dismiss();
+    if(e.target===sheet||eventElement(e).closest('button[data-view],button[data-action="jump"]'))dismiss();
   });
   function enlarge(image) {
     const large=image.cloneNode();
@@ -103,7 +103,7 @@ window.GateMobile = (() => {
   // Split only a complete, ordered list of lettered answers. Leave diagrams,
   // true/false questions and any ambiguous formatting in their original form.
   function options(q) {
-    if(!phone.matches||!q.bank||q.aimt||!['MCQ','MSQ'].includes(q.kind))return null;
+    if(!q.bank||q.aimt||!['MCQ','MSQ'].includes(q.kind))return null;
     const letters=q.options||['A','B','C','D'];
     if(letters.some((v,i)=>v!=='ABCDE'[i]))return null;
     const start=q.text.search(/\nA\.\s/);
@@ -119,8 +119,8 @@ window.GateMobile = (() => {
     const list=options(q);
     if(!list)return;
     const grid=$('answerArea').querySelector('.choicegrid');
-    grid.classList.add('phone-options');
-    grid.querySelectorAll('[data-choice]').forEach((b,i)=>{
+    grid.classList.add('answer-options');
+    /** @type {NodeListOf<HTMLButtonElement>} */(grid.querySelectorAll('[data-choice]')).forEach((b,i)=>{
       const letter=b.dataset.choice;
       const mark=b.textContent.slice(letter.length);
       b.innerHTML=`<span class="option-letter">${letter}</span><span>${esc(list.answers[i])}</span>${esc(mark)}`;
@@ -137,9 +137,9 @@ window.GateMobile = (() => {
   function quiz(q) {
     if(!phone.matches)return;
     const session=currentSession(), record=rec(q);
-    const bar=app.querySelector('.quiz-toolbar');
+    const bar=/** @type {HTMLElement} */(app.querySelector('.quiz-toolbar'));
     const question=app.querySelector('.question');
-    for(const image of question.querySelectorAll('.qimg')){
+    for(const image of /** @type {NodeListOf<HTMLImageElement>} */(question.querySelectorAll('.qimg'))){
       const zoom=iconButton(document.createElement('button'),'zoom','Enlarge question image');
       zoom.classList.add('zoom-question');
       zoom.onclick=()=>enlarge(image);
@@ -161,7 +161,8 @@ window.GateMobile = (() => {
     const title=document.createElement('div');
     title.className='session-title';
     const position=session.until?eligibleRemaining().length+' remaining':(session.index+1)+' of '+session.ids.length;
-    title.innerHTML=`<strong>${esc(q.subject)}</strong><small>${esc(position)} · ${esc(session.label)}</small>`;
+    const subject=q.bank==='DBMS'||q.bank==='COA'?q.bank:q.subject;
+    title.innerHTML=`<strong title="${esc(q.subject)}">${esc(subject)}</strong><small>${esc(position)} · ${esc(session.label)}</small>`;
     bar.replaceChildren(back,title,timer,jump);
     bar.style.setProperty('--position',((session.index+1)/session.ids.length*100)+'%');
     const flag=iconButton($('reviewBtn'),'flag','Mark for review');
@@ -189,7 +190,7 @@ window.GateMobile = (() => {
     foot.className='quiz-dock';
     foot.append(prev,calc,more,next);
     question.append(foot);
-    const history=question.querySelector(':scope > details.subtree');
+    const history=/** @type {HTMLDetailsElement} */(question.querySelector(':scope > details.subtree'));
     history.open=false;
     history.className='phone-fold';
     history.querySelector('summary').innerHTML=icon('revision')+'Attempt history ('+record.attempts.length+')'+icon('chevron');
@@ -203,12 +204,12 @@ window.GateMobile = (() => {
       tools.after(nav);
     };
     tools.addEventListener('click',e=>{
-      if(e.target.closest('button,a'))dismiss();
+      if(eventElement(e).closest('button,a'))dismiss();
     },true);
     if($('lastBtn'))$('lastBtn').textContent='View last result';
     if(!showingResult&&record.attempts.length){
       const tag=document.createElement('small');
-      tag.className='previous-status '+status(q);
+      tag.className='previous-status '+questionStatus(q);
       tag.textContent=latest(q).correct?'Last attempt correct':'Last attempt incorrect';
       $('lastBtn')?.before(tag);
     }
@@ -223,4 +224,5 @@ window.GateMobile = (() => {
     if(inQuiz()&&sessionQuestion())renderQuiz();
   });
   return {quiz,options,choices,dismiss,phone};
-})();
+}
+window.GateMobile=createGateMobile();

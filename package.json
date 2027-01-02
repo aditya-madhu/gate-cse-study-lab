@@ -1,0 +1,19 @@
+{
+  "name": "gate-cse-study-lab",
+  "private": true,
+  "scripts": {
+    "build": "python3 tests/assets.py",
+    "lint": "node tests/lint.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc --strict --allowJs --checkJs --noEmit --target ES2022 js/contracts.js",
+    "test": "node tests/regression.cjs && node tests/sync.cjs",
+    "test:browser": "python3 tests/audit.py && python3 tests/screens.py",
+    "verify": "npm run build && npm run lint && npm run typecheck && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "axe-core": "4.14.1",
+    "eslint": "9.39.5",
+    "globals": "17.15.1",
+    "typescript": "5.9.3"
+  }
+}

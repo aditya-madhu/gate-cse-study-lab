@@ -1,5 +1,5 @@
 /* User-created subject-wise study tasks; no seeded tasks. */
-(()=>{
+function createGateTasks() {
 'use strict';
 let filter='',accountKey=null,draft=null;
 const list=()=>Object.entries(state.tasks||{}).filter(([,t])=>!t.deleted).sort((a,b)=>a[1].created-b[1].created||a[0].localeCompare(b[0]));
@@ -25,7 +25,7 @@ function renderForm(){
 function refreshList(){
  if(view!=='tasks'||!$('taskList'))return;
  const all=list(),visible=filter?all.filter(([,t])=>t.subject===filter):all,done=all.filter(([,t])=>t.done).length;
- $('taskTotal').textContent=all.length;$('taskCompleted').textContent=done;$('taskPending').textContent=all.length-done;
+ $('taskTotal').textContent=String(all.length);$('taskCompleted').textContent=String(done);$('taskPending').textContent=String(all.length-done);
  $('taskListTitle').textContent=filter||'All tasks';$('taskCount').textContent=visible.length+' '+(visible.length===1?'task':'tasks');
  const group=subjects.filter(s=>visible.some(([,t])=>t.subject===s));
  $('taskList').innerHTML=visible.length?group.map(s=>{
@@ -38,12 +38,12 @@ function render(preserve=true){
  account();if(preserve)readDraft();
  app.innerHTML='<div class="stack task-page"><div class="between"><div><h2>My Tasks</h2><p class="small muted">Organize your GATE preparation</p></div><button id="taskAdd" class="primary" type="button">+ Add task</button></div><div class="task-stats"><div class="stat"><span class="small muted">Total tasks</span><strong id="taskTotal">0</strong></div><div class="stat good"><span class="small muted">Completed</span><strong id="taskCompleted">0</strong></div><div class="stat bad"><span class="small muted">Pending</span><strong id="taskPending">0</strong></div></div><div class="field task-filter"><label for="taskFilter">Filter by subject</label><select id="taskFilter">'+options(filter,true)+'</select></div>'+renderForm()+'<section class="panel stack task-list-panel"><div class="between"><h2 id="taskListTitle">All tasks</h2><span class="small muted" id="taskCount">0 tasks</span></div><div id="taskList"></div></section></div>';
  $('taskFilter').value=filter;
- $('taskFilter').onchange=e=>{readDraft();filter=e.target.value;refreshList();};
+ $('taskFilter').onchange=e=>{readDraft();filter=changedField(e).value;refreshList();};
  $('taskAdd').onclick=()=>openEditor();
  if(draft){
   $('taskSubject').value=draft.subject;
   $('taskCancel').onclick=closeEditor;
-  $('taskTitle').oninput=e=>e.target.setCustomValidity('');
+  $('taskTitle').oninput=e=>changedInput(e).setCustomValidity('');
   $('taskForm').onsubmit=e=>{
    e.preventDefault();readDraft();
    if(!subjects.includes(draft.subject))return;
@@ -64,15 +64,16 @@ function render(preserve=true){
  refreshList();
 }
 app.addEventListener('change',e=>{
- if(view!=='tasks'||!e.target.matches('[data-task-toggle]'))return;
- const id=e.target.dataset.taskToggle,t=state.tasks[id];if(!t||t.deleted)return;
- state.tasks[id]={...t,done:e.target.checked,updated:nowAfter(t)};save();refreshList();
+ if(view!=='tasks'||!eventElement(e).matches('[data-task-toggle]'))return;
+ const id=eventElement(e).dataset.taskToggle,t=state.tasks[id];if(!t||t.deleted)return;
+ state.tasks[id]={...t,done:changedInput(e).checked,updated:nowAfter(t)};save();refreshList();
  // Preserve keyboard focus after updating the list.
- Array.from(app.querySelectorAll('[data-task-toggle]')).find(x=>x.dataset.taskToggle===id)?.focus({preventScroll:true});
+ Array.from(/** @type {NodeListOf<HTMLInputElement>} */(app.querySelectorAll('[data-task-toggle]'))).find(x=>x.dataset.taskToggle===id)?.focus({preventScroll:true});
 });
 app.addEventListener('click',e=>{
  if(view!=='tasks')return;
- const edit=e.target.closest('[data-task-edit]'),del=e.target.closest('[data-task-delete]');
+ const edit=/** @type {HTMLButtonElement} */(eventElement(e).closest('[data-task-edit]'));
+ const del=/** @type {HTMLButtonElement} */(eventElement(e).closest('[data-task-delete]'));
  if(edit){openEditor(edit.dataset.taskEdit);return;}
  if(del){
   const id=del.dataset.taskDelete,t=state.tasks[id];if(!t||t.deleted)return;
@@ -82,5 +83,6 @@ app.addEventListener('click',e=>{
   toast('Task deleted.');
  }
 });
-window.GateTasks={render,refreshList};
-})();
+return {render,refreshList};
+}
+window.GateTasks=createGateTasks();

@@ -1,13 +1,13 @@
 /* Layout controls, subject-wise bookmarks, and safe contextual ChatGPT handoff. */
-(()=>{
+function createGateStudyTools() {
 'use strict';
 const layoutKey='gateStudyLab.layout.v1';
 let layout={sidebar:false,navigator:false};
-try{const saved=JSON.parse(localStorage.getItem(layoutKey)||'{}');layout={sidebar:!!saved.sidebar,navigator:!!saved.navigator};}catch{}
+try{const saved=JSON.parse(localStorage.getItem(layoutKey)||'{}');layout={sidebar:!!saved.sidebar,navigator:!!saved.navigator};}catch{ /* Keep both panels visible by default. */ }
 let lastBank=false,bookmarkSubject='',bookmarkTopic='',helpQuestion=null;
 const panel=$('askPanel');
 const shell=document.querySelector('.shell');
-function persistLayout(){try{localStorage.setItem(layoutKey,JSON.stringify(layout));}catch{}}
+function persistLayout(){try{localStorage.setItem(layoutKey,JSON.stringify(layout));}catch{ /* Keep the layout for the current tab. */ }}
 function applyLayout(){
  shell.classList.toggle('sidebar-hidden',layout.sidebar);
  const mainToggle=$('sidebarToggle');mainToggle.textContent=layout.sidebar?'☰ Show sidebar':'☰ Hide sidebar';mainToggle.setAttribute('aria-expanded',String(!layout.sidebar));
@@ -28,9 +28,10 @@ function bookmarkList(){
  const list=scoped.filter(q=>!bookmarkTopic||q.topic===bookmarkTopic);
  const counts=new Map(subjects.map(s=>[s,all.filter(q=>q.subject===s).length]));
  const button=(s,n)=>'<button class="bookmark-subject '+(s===bookmarkSubject?'active':'')+'" data-bookmark-subject="'+esc(s)+'" aria-pressed="'+(s===bookmarkSubject)+'"><span>'+esc(s||'All subjects')+'</span><small>'+n+'</small></button>';
- app.innerHTML='<div class="stack"><section class="panel stack"><div class="between"><div><h2>Saved questions</h2><p class="muted small">Your existing bookmarks are organized automatically by subject. No duplicate records are created.</p></div><span class="tag bookmark">★ '+all.length+' saved</span></div><div class="bookmark-groups">'+button('',all.length)+subjects.map(s=>button(s,counts.get(s))).join('')+'</div></section><section class="panel stack"><div class="between"><div><h2>'+esc(bookmarkSubject||'All bookmarked questions')+'</h2><p class="small muted">'+list.length+' matching bookmarked questions</p></div><div class="row">'+selectHtml('bookmarkTopic','Topic',[['','All topics'],...topics.map(t=>[t,t])],bookmarkTopic)+'<button class="primary" id="practiceBookmarks" '+(!list.length?'disabled':'')+'>Practice these bookmarks</button></div></div>'+matchList(list)+'</section></div>';
- app.querySelectorAll('[data-bookmark-subject]').forEach(b=>b.onclick=()=>{bookmarkSubject=b.dataset.bookmarkSubject;bookmarkTopic='';bookmarkList();});
- $('bookmarkTopic').onchange=e=>{bookmarkTopic=e.target.value;bookmarkList();};
+ app.innerHTML='<div class="stack"><section class="panel stack"><div class="between"><div><h2>Saved questions</h2><p class="muted small">Filter by subject or topic to start a revision session.</p></div><span class="tag bookmark">★ '+all.length+' saved</span></div><div class="bookmark-picker">'+selectHtml('bookmarkSubject','Subject',[['','All subjects'],...subjects.map(s=>[s,s+' ('+counts.get(s)+')'])],bookmarkSubject)+'</div><div class="bookmark-groups">'+button('',all.length)+subjects.map(s=>button(s,counts.get(s))).join('')+'</div></section><section class="panel stack"><div class="between"><div><h2>'+esc(bookmarkSubject||'All bookmarked questions')+'</h2><p class="small muted">'+list.length+' matching bookmarked questions</p></div><div class="row">'+selectHtml('bookmarkTopic','Topic',[['','All topics'],...topics.map(t=>[t,t])],bookmarkTopic)+'<button class="primary" id="practiceBookmarks" '+(!list.length?'disabled':'')+'>Practice these bookmarks</button></div></div>'+matchList(list)+'</section></div>';
+ /** @type {NodeListOf<HTMLButtonElement>} */(app.querySelectorAll('[data-bookmark-subject]')).forEach(b=>b.onclick=()=>{bookmarkSubject=b.dataset.bookmarkSubject;bookmarkTopic='';bookmarkList();});
+ $('bookmarkSubject').onchange=e=>{bookmarkSubject=changedField(e).value;bookmarkTopic='';bookmarkList();};
+ $('bookmarkTopic').onchange=e=>{bookmarkTopic=changedField(e).value;bookmarkList();};
  $('practiceBookmarks').onclick=()=>chooseRevision(fromBank,'bookmarked',bookmarkSubject,bookmarkTopic);
 }
 window.renderBookmarks=bookmarkList;
@@ -48,7 +49,7 @@ function buildContext(q){
  ].filter(Boolean).join('\n\n');
 }
 function fullPrompt(){return buildContext(helpQuestion)+($('helpDoubt').value.trim()?'\n\nMy doubt:\n'+$('helpDoubt').value.trim():'');}
-async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true;}catch{}}const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';panel.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch{}ta.remove();return ok;}
+async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true;}catch{ /* Try the legacy selection fallback. */ }}const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';panel.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch{ /* The manual copy prompt remains available. */ }ta.remove();return ok;}
 function showBankHelp(q){
  helpQuestion=q;
  panel.hidden=false;
@@ -95,7 +96,7 @@ function bindQuiz(q){
  const b=$('askQuestion');if(b)b.onclick=()=>showHelp(q);
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){closeHelp();$('askQuestion')?.focus();}});
-window.GateStudyTools={afterRender,bindQuiz};
 applyLayout();
-})();
-
+return {afterRender,bindQuiz};
+}
+window.GateStudyTools=createGateStudyTools();

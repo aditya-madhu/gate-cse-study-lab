@@ -1,5 +1,5 @@
 /* Per-subject manual study checklist and IST exam-day countdown. */
-(()=>{
+function createGatePlan() {
 'use strict';
 const firstDay='2027-02-06';
 function countdownAt(target,now=Date.now()){
@@ -22,16 +22,17 @@ function refresh(){
  $('examDate').value=choice;
  $('examTarget').textContent=choice==='auto'?'Earliest GATE date • CS date pending • IST':'Your selected target: '+Number(target.slice(-2))+' Feb 2027 • IST';
  tick();
- app.querySelectorAll('[data-plan-subject][data-plan-field]').forEach(el=>{el.checked=state.milestones[el.dataset.planSubject]?.[el.dataset.planField]===true;});
+ /** @type {NodeListOf<HTMLInputElement>} */(app.querySelectorAll('[data-plan-subject][data-plan-field]')).forEach(el=>{el.checked=state.milestones[el.dataset.planSubject]?.[el.dataset.planField]===true;});
  const summary=$('planSummary');
  if(summary){const done=subjects.reduce((n,s)=>n+PLAN_FIELDS.filter(([f])=>state.milestones[s]?.[f]===true).length,0);summary.textContent=done+' / '+subjects.length*PLAN_FIELDS.length+' study milestones complete · Tick each manually. Saved automatically.';}
 }
-$('examDate').onchange=e=>{if(!EXAM_DATES.includes(e.target.value))return;state.examDate=e.target.value;save();refresh();window.GateActivity?.refresh();window.GateAdvanced?.refreshForecast();};
+$('examDate').onchange=e=>{if(!EXAM_DATES.includes(changedField(e).value))return;state.examDate=changedField(e).value;save();refresh();window.GateActivity?.refresh();window.GateAdvanced?.refreshForecast();};
 app.addEventListener('change',e=>{
- const el=e.target;if(!el.matches('input[data-plan-subject][data-plan-field]'))return;
+ const el=changedInput(e);if(!el.matches('input[data-plan-subject][data-plan-field]'))return;
  const s=el.dataset.planSubject,f=el.dataset.planField;if(!subjects.includes(s)||!PLAN_FIELDS.some(([k])=>k===f))return;
  (state.milestones[s]??={})[f]=el.checked;save();refresh();
 });
-window.GatePlan={refresh,countdownAt};
 refresh();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
-})();
+return {refresh,countdownAt};
+}
+window.GatePlan=createGatePlan();

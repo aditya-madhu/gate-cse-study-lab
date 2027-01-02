@@ -1,5 +1,5 @@
 /* Local SVG charts for Accuracy Insights. No external chart service. */
-(()=>{
+function createGateAccuracyCharts() {
 'use strict';
 const M=window.GateAccuracyMath;
 const fmt=(d,full=false)=>new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',...(full?{year:'numeric'}:{}),timeZone:'UTC'}).format(d*86400000);
@@ -45,5 +45,6 @@ function heatmap(rows,selected){
  }).join('');
  return '<div class="ai-scroll" data-ai-scroll="heat"><svg viewBox="0 0 '+w+' 165" class="ai-heat" style="width:'+w+'px;min-width:'+w+'px" role="group" aria-label="Accuracy calendar">'+labels+cells+'</svg></div>'+legend([['ai-heat-idle','Inactive'],['ai-heat-poor','0–39%'],['ai-heat-low','40–59%'],['ai-heat-mid','60–74%'],['ai-heat-high','75–89%'],['ai-heat-excellent','90–100%']]);
 }
-window.GateAccuracyCharts={fmt,percent,legend,chart,heatmap};
-})();
+return {fmt,percent,legend,chart,heatmap};
+}
+window.GateAccuracyCharts=createGateAccuracyCharts();

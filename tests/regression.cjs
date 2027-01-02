@@ -72,8 +72,8 @@ async function checks(){
   $('notes').oninput({target:{value:q.id}});
   submit(q,'wrong');submit(q,'wrong');
   assert.equal(rec(q).attempts.length,1);
-  assert.equal($('railIncorrect').textContent,1);
-  assert.equal($('railBookmarks').textContent,1);
+  assert.equal($('railIncorrect').textContent,'1');
+  assert.equal($('railBookmarks').textContent,'1');
  }
  state=validateState(JSON.parse(localStorage.getItem(KEY)));
  for(const bank of [true,false]){
@@ -125,7 +125,7 @@ async function checks(){
 
  }
  setView('practice');$('retryBtn').onclick();submit(p,p.answer);
- assert.equal($('railCorrect').textContent,1);
+ assert.equal($('railCorrect').textContent,'1');
  assert.equal(revisionPool(false,'incorrect').length,0);
  setView('history');$('historySubject').onchange({target:{value:subjects[1]}});
  assert(!app.innerHTML.includes(p.id));assert(app.innerHTML.includes('Total attempts</div><strong>0'));

@@ -1,5 +1,5 @@
 /* Subject metadata is indexed at startup. Full solutions are fetched only on demand. */
-window.GateData = (()=>{
+function createGateData() {
   const loaded = new Set(), pending = new Map();
   let manifest, byId;
   async function json(path){
@@ -29,4 +29,5 @@ window.GateData = (()=>{
     pending.set(subject,promise);return promise;
   }
   return {init,loadSubject,isLoaded:subject=>loaded.has(subject)};
-})();
+}
+window.GateData=createGateData();

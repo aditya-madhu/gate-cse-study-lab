@@ -4,6 +4,7 @@ const Q=window.QUESTIONS, byId=new Map(Q.map(q=>[q.id,q])), subjects=[...new Set
 
 // Keep the PDF bank out of the PYQ pool. Register stable IDs before restoring
 // sessions and notes, without fetching the subject sets on every dashboard load.
+/** @type {Record<string, [string, number, Array<[number, string]>]>} */
 const bankCatalog = {"COA": ["Computer Organization & Architecture", 175, [[1, "CPU registers and instruction formats"], [23, "Instruction encoding and addressing"], [48, "CPU performance and control units"], [67, "Floating-point numbers and serial I/O"], [83, "DMA, interrupts and memory chips"], [113, "Memory hierarchy and direct mapping"], [135, "Cache organization and disk DMA"], [153, "Cache, disk access and pipelines"]]], "OS": ["Operating Systems", 117, [[1, "Processes, threads and CPU scheduling"], [21, "Preemption, priorities and CPU utilization"], [32, "Concurrency, locks and semaphores"], [51, "Deadlocks, paging and address translation"], [67, "Virtual memory and page replacement"], [83, "Paging, file systems and disk scheduling"], [104, "DMA and interrupts"], [108, "Instructions and control memory"], [112, "Floating point, memory and caches"]]], "DE": ["Digital Logic", 137, [[1, "Boolean algebra and logic gates"], [21, "Gate synthesis, adders and Karnaugh maps"], [37, "Combinational logic and multiplexers"], [54, "Decoders, subtractors and minimization"], [75, "Number systems and counters"], [90, "Flip-flops, registers and ripple counters"], [106, "Sequential logic and number codes"], [121, "Converters, CMOS and timing"]]], "DBMS": ["Database Management Systems", 87, [[1, "Functional dependencies and keys"], [11, "Normalization, decomposition and joins"], [21, "Relational algebra"], [28, "SQL queries and aggregation"], [40, "SQL with repeated movie titles"], [41, "Tuple relational calculus"], [46, "File organization and indexing"], [61, "Transactions and locking"], [69, "Candidate keys and superkeys"], [71, "Keys and ER modelling"], [77, "Referential integrity and recovery"], [81, "Dependencies, relational algebra and SQL"], [86, "Secondary indexes"]]], "ALG": ["Algorithms", 19, [[1, "Asymptotic analysis"], [3, "Recurrences and control flow"], [7, "Loops, comparisons and sorting"], [11, "Arrays, heaps and selection"], [16, "Merging and graph algorithms"]]], "GO1": ["GO Test 1", 65, [[1, "General Aptitude"], [11, "GATE CS · 1 mark"], [36, "GATE CS · 2 marks"]]], "GO2": ["GO Test 2", 65, [[1, "General Aptitude"], [11, "GATE CS · 1 mark"], [36, "GATE CS · 2 marks"]]]};
 const bankQuestions = [];
 for (const [code,[subject,count,lectures]] of Object.entries(bankCatalog)) {
@@ -19,14 +20,28 @@ for (const [code,[subject,count,lectures]] of Object.entries(bankCatalog)) {
   }
 }
 const KEY='gateStudyLab.v1.690', FORMAT='gate-study-lab-backup-v1';
-const $=id=>document.getElementById(id), app=$('app');
+/** @template {string} K
+ * @param {K} id
+ * @returns {StudyElement<K>}
+ */
+function $(id){return /** @type {StudyElement<K>} */(document.getElementById(id));}
+const app=$('app');
+/** @param {Event} event */
+function changedField(event){
+ return /** @type {HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement} */(event.target);
+}
+/** @param {Event} event */
+function changedInput(event){return /** @type {HTMLInputElement} */(event.target);}
+/** @param {Event} event */
+function eventElement(event){return /** @type {HTMLElement|SVGElement} */(event.target);}
+
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(a,b)=>b?100*a/b:0, percent=(a,b)=>pct(a,b).toFixed(2)+'%', uniq=a=>[...new Set(a)];
 const PLAN_FIELDS=[['notes','Notes revise'],['pyq','PYQ'],['test','Test'],['revise2','Revise 2']];
 const EXAM_DATES=['auto','2027-02-06','2027-02-07','2027-02-13','2027-02-14','2027-02-20','2027-02-21'];
 const empty=()=>({version:1,records:{},theme:'light',session:null,bankSession:null,milestones:{},examDate:null,dailyGoal:null,revisionDays:null,library:{},mistakes:{},mocks:{},tasks:{}});
 let storageKey=KEY;
-let state=empty(), storageError='', view='dashboard', subjectDetail='', filters={subject:'',topic:'',subtopic:'',status:'all',query:''}, selected=[], showingResult=false, timerStart=Date.now(), activeId='', toastTimer, historyFilter='';
+let state=empty(), storageError='', view='dashboard', subjectDetail='', filters={subject:'',topic:'',subtopic:'',status:'all',query:''}, selected=[], showingResult=false, activeId='', toastTimer, historyFilter='';
 const MISTAKE_TYPES=['Concept gap','Calculation error','Forgot formula','Misread question','Time pressure','Guess','Other'];
 const NOTE_TYPES=['Formula','Concept','Shortcut','Mistake','Important fact','Code snippet'];
 const validKey=k=>typeof k==='string'&&/^[A-Za-z0-9_-]{1,180}$/.test(k)&&!['__proto__','constructor','prototype'].includes(k);
@@ -69,7 +84,7 @@ function restoreSession(session, bank){
 out.session=restoreSession(o.session,false);
 out.bankSession=restoreSession(o.bankSession,true)||restoreSession(o.session,true);
 cleanExtras(o,out);return out;}
-try{const raw=localStorage.getItem(KEY);if(raw)state=validateState(JSON.parse(raw));else localStorage.setItem(KEY,JSON.stringify(state));}catch(e){storageError='Local storage is unavailable or could not be read. Your session may not persist; export a backup before closing.';}
+try{const raw=localStorage.getItem(KEY);if(raw)state=validateState(JSON.parse(raw));else localStorage.setItem(KEY,JSON.stringify(state));}catch{storageError='Local storage is unavailable or could not be read. Your session may not persist; export a backup before closing.';}
 function persistSnapshot(snapshot){
  try{
   localStorage.setItem(storageKey,JSON.stringify(snapshot));
@@ -85,7 +100,7 @@ function save(){saveLocal();window.GateCloud?.changed();}
 function rec(q){return state.records[typeof q==='string'?q:q.id]||{attempts:[],bookmarked:false,review:false,note:''};}
 function ensure(q){const id=typeof q==='string'?q:q.id;return state.records[id]||(state.records[id]={attempts:[],bookmarked:false,review:false,note:''});}
 function latest(q){return rec(q).attempts.at(-1);}
-function status(q){let a=latest(q);return a?(a.correct?'correct':'incorrect'):'unattempted';}
+function questionStatus(q){let a=latest(q);return a?(a.correct?'correct':'incorrect'):'unattempted';}
 function wrongCount(q){return rec(q).attempts.filter(a=>!a.correct).length;}
-function stats(qs){let s={total:qs.length,unattempted:0,correct:0,incorrect:0,bookmarked:0,review:0,attempts:0,historyCorrect:0,previousWrong:0,repeatWrong:0,marks:0,maxMarks:0};for(const q of qs){let r=rec(q);s[status(q)]++;s.bookmarked+=+r.bookmarked;s.review+=+r.review;let w=0;for(const a of r.attempts){s.attempts++;s.historyCorrect+=+a.correct;w+=+!a.correct;s.marks+=a.marks||0;s.maxMarks+=a.maxMarks||0;}s.previousWrong+=+(w>0);s.repeatWrong+=+(w>=2);}s.attempted=s.correct+s.incorrect;return s;}
+function stats(qs){let s={total:qs.length,unattempted:0,correct:0,incorrect:0,bookmarked:0,review:0,attempts:0,historyCorrect:0,previousWrong:0,repeatWrong:0,marks:0,maxMarks:0};for(const q of qs){let r=rec(q);s[questionStatus(q)]++;s.bookmarked+=+r.bookmarked;s.review+=+r.review;let w=0;for(const a of r.attempts){s.attempts++;s.historyCorrect+=+a.correct;w+=+!a.correct;s.marks+=a.marks||0;s.maxMarks+=a.maxMarks||0;}s.previousWrong+=+(w>0);s.repeatWrong+=+(w>=2);}s.attempted=s.correct+s.incorrect;return s;}
 

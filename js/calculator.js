@@ -1,5 +1,5 @@
 /* Scientific expression parser. No eval, Function, or external service. */
-(()=>{
+function createGateCalculator() {
 'use strict';
 let degrees=true,memory=0,ans=0;
 const OFFICIAL='https://www.tcsion.com/OnlineAssessment/ScientificCalculator/Calculator.html';
@@ -11,7 +11,7 @@ function launchOfficial(){
  // Isolate its opener before loading the external site.
  let popup=null;
  window.GateFocus?.allowStudyExit('calculator');
- try{popup=window.open('about:blank','_blank','popup=yes,width=760,height=620,resizable=yes,scrollbars=yes');if(!popup)return false;popup.opener=null;popup.location.replace(OFFICIAL);try{popup.focus();}catch{}return true;}catch{try{popup?.close();}catch{}return false;}
+ try{popup=window.open('about:blank','_blank','popup=yes,width=760,height=620,resizable=yes,scrollbars=yes');if(!popup)return false;popup.opener=null;popup.location.replace(OFFICIAL);try{popup.focus();}catch{ /* The opened window may not accept focus. */ }return true;}catch{try{popup?.close();}catch{ /* The browser may already have closed the popup. */ }return false;}
 }
 function mountChoices(root){
  root.innerHTML='<div class="stack">'+officialMarkup()+'<details class="offline-calc" '+(navigator.onLine?'':'open')+'><summary>Built-in scientific calculator (offline fallback)</summary><div data-offline-calculator></div></details></div>';
@@ -41,9 +41,10 @@ function mount(root){
  const solve=()=>{try{ans=evaluate(input.value,degrees,ans,memory);result.textContent=String(Number(ans.toPrecision(13)));return ans;}catch(e){result.textContent=e.message;return null;}};
  angle.onclick=()=>{degrees=!degrees;angle.textContent=degrees?'DEG':'RAD';};
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();solve();}};
- root.querySelectorAll('[data-calc-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.calcKey;if(k==='=')solve();else if(k==='AC'){input.value='';result.textContent='0';}else if(k==='DEL'){input.value=input.value.slice(0,-1);}else if(k==='MC'){memory=0;result.textContent='Memory cleared';}else if(k==='M+'||k==='M-'){const v=solve();if(v!==null){memory+=k==='M+'?v:-v;result.textContent='M = '+memory;}}else if(k==='MR'){input.value+='mem';}else input.value+=k;});
+ /** @type {NodeListOf<HTMLButtonElement>} */(root.querySelectorAll('[data-calc-key]')).forEach(b=>b.onclick=()=>{const k=b.dataset.calcKey;if(k==='=')solve();else if(k==='AC'){input.value='';result.textContent='0';}else if(k==='DEL'){input.value=input.value.slice(0,-1);}else if(k==='MC'){memory=0;result.textContent='Memory cleared';}else if(k==='M+'||k==='M-'){const v=solve();if(v!==null){memory+=k==='M+'?v:-v;result.textContent='M = '+memory;}}else if(k==='MR'){input.value+='mem';}else input.value+=k;});
 }
 function open(){let d=$('gateCalcDialog');if(!d){d=document.createElement('dialog');d.id='gateCalcDialog';d.className='calc-dialog';d.innerHTML='<div class="between"><span class="small muted">EXAM TOOL</span><button id="gateCalcClose" aria-label="Close calculator">✕</button></div><div id="gateCalcBody"></div>';document.body.append(d);$('gateCalcClose').onclick=()=>d.close();}mountChoices($('gateCalcBody'));if(!d.open)d.showModal();}
 function renderPage(){app.innerHTML='<section class="panel" id="calcPage"></section>';mountChoices($('calcPage'));}
-window.GateCalculator={open,renderPage,evaluate,launchOfficial};
-})();
+return {open,renderPage,evaluate,launchOfficial};
+}
+window.GateCalculator=createGateCalculator();
