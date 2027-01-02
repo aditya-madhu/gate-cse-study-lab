@@ -56,6 +56,19 @@ function results(m){
  app.innerHTML='<div class="stack"><section class="panel stack"><div class="between"><h2>Mock test result</h2><button id="mockBack">All mock tests</button></div><div class="advanced-metrics">'+[['Score',fmt(s.marks)+' / '+s.max],['Correct',s.correct],['Incorrect',s.incorrect],['Unanswered',s.blank]].map(([l,v])=>'<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('')+'</div><p class="small muted">MCQ incorrect: −1/3 of question marks. MSQ and NAT: no negative marking. Exact-match MSQ, source numerical ranges for NAT. Mock results do not change your normal practice progress.</p></section><section class="panel stack"><h2>Question-wise review</h2><div class="tablewrap"><table><thead><tr><th>Question</th><th>Your answer</th><th>Correct answer</th><th>Marks</th></tr></thead><tbody>'+s.rows.map(({q,answer,points})=>'<tr><td><button class="linkbutton" data-mock-review="'+esc(q.id)+'">'+esc(q.id)+'</button></td><td>'+esc(answer||'—')+'</td><td>'+esc(q.answer)+'</td><td>'+fmt(points)+'</td></tr>').join('')+'</tbody></table></div><div id="mockSolution"></div></section></div>';
  $('mockBack').onclick=()=>{active='';home();};app.querySelectorAll('[data-mock-review]').forEach(b=>b.onclick=async()=>{const q=byId.get(b.dataset.mockReview),root=$('mockSolution');root.dataset.question=q.id;root.textContent='Loading explanation…';try{await window.GateData.loadSubject(q.subject);if(!root.isConnected||root.dataset.question!==q.id)return;root.innerHTML='<div class="stack"><h3>'+esc(q.title)+'</h3><div class="question-image">'+q.images.map(src=>'<img class="qimg" src="'+esc(src)+'" alt="Question image">').join('')+'</div>'+workedExplanation(q)+discussionLink(q)+'</div>';root.scrollIntoView({behavior:'smooth'});}catch(e){if(root.isConnected&&root.dataset.question===q.id)root.textContent=e.message;}});
 }
-setInterval(()=>{for(const m of Object.values(state.mocks||{}))if(!m.submitted&&expired(m))finish(m);if(view==='mock'&&current()&&!current().submitted){const el=$('mockTimer');if(el)el.textContent=timerText(current());}else if(view==='mock'&&current()?.submitted&&$('mockTimer'))render();},1000);
+setInterval(()=>{
+ let expiredOnList=false;
+ for(const m of Object.values(state.mocks||{})){
+  if(!m.submitted&&expired(m)){finish(m);expiredOnList=true;}
+ }
+ if(view!=='mock')return;
+ const m=current();
+ if(!m){
+  if(expiredOnList)home();
+ }else if(!m.submitted){
+  const timer=$('mockTimer');
+  if(timer)timer.textContent=timerText(m);
+ }else if($('mockTimer'))render();
+},1000);
 window.GateMock={render,current,generate,score,isActive:()=>!!current()&&!current().submitted&&!expired(current()),clear:()=>{active='';window.GateFocus?.syncFullscreen();}};
 })();

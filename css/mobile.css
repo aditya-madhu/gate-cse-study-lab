@@ -234,3 +234,9 @@
     .question-status h2 {font-size:18px}
   }
 }
+
+@media(min-width:931px) {
+  #nav button:has(.phone-icon) {display:flex;align-items:center;gap:11px}
+  #nav button .phone-icon {display:block;width:18px;height:18px;flex:none}
+  #nav button:has(.phone-icon) span {display:none}
+}

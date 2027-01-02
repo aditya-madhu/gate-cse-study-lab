@@ -43,9 +43,15 @@ function render(preserve=true){
  if(draft){
   $('taskSubject').value=draft.subject;
   $('taskCancel').onclick=closeEditor;
+  $('taskTitle').oninput=e=>e.target.setCustomValidity('');
   $('taskForm').onsubmit=e=>{
    e.preventDefault();readDraft();
-   if(!subjects.includes(draft.subject)||!draft.title.trim())return;
+   if(!subjects.includes(draft.subject))return;
+   if(!draft.title.trim()){
+    $('taskTitle').setCustomValidity('Enter a task title.');
+    $('taskTitle').reportValidity();
+    return;
+   }
    const old=draft.id?state.tasks[draft.id]:null;
    if(draft.id&&(!old||old.deleted)){toast('This task was deleted on another device. Create a new task instead.');return;}
    if(old&&old.updated!==draft.baseUpdated&&!confirm('This task changed on another device. Save your edited text anyway?'))return;

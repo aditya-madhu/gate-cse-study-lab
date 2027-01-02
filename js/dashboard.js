@@ -4,7 +4,7 @@ function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden')
 const STATUS={'all':'All questions','unattempted':'Unattempted','attempted':'Previously attempted','correct':'Correctly solved','incorrect':'Incorrectly solved (latest)','bookmarked':'Bookmarked','review':'Marked for review','notcorrect':'Attempted but never solved correctly','previouswrong':'Previously incorrect (ever)','repeatwrong':'Repeatedly wrong (2+ incorrect attempts)','evercorrect':'Ever solved correctly'};
 function matches(q,f){let r=rec(q),st=status(q);switch(f){case'unattempted':return st==='unattempted';case'attempted':return !!latest(q);case'correct':return st==='correct';case'incorrect':return st==='incorrect';case'notcorrect':return r.attempts.length>0&&!r.attempts.some(a=>a.correct);case'bookmarked':return r.bookmarked;case'review':return r.review;case'combinedrevision':return st==='incorrect'||r.bookmarked||r.review;case'previouswrong':return wrongCount(q)>0;case'repeatwrong':return wrongCount(q)>=2;case'evercorrect':return r.attempts.some(a=>a.correct);default:return true;}}
 function tag(q){let st=status(q),r=rec(q);return `<span class="tag ${st}">${st==='correct'?'✓ Correct':st==='incorrect'?'✕ Incorrect':'○ Unattempted'}</span>${r.review?'<span class="tag review">⚑ Review</span>':''}${r.bookmarked?'<span class="tag bookmark">★ Bookmarked</span>':''}`;}
-function progress(s){return `<div class="progress" aria-label="${s.correct} correct, ${s.incorrect} incorrect, ${s.unattempted} unattempted"><i class="correct" style="width:${pct(s.correct,s.total)}%"></i><i class="incorrect" style="width:${pct(s.incorrect,s.total)}%"></i><i class="unattempted" style="width:${pct(s.unattempted,s.total)}%"></i></div>`;}
+function progress(s){return `<div class="progress" role="img" aria-label="${s.correct} correct, ${s.incorrect} incorrect, ${s.unattempted} unattempted"><i class="correct" style="width:${pct(s.correct,s.total)}%"></i><i class="incorrect" style="width:${pct(s.incorrect,s.total)}%"></i><i class="unattempted" style="width:${pct(s.unattempted,s.total)}%"></i></div>`;}
 function statCard(name,num,cl='',sub=''){return `<div class="stat ${cl}"><div class="small muted">${esc(name)}</div><strong>${esc(num)}</strong>${sub?`<div class="tiny muted">${esc(sub)}</div>`:''}</div>`;}
 function statCards(s){return `<div class="statgrid">${statCard('Total questions',s.total)}${statCard('Unattempted',s.unattempted)}${statCard('Attempted',s.attempted,'',percent(s.attempted,s.total)+' completion')}${statCard('Correctly solved',s.correct,'good')}${statCard('Incorrectly solved',s.incorrect,'bad')}${statCard('Bookmarked',s.bookmarked,'bookmark')}${statCard('Marked for review',s.review,'review')}${statCard('Current accuracy',s.attempted?percent(s.correct,s.attempted):'—','','Latest results only')}</div>`;}
 function statTable(groups,withPlan=false){return `<div class="tablewrap"><table><thead><tr><th>Subject / topic</th><th class="num">Total</th><th class="num">Unattempted</th><th class="num">Attempted</th><th class="num">Correct</th><th class="num">Incorrect</th><th class="num">Accuracy</th><th class="num">Completion</th><th>Progress</th>${withPlan?PLAN_FIELDS.map(([,label])=>`<th class="plan-heading">${esc(label)}</th>`).join(''):''}</tr></thead><tbody>${groups.map(({name,qs,action})=>{let s=stats(qs);return `<tr><td>${action?`<button class="linkbutton" data-action="${action.type}" data-value="${esc(action.value)}">${esc(name)}</button>`:esc(name)}</td><td class="num">${s.total}</td><td class="num">${s.unattempted}</td><td class="num">${s.attempted}</td><td class="num" style="color:var(--good)">${s.correct}</td><td class="num" style="color:var(--bad)">${s.incorrect}</td><td class="num">${s.attempted?percent(s.correct,s.attempted):'—'}</td><td class="num">${percent(s.attempted,s.total)}</td><td style="min-width:105px">${progress(s)}</td>${withPlan?PLAN_FIELDS.map(([f,label])=>`<td class="plan-cell"><input class="plan-check" type="checkbox" data-plan-subject="${esc(name)}" data-plan-field="${f}" aria-label="${esc(name+' — '+label)}" title="${esc(label)}" ${state.milestones[name]?.[f]===true?'checked':''}></td>`).join(''):''} </tr>`}).join('')}</tbody></table></div>`;}
@@ -30,8 +30,12 @@ function setView(v){
    button.textContent='← Question Bank';
    $('eyebrow').replaceChildren(button);
  }
- render();window.scrollTo({top:0,behavior:'instant'});}
-function render(){document.documentElement.dataset.theme=state.theme;refreshRail();$('storageWarning').textContent=storageError;updateSide();if(view==='dashboard')renderDashboard();if(view==='practice')renderPractice();if(view==='bank')renderQuestionBank();
+ render(true);window.scrollTo({top:0,behavior:'instant'});}
+function render(navigating=false){document.documentElement.dataset.theme=state.theme;refreshRail();$('storageWarning').textContent=storageError;updateSide();if(view==='dashboard')renderDashboard();if(view==='practice')renderPractice();if(view==='bank'){
+  const setup=$('bankSetupPanel');
+  if(!navigating&&setup?.isConnected)setup.dispatchEvent(new Event('progresschange'));
+  else renderQuestionBank();
+ }
  if(view==='bankQuiz')renderQuiz();
  if(view==='bankBookmarks')renderBookmarks();
  if(view==='bankHistory')renderHistory();
@@ -124,7 +128,7 @@ function renderQuestionBank(){
       if(owner!==storageKey||!button.isConnected)return;
       const added=recordReports(rows);
       if(added)save();
-      renderQuestionBank();
+      render();
       $('goImport').closest('details').parentElement.open=true;
       toast(added+' report attempts added');
     }catch(err){feedback.textContent=err.message;button.disabled=false;}

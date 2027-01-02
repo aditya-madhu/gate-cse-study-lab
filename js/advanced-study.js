@@ -36,7 +36,36 @@ function noteInScope(n){return !n.deleted&&!!(n.bank||byId.get(n.qid)?.bank)===(
 function toolSubjects(){return view.startsWith('bank')?bankSubjectNames:subjects;}
 function renderLibrary(){
  const all=Object.entries(state.library).filter(([,n])=>noteInScope(n));
- if(editing){const n=editing;app.innerHTML=noteEditor(n);$('noteCancel').onclick=()=>{editing=null;renderLibrary();};$('noteFormula').oninput=()=>{$('notePreview').textContent=$('noteFormula').value;};$('noteFormula').oninput();$('noteSave').onclick=()=>{const title=$('noteTitle').value.trim();if(!title){toast('Enter a title.');return;}const k=n.id||id(),old=state.library[k];state.library[k]={bank:view==='bankLibrary',updated:nextUpdated(old),deleted:false,title,subject:$('noteSubjectEdit').value,topic:$('noteTopic').value.trim(),type:$('noteTypeEdit').value,formula:$('noteFormula').value,body:$('noteBody').value,tags:$('noteTags').value,favorite:!!n.favorite,qid:n.qid||''};editing=null;save();renderLibrary();toast('Revision note saved.');};return;}
+ if(editing){
+  const draft=editing;
+  app.innerHTML=noteEditor(draft);
+  $('noteCancel').onclick=()=>{editing=null;renderLibrary();};
+  const fields={title:'noteTitle',subject:'noteSubjectEdit',topic:'noteTopic',type:'noteTypeEdit',
+    formula:'noteFormula',body:'noteBody',tags:'noteTags'};
+  const read=()=>{
+   for(const [key,input] of Object.entries(fields))draft[key]=$(input).value;
+   $('notePreview').textContent=draft.formula;
+  };
+  for(const input of Object.values(fields))$(input).oninput=read;
+  $('notePreview').textContent=draft.formula||'';
+  $('noteSave').onclick=()=>{
+   read();
+   if(!draft.title.trim()){toast('Enter a title.');$('noteTitle').focus();return;}
+   const k=draft.id||id(),old=state.library[k];
+   if(draft.id&&(!old||old.deleted)){
+    toast('This note was deleted elsewhere. Select Save again to create a new copy.');
+    delete draft.id;
+    $('noteSave').textContent='Save as new note';
+    return;
+   }
+   if(old&&old.updated!==draft.updated&&!confirm('This note changed on another device. Replace it with your draft?'))return;
+   state.library[k]={bank:view==='bankLibrary',updated:nextUpdated(old),deleted:false,
+    title:draft.title.trim(),subject:draft.subject,topic:draft.topic.trim(),type:draft.type,
+    formula:draft.formula,body:draft.body,tags:draft.tags,favorite:!!(old?.favorite??draft.favorite),qid:draft.qid||''};
+   editing=null;save();renderLibrary();toast('Revision note saved.');
+  };
+  return;
+ }
  app.innerHTML='<div class="stack"><section class="panel stack"><div class="between"><div><h2>Revision notebook</h2><p class="small muted">'+all.length+' saved notes · '+all.filter(([,n])=>n.type==='Formula').length+' formulas</p></div><button class="primary" id="noteNew">＋ Add note</button></div><div class="filtergrid"><div class="field"><label for="noteSearch">Search</label><input id="noteSearch" placeholder="Search notes and tags" value="'+esc(noteSearch)+'"></div>'+selectHtml('noteSubjectFilter','Subject',[['','All subjects'],...toolSubjects().map(s=>[s,s])],noteSubject)+selectHtml('noteTypeFilter','Type',[['','All types'],...NOTE_TYPES.map(s=>[s,s])],noteType)+'</div><label class="row"><input type="checkbox" id="noteFavorites" '+(favoriteOnly?'checked':'')+'> Favourites only</label></section><div id="noteList" class="stack"></div></div>';
  $('noteNew').onclick=()=>{editing={type:'Formula',subject:noteSubject};renderLibrary();};$('noteSearch').oninput=e=>{noteSearch=e.target.value;showNotes();};$('noteSubjectFilter').onchange=e=>{noteSubject=e.target.value;showNotes();};$('noteTypeFilter').onchange=e=>{noteType=e.target.value;showNotes();};$('noteFavorites').onchange=e=>{favoriteOnly=e.target.checked;showNotes();};showNotes();
 }

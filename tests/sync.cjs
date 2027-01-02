@@ -31,7 +31,7 @@ async function device(){
   localStorage:{get length(){return disk.size},key:i=>[...disk.keys()][i],getItem:k=>disk.get(k),setItem:(k,v)=>disk.set(k,v),removeItem:k=>disk.delete(k)}
  });
  const run=s=>vm.runInContext(s,context);
- for(const mod of ['storage','dashboard','quiz'])run(fs.readFileSync('js/'+mod+'.js','utf8'));
+ for(const mod of ['contracts','storage','dashboard','quiz'])run(fs.readFileSync('js/'+mod+'.js','utf8'));
  run('render=()=>{};const p=Q[0],b=bankQuestions[0];');
  const cloud=fs.readFileSync('js/cloud-sync.js','utf8').split('(async()=>{try{const [M,AA,FF]')[0];
  run(cloud+'F=firestore;db={};window.mock={account,flush};})();');
@@ -63,5 +63,11 @@ async function device(){
   await run(sample+'.then(rows=>assert.equal(recordReports(rows),0))');
  }
  await b('window.mock.account(null)');b("assert.equal(stats(Q).attempts,0)");
+ // Broken account or guest cache must not prevent a fresh server snapshot.
+ b("localStorage.setItem(KEY+'.cloud.test.state',JSON.stringify({records:[]}));localStorage.setItem(KEY,JSON.stringify({records:[]}))");
+ await b("window.mock.account({uid:'test'})");
+ b("assert.equal(stats(Q).attempts,2);assert.equal(stats(bankQuestions).attempts,3)");
+ await b("window.mock.account(null)");
+ b("assert.equal(stats(Q).attempts,0)");
  console.log('Passed two-client sync, delayed session updates, offline queue, simultaneous attempts and sign-out');
 })().catch(err=>{console.error(err);process.exitCode=1});

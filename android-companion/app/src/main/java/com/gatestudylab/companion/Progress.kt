@@ -28,7 +28,8 @@ object ProgressMath{
   val date=LocalDate.parse(exam?.takeIf{it in dates}?:"2027-02-06")
   val left=Duration.between(now,date.atStartOfDay(ist).toInstant()).seconds.coerceAtLeast(0)
   val remaining=questions.size-latest.size
-  val auto=if(left==0L||remaining==0)0 else ceil(remaining.toDouble()/(left/86400-revision.coerceIn(0,365)).coerceAtLeast(1)).toInt()
+  val studyDays=(date.toEpochDay()-today.toEpochDay()-revision.coerceIn(0,365)).coerceAtLeast(1)
+  val auto=if(!today.isBefore(date))0 else ceil((remaining+todayNew).toDouble()/studyDays).toInt()
   val goal=if(remaining==0&&todayNew==0)0 else manualGoal?.coerceIn(1,690)?:auto
   val subjects=questions.groupBy{it.subject}.map{(s,qs)->SubjectProgress(s,qs.size,qs.count{it.id in latest},qs.count{latest[it.id]?.correct==true})}
   return Progress(questions.size,latest.size,latest.values.count{it.correct},todayNew,daily[today]?.map{it.qid}?.distinct()?.size?:0,streak,left/86400,left%86400/3600,goal,subjects,date)

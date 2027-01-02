@@ -19,7 +19,7 @@ function load(name){vm.runInContext(fs.readFileSync('js/'+name+'.js','utf8'),env
 async function test(){
  load('data-loader');
  await env.window.GateData.init();
- for(const name of ['storage','dashboard','quiz','history-settings','study-tools','advanced-study','calculator','mock-tests','accuracy-math','time-math','daily-activity','weak-topics','tasks','study-plan','accuracy-charts','accuracy','time-charts','time-insights'])load(name);
+ for(const name of ['contracts','storage','dashboard','quiz','history-settings','study-tools','advanced-study','calculator','mock-tests','accuracy-math','time-math','daily-activity','weak-topics','tasks','study-plan','accuracy-charts','accuracy','time-charts','time-insights'])load(name);
  env.renderBookmarks=env.window.renderBookmarks;
  for(const [code,minimum] of Object.entries({DE:65,OS:65,COA:107,DBMS:81})){
   const rows=JSON.parse(fs.readFileSync('question-bank/super-1500/'+code+'.json'));

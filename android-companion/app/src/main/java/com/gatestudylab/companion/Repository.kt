@@ -8,7 +8,6 @@ import com.google.firebase.firestore.Source
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
-import kotlinx.coroutines.withTimeout
 import org.json.*
 import java.time.Instant
 data class Cached(val progress:Progress,val syncedAt:Long?,val configured:Boolean,val signedIn:Boolean,val manualGoal:Int?,val revision:Int,val analytics:PremiumAnalytics)
@@ -54,7 +53,7 @@ object Repository{
   val sec=before.optLong("seconds",0);val nano=before.optInt("nanos",0)
   val collection=FirebaseFirestore.getInstance().collection("users").document(uid).collection("progress")
   val query=if(!reload&&sec>0)collection.whereGreaterThanOrEqualTo("updatedAt",Timestamp(sec,nano))else collection
-  val snapshot=withTimeout(30000L){query.get(Source.SERVER).await()}
+  val snapshot=timedRead(30000L){query.get(Source.SERVER).await()}
   var newest=if(!reload&&sec>0)Timestamp(sec,nano)else Timestamp(0,0)
   for(doc in snapshot.documents){
    val stamp=doc.getTimestamp("updatedAt");if(stamp!=null&&stamp.compareTo(newest)>0)newest=stamp

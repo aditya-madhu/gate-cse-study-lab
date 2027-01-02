@@ -40,20 +40,22 @@ function cleanExtras(o,out){
  }
  for(const [id,v] of Object.entries(o.library||{})){
   if(!validKey(id)||!v||!Number.isFinite(v.updated))continue;
-  out.library[id]={updated:v.updated,deleted:!!v.deleted,title:cleanText(v.title,200),subject:subjects.includes(v.subject)?v.subject:'',topic:cleanText(v.topic,200),type:NOTE_TYPES.includes(v.type)?v.type:'Concept',formula:cleanText(v.formula,2000),body:cleanText(v.body,12000),tags:cleanText(v.tags,300),favorite:!!v.favorite,bank:v.bank===true||!!byId.get(v.qid)?.bank,qid:byId.has(v.qid)?v.qid:''};
+  const bank=v.bank===true||!!byId.get(v.qid)?.bank;
+  const allowed=bank?Object.values(bankCatalog).map(([name])=>name):subjects;
+  out.library[id]={updated:v.updated,deleted:!!v.deleted,title:cleanText(v.title,200),subject:allowed.includes(v.subject)?v.subject:'',topic:cleanText(v.topic,200),type:NOTE_TYPES.includes(v.type)?v.type:'Concept',formula:cleanText(v.formula,2000),body:cleanText(v.body,12000),tags:cleanText(v.tags,300),favorite:!!v.favorite,bank,qid:byId.has(v.qid)?v.qid:''};
  }
  for(const [id,v] of Object.entries(o.mistakes||{})){
   if(!validKey(id)||!v||!byId.has(v.qid)||!Number.isFinite(v.updated))continue;
   out.mistakes[id]={qid:v.qid,reason:MISTAKE_TYPES.includes(v.reason)?v.reason:'',updated:v.updated};
  }
  for(const [id,v] of Object.entries(o.mocks||{})){
-  if(!validKey(id)||!v||!Number.isFinite(v.updated)||!Number.isFinite(v.started)||!Number.isFinite(v.deadline)||v.deadline<=v.started||!Array.isArray(v.ids))continue;
+  if(!validKey(id)||!v||!Number.isFinite(v.updated)||!StudyContracts.timestamp(v.started)||!StudyContracts.timestamp(v.deadline)||v.deadline<=v.started||!Array.isArray(v.ids))continue;
   const ids=uniq(v.ids.filter(k=>byId.has(k)&&!byId.get(k).bank)).slice(0,65);if(!ids.length)continue;
   const answers={},review={};for(const k of ids){if(typeof v.answers?.[k]==='string')answers[k]=v.answers[k].slice(0,200);if(v.review?.[k])review[k]=true;}
   out.mocks[id]={ids,answers,review,index:Math.max(0,Math.min(ids.length-1,Number.isInteger(v.index)?v.index:0)),started:v.started,deadline:v.deadline,updated:v.updated,submitted:!!v.submitted,label:cleanText(v.label,100)};
  }
 }
-function validateState(o){if(!o||typeof o!=='object'||!o.records||typeof o.records!=='object'||Array.isArray(o.records))throw Error('Invalid progress data');let out=empty();out.theme=o.theme==='dark'?'dark':'light';out.examDate=EXAM_DATES.includes(o.examDate)?o.examDate:null;out.dailyGoal=Number.isInteger(o.dailyGoal)&&o.dailyGoal>=1&&o.dailyGoal<=690?o.dailyGoal:null;out.revisionDays=Number.isInteger(o.revisionDays)&&o.revisionDays>=0&&o.revisionDays<=365?o.revisionDays:null;for(const s of subjects){const r=o.milestones?.[s];if(r&&typeof r==='object'){const item={};for(const [f] of PLAN_FIELDS)if(typeof r[f]==='boolean')item[f]=r[f];if(Object.keys(item).length)out.milestones[s]=item;}}for(const [id,r] of Object.entries(o.records)){if(!byId.has(id)||!r||typeof r!=='object')continue;let attempts=Array.isArray(r.attempts)?r.attempts:[];let seen=new Set();attempts=attempts.filter(a=>a&&typeof a==='object'&&typeof a.correct==='boolean'&&typeof a.answer==='string'&&Number.isFinite(Date.parse(a.date))&&typeof a.id==='string'&&a.id.length>0&&a.id.length<=180&&!seen.has(a.id)&&(seen.add(a.id),true)).map(a=>({id:a.id,date:a.date,answer:a.answer.slice(0,byId.get(id).bank?5000:200),correct:a.correct,seconds:typeof a.seconds==='number'&&Number.isFinite(a.seconds)&&a.seconds>=0?a.seconds:null,marks:typeof a.marks==='number'&&Number.isFinite(a.marks)?a.marks:null,maxMarks:typeof a.maxMarks==='number'&&Number.isFinite(a.maxMarks)?a.maxMarks:null,practiceMarks:!!a.practiceMarks}));out.records[id]={attempts,bookmarked:!!r.bookmarked,review:!!r.review,note:typeof r.note==='string'?r.note.slice(0,50000):''};}
+function validateState(o){if(!o||typeof o!=='object'||!o.records||typeof o.records!=='object'||Array.isArray(o.records))throw Error('Invalid progress data');let out=empty();out.theme=o.theme==='dark'?'dark':'light';out.examDate=EXAM_DATES.includes(o.examDate)?o.examDate:null;out.dailyGoal=Number.isInteger(o.dailyGoal)&&o.dailyGoal>=1&&o.dailyGoal<=690?o.dailyGoal:null;out.revisionDays=Number.isInteger(o.revisionDays)&&o.revisionDays>=0&&o.revisionDays<=365?o.revisionDays:null;for(const s of subjects){const r=o.milestones?.[s];if(r&&typeof r==='object'){const item={};for(const [f] of PLAN_FIELDS)if(typeof r[f]==='boolean')item[f]=r[f];if(Object.keys(item).length)out.milestones[s]=item;}}for(const [id,r] of Object.entries(o.records)){if(!byId.has(id)||!r||typeof r!=='object')continue;let attempts=Array.isArray(r.attempts)?r.attempts:[];let seen=new Set();attempts=attempts.filter(a=>a&&typeof a==='object'&&typeof a.correct==='boolean'&&typeof a.answer==='string'&&typeof a.date==='string'&&Number.isFinite(Date.parse(a.date))&&typeof a.id==='string'&&a.id.length>0&&a.id.length<=180&&!seen.has(a.id)&&(seen.add(a.id),true)).map(a=>({id:a.id,date:a.date,answer:a.answer.slice(0,byId.get(id).bank?5000:200),correct:a.correct,seconds:typeof a.seconds==='number'&&Number.isFinite(a.seconds)&&a.seconds>=0?a.seconds:null,marks:typeof a.marks==='number'&&Number.isFinite(a.marks)?a.marks:null,maxMarks:typeof a.maxMarks==='number'&&Number.isFinite(a.maxMarks)?a.maxMarks:null,practiceMarks:!!a.practiceMarks}));attempts.sort(StudyContracts.compareAttempts);out.records[id]={attempts,bookmarked:!!r.bookmarked,review:!!r.review,note:typeof r.note==='string'?r.note.slice(0,50000):''};}
 // Old backups could contain a mixed bookmarks session. Split it without
 // losing the position of the current question in its own collection.
 function restoreSession(session, bank){
@@ -68,7 +70,17 @@ out.session=restoreSession(o.session,false);
 out.bankSession=restoreSession(o.bankSession,true)||restoreSession(o.session,true);
 cleanExtras(o,out);return out;}
 try{const raw=localStorage.getItem(KEY);if(raw)state=validateState(JSON.parse(raw));else localStorage.setItem(KEY,JSON.stringify(state));}catch(e){storageError='Local storage is unavailable or could not be read. Your session may not persist; export a backup before closing.';}
-function saveLocal(){try{localStorage.setItem(storageKey,JSON.stringify(state));storageError='';}catch(e){storageError='Progress could not be saved to this browser. Export a JSON backup now to preserve your work.';} $('storageWarning').textContent=storageError;updateSide();refreshRail();}
+function persistSnapshot(snapshot){
+ try{
+  localStorage.setItem(storageKey,JSON.stringify(snapshot));
+  storageError='';
+ }catch{
+  storageError='Progress could not be saved to this browser. Export a JSON backup now to preserve your work.';
+ }
+ $('storageWarning').textContent=storageError;
+ return !storageError;
+}
+function saveLocal(){persistSnapshot(state);updateSide();refreshRail();}
 function save(){saveLocal();window.GateCloud?.changed();}
 function rec(q){return state.records[typeof q==='string'?q:q.id]||{attempts:[],bookmarked:false,review:false,note:''};}
 function ensure(q){const id=typeof q==='string'?q:q.id;return state.records[id]||(state.records[id]={attempts:[],bookmarked:false,review:false,note:''});}
