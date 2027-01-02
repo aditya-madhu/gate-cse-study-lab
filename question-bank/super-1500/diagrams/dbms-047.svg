@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="150" viewBox="0 0 456 150">
+<title>A block holds whole records only. Number of record slots is schematic.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="228" y="31.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Unspanned storage   •   1 KB block</text>
+<rect x="17" y="55" width="85" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="59.5" y="79.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">100 B</text>
+<rect x="102" y="55" width="85" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="144.5" y="79.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">100 B</text>
+<rect x="187" y="55" width="85" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="229.5" y="79.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">…</text>
+<rect x="272" y="55" width="85" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="314.5" y="79.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">100 B</text>
+<rect x="357" y="55" width="85" height="38" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="399.5" y="79.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Free</text>
+<text x="228" y="126.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#075c92">100,000 records   •   schematic block</text>
+</svg>

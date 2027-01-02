@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="176" viewBox="0 0 244 176">
+<title>Attributes of store.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="20" y="18" width="204" height="38" rx="3" fill="#18354f" stroke="#18354f"/>
+<text x="122" y="42.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">store</text>
+<rect x="20" y="56" width="204" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="33" y="78.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">store_id</text>
+<rect x="20" y="90" width="204" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="33" y="112.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">owner_name</text>
+<rect x="20" y="124" width="204" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="33" y="146.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">country</text>
+</svg>

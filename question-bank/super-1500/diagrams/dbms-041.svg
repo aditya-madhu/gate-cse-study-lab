@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="541" height="210" viewBox="0 0 541 210">
+<title>Teams and players linked by tid.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="18" y="18" width="204" height="38" rx="3" fill="#18354f" stroke="#18354f"/>
+<text x="120" y="42.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">teams</text>
+<rect x="18" y="56" width="204" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="31" y="78.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">tid</text>
+<rect x="18" y="90" width="204" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="31" y="112.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">tname</text>
+<rect x="319" y="18" width="204" height="38" rx="3" fill="#18354f" stroke="#18354f"/>
+<text x="421" y="42.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">players</text>
+<rect x="319" y="56" width="204" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="332" y="78.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">pid</text>
+<rect x="319" y="90" width="204" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="332" y="112.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">pname</text>
+<rect x="319" y="124" width="204" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="332" y="146.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">tid</text>
+<path d="M222 73H270V141H319" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="188.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Shared field   •   tid</text>
+</svg>

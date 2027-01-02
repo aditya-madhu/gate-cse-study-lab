@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="682" height="309" viewBox="0 0 682 309">
+<title>Entity relationships with cardinalities marked at each end. R₄ is recursive on E₂.</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M119 177V122h172v55 M119 197V252h172v-55" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M115 122h180" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M160 122l45 -29 45 29 -45 29Z" stroke="#086453" stroke-width="2" fill="#dcf6ed"/>
+<text x="205" y="127.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">R₁</text>
+<text x="138" y="111.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">M</text>
+<text x="272" y="111.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">N</text>
+<path d="M115 252h180" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M160 252l45 -29 45 29 -45 29Z" stroke="#086453" stroke-width="2" fill="#dcf6ed"/>
+<text x="205" y="257.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">R₅</text>
+<text x="138" y="241.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">M</text>
+<text x="272" y="241.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">N</text>
+<path d="M391 177V122h172v55 M391 197V252h172v-55" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M387 122h180" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M432 122l45 -29 45 29 -45 29Z" stroke="#086453" stroke-width="2" fill="#dcf6ed"/>
+<text x="477" y="127.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">R₂</text>
+<text x="410" y="111.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">1</text>
+<text x="544" y="111.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">1</text>
+<path d="M387 252h180" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M432 252l45 -29 45 29 -45 29Z" stroke="#086453" stroke-width="2" fill="#dcf6ed"/>
+<text x="477" y="257.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">R₃</text>
+<text x="410" y="241.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">M</text>
+<text x="544" y="241.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">N</text>
+<path d="M313 164V105H281V76H296 M386 76H401V105H369V164" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M296 76l45 -29 45 29 -45 29Z" stroke="#086453" stroke-width="2" fill="#dcf6ed"/>
+<text x="341" y="81.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">R₄</text>
+<text x="326" y="140.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#075c92">1</text>
+<text x="356" y="140.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#075c92">1</text>
+<rect x="19" y="164" width="100" height="46" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="69" y="193.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">E₁</text>
+<rect x="291" y="164" width="100" height="46" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="341" y="193.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">E₂</text>
+<rect x="563" y="164" width="100" height="46" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="613" y="193.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">E₃</text>
+</svg>

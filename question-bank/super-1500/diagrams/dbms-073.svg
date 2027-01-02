@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="698" height="181" viewBox="0 0 698 181">
+<title>M and N each have a many-to-one relationship toward P.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="23" y="41" width="100" height="46" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="73" y="70.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">M</text>
+<text x="73" y="126.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">M1, M2, M3</text>
+<text x="73" y="156.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">PK = M1</text>
+<rect x="299" y="41" width="100" height="46" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="349" y="70.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">P</text>
+<text x="349" y="126.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">P1, P2</text>
+<text x="349" y="156.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">PK = P1</text>
+<rect x="575" y="41" width="100" height="46" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="625" y="70.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">N</text>
+<text x="625" y="126.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">N1, N2</text>
+<text x="625" y="156.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">PK = N1</text>
+<path d="M121 64h180" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M166 64l45 -29 45 29 -45 29Z" stroke="#086453" stroke-width="2" fill="#dcf6ed"/>
+<text x="211" y="69.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">R1</text>
+<text x="144" y="53.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">M</text>
+<text x="278" y="53.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">1</text>
+<path d="M397 64h180" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M442 64l45 -29 45 29 -45 29Z" stroke="#086453" stroke-width="2" fill="#dcf6ed"/>
+<text x="487" y="69.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">R2</text>
+<text x="420" y="53.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">1</text>
+<text x="554" y="53.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">M</text>
+</svg>

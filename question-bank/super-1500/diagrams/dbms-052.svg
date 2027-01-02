@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="222" viewBox="0 0 540 222">
+<title>512-byte blocks   •   unspanned records. Index on Eid — Eid (9 B)   +   record pointer (7 B). EMPLOYEE   •   30,000 records — Unordered on Eid</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="32" y="18" width="476" height="60" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="270" y="41.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Index on Eid</text>
+<text x="270" y="65.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Eid (9 B)   +   record pointer (7 B)</text>
+<path d="M270 78L270 106" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M274 98L270 106L266 98" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="32" y="106" width="476" height="60" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="270" y="129.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">EMPLOYEE   •   30,000 records</text>
+<text x="270" y="153.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Unordered on Eid</text>
+<text x="270" y="201.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">512-byte blocks   •   unspanned records</text>
+</svg>

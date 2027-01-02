@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="320" viewBox="0 0 284 320">
+<title>Six rows of R with attributes A, B and C.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="142" y="30.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Relation R</text>
+<rect x="16" y="52" width="84" height="36" rx="1" fill="#18354f" stroke="white"/>
+<text x="58" y="75.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="white">A</text>
+<rect x="100" y="52" width="84" height="36" rx="1" fill="#18354f" stroke="white"/>
+<text x="142" y="75.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="white">B</text>
+<rect x="184" y="52" width="84" height="36" rx="1" fill="#18354f" stroke="white"/>
+<text x="226" y="75.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="white">C</text>
+<rect x="16" y="88" width="84" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58" y="111.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">1</text>
+<rect x="100" y="88" width="84" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="142" y="111.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">1</text>
+<rect x="184" y="88" width="84" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="226" y="111.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">1</text>
+<rect x="16" y="124" width="84" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58" y="147.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">1</text>
+<rect x="100" y="124" width="84" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="142" y="147.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">2</text>
+<rect x="184" y="124" width="84" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="226" y="147.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">1</text>
+<rect x="16" y="160" width="84" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58" y="183.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">2</text>
+<rect x="100" y="160" width="84" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="142" y="183.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">4</text>
+<rect x="184" y="160" width="84" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="226" y="183.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">3</text>
+<rect x="16" y="196" width="84" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58" y="219.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">3</text>
+<rect x="100" y="196" width="84" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="142" y="219.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">5</text>
+<rect x="184" y="196" width="84" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="226" y="219.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">4</text>
+<rect x="16" y="232" width="84" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58" y="255.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">4</text>
+<rect x="100" y="232" width="84" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="142" y="255.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">17</text>
+<rect x="184" y="232" width="84" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="226" y="255.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">5</text>
+<rect x="16" y="268" width="84" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58" y="291.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">5</text>
+<rect x="100" y="268" width="84" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="142" y="291.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">3</text>
+<rect x="184" y="268" width="84" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="226" y="291.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">6</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="362" height="228" viewBox="0 0 362 228">
+<title>The query compares an employee’s supervisorName with another employee’s name.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="25" y="18" width="230" height="38" rx="3" fill="#18354f" stroke="#18354f"/>
+<text x="140" y="42.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">employee</text>
+<rect x="25" y="56" width="230" height="34" rx="0" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="38" y="78.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">name</text>
+<text x="232" y="77.42" font-family="Arial,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#075c92">PK</text>
+<rect x="25" y="90" width="230" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="38" y="112.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">sex</text>
+<rect x="25" y="124" width="230" height="34" rx="0" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="38" y="146.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">supervisorName</text>
+<path d="M255 141H308V73H255 M262 68l-7 5 7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="181" y="204.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">x.supervisorName and e.name</text>
+</svg>

@@ -1,6 +1,8 @@
 [
  {
   "n": 1,
+  "diagram": "diagrams/dbms-001.svg",
+  "diagramAlt": "Six rows of R with attributes A, B and C.",
   "page": 2,
   "text": "Consider this instance of R(A,B,C).\nA    B    C\n1    1    1\n1    2    1\n2    4    3\n3    5    4\n4   17    5\n5    3    6\nLet m count the possible non-trivial functional dependencies over A,B,C and n count\nthose ruled out by this instance. Find the absolute difference between m and n. Use\nnonempty, disjoint sides as in class.",
   "solution": "1. Count three choices of a single determinant, each with three possible nonempty subsets of\nthe remaining pair. Three two-attribute determinants each leave one possible right side.\nThus m=9+3=12.\n\n2. The first two rows agree on A and C but differ on B. They disprove A→B, A→BC, C→B, C→AB\nand AC→B. No other pair repeats any determinant value.\n\n3. Subtract n=5 from 12. Passing this instance alone does not prove a schema-level\ndependency.",
@@ -12,6 +14,8 @@
  },
  {
   "n": 2,
+  "diagram": "diagrams/dbms-002.svg",
+  "diagramAlt": "R (A, B, C, D). Given functional dependencies in the order listed.",
   "page": 2,
   "text": "For R(ABCD), F={AB→C, BC→D, A→B}. Which statements about membership in F+ are\nfalse?\nA. B→C    B. A→D    C. CD→B    D. AB→D",
   "solution": "1. Start with B alone. No rule applies, so B+={B}. Likewise (CD)+={C,D}. Neither closure\ncontains its proposed target.\n\n2. From A obtain B, then C via AB, then D via BC. AB already contains A, so it determines D\ntoo.",
@@ -23,6 +27,8 @@
  },
  {
   "n": 3,
+  "diagram": "diagrams/dbms-003.svg",
+  "diagramAlt": "R (A, B, C, D, E). Given functional dependencies in the order listed.",
   "page": 2,
   "text": "R(A,B,C,D,E) has B→D, AB→CE and D→E. Which FD cannot be inferred?\nA. BC→D    B. AD→CE    C. B→E    D. AB→D",
   "solution": "1. Every set containing B determines D, and D determines E. This establishes A, C and D.\n\n2. Starting with AD, add E. Neither B nor C can be obtained, so the full right side CE is\nunavailable.",
@@ -34,6 +40,8 @@
  },
  {
   "n": 4,
+  "diagram": "diagrams/dbms-003.svg",
+  "diagramAlt": "R (A, B, C, D, E). Given functional dependencies in the order listed.",
   "page": 2,
   "text": "How many superkeys exist in R(A,B,C,D,E) with B→D, AB→CE and D→E?",
   "solution": "1. A and B never appear on a right side, so every key contains both. AB gives C,E and B gives\nD.\n\n2. AB is already a key. Each of C,D,E may independently be included or omitted.",
@@ -45,6 +53,8 @@
  },
  {
   "n": 5,
+  "diagram": "diagrams/dbms-005.svg",
+  "diagramAlt": "Candidate keys given in the question, shown against the attributes of R.",
   "page": 3,
   "text": "AC and BC are the only candidate keys of R(A,B,C,D,E). How many superkeys exist?",
   "solution": "1. Fix AC and choose any subset of the remaining three attributes, giving eight sets. BC gives\neight more.\n\n2. Supersets of ABC are counted twice. There are four choices for D,E. Subtract the overlap\nonce.",
@@ -67,6 +77,8 @@
  },
  {
   "n": 7,
+  "diagram": "diagrams/dbms-007.svg",
+  "diagramAlt": "R (P, Q, R, S). Given functional dependencies in the order listed.",
   "page": 3,
   "text": "On R(P,Q,R,S), F1={P→Q, Q→R, R→S} and F2={P→QR, R→S}. Which comparisons are\ntrue? Compare implied dependencies throughout.\nA. F1=F2    B. F1⊆F2    C. F2⊆F1    D. F1≠F2",
   "solution": "1. F1 derives P→R by transitivity and therefore P→QR. It also contains R→S. Every\nconsequence of F2 follows from F1.\n\n2. Under F2, Q alone gives only Q. F1 also gives R from Q. Thus the inclusion is strict.",
@@ -78,6 +90,8 @@
  },
  {
   "n": 8,
+  "diagram": "diagrams/dbms-008.svg",
+  "diagramAlt": "R (v, w, x, y, z). Given functional dependencies in the order listed.",
   "page": 3,
   "text": "On R(v,w,x,y,z), F1={w→x, wx→y, z→wy, z→v} and F2={w→xy, z→wx}. Which option\nbest describes the relationship between their closures? Choose one.\nA. F1=F2    B. F1⊆F2    C. F2⊆F1    D. F1≠F2",
   "solution": "1. Under F1, w gives x and then y. Starting from z gives w and therefore x. These imply both\nF2 rules.\n\n2. Under F2 no rule produces v. Thus z→v separates the sets. Inclusion C is the most specific\ndescription and D also follows.",
@@ -89,6 +103,8 @@
  },
  {
   "n": 9,
+  "diagram": "diagrams/dbms-009.svg",
+  "diagramAlt": "R (A, B, C, D, E)    •    project onto A, B, C, E. Given functional dependencies in the order listed.",
   "page": 3,
   "text": "R(ABCDE) has F={A→BC, CD→E, B→D, E→A}. How many candidate keys does the\nprojected relation R1(ABCE) have?",
   "solution": "1. Compute closures in the full schema, then retain ABCE. A gives BC, then D and E. E gives\nA, so A and E are singleton keys.\n\n2. The remaining possibility is BC. B supplies D and CD supplies E, giving A. B alone and C\nalone both fail.",
@@ -100,6 +116,8 @@
  },
  {
   "n": 10,
+  "diagram": "diagrams/dbms-010.svg",
+  "diagramAlt": "R (A, B, C)    •    project onto A, C. Given functional dependencies in the order listed.",
   "page": 3,
   "text": "R(A,B,C) has F={A→B, B→C}. Find a cover of the dependencies projected onto R1(A,C).",
   "solution": "1. Start with A and apply both rules in sequence. The full closure is ABC, so the projected\nclosure is AC.\n\n2. C alone cannot give A. Discard dependencies involving B and all trivial consequences.",
@@ -111,6 +129,8 @@
  },
  {
   "n": 11,
+  "diagram": "diagrams/dbms-011.svg",
+  "diagramAlt": "Dependency set F. Given functional dependencies in the order listed.",
   "page": 4,
   "text": "Find the canonical cover of F={A→BC, B→CE, A→E, AC→H, D→B}.\nA. {A→BH, B→E, D→B}    B. {A→BH, B→C, D→B}\nC. {A→BH, B→CE, D→B}    D. {A→B, B→CE, D→B}",
   "solution": "1. Split grouped right sides. Since A gives B and B gives C,E, the direct A→C and A→E are\nredundant.\n\n2. A already gives C, so AC→H reduces to A→H. Combine rules with the same determinant. D\nstill needs its rule to B.",
@@ -122,6 +142,8 @@
  },
  {
   "n": 12,
+  "diagram": "diagrams/dbms-012.svg",
+  "diagramAlt": "Dependency sets. Given functional dependencies in the order listed.",
   "page": 4,
   "text": "Compare F1={A→C, AB→C, C→D, C→I, CD→I, EC→A, EC→B, EI→C} and F2={A→C, C→D,\nC→I, EC→A, EC→B, EI→C}. Is F2 a minimal cover of F1?\nA. Equivalent, not minimal    B. Equivalent and minimal\nC. F1 strictly weaker    D. F1 strictly stronger",
   "solution": "1. A→C implies AB→C and C→I implies CD→I. Those are the only deleted rules. Hence both\nsets generate the same closure.\n\n2. Each right side is single. Neither E nor C alone gives A or B, and neither E nor I alone gives\nC. The composite determinants are minimal.\n\n3. Removing each of the six rules in turn leaves its own target unreachable from its left side.\nAfter deleting A→C, C→D, C→I, EC→A, EC→B or EI→C in turn, the respective determinant\nclosures are A, CI, CD, ECBDI, ECADI and EI. Each lacks the deleted target.",
@@ -133,6 +155,8 @@
  },
  {
   "n": 13,
+  "diagram": "diagrams/dbms-013.svg",
+  "diagramAlt": "R (A, B, C, D, E, F). Given functional dependencies in the order listed.",
   "page": 4,
   "text": "R(A,B,C,D,E,F) has AB→CD, E→A, BC→EF and BE→F. What is the highest normal form\nsatisfied?\nA. 1NF    B. 2NF    C. 3NF    D. BCNF",
   "solution": "1. B is compulsory. AB gives CD and then EF. BC gives EF, then A and D. BE gives A, then CD.\nWithout A,C or E, B cannot initiate this chain.\n\n2. The keys are AB, BC and BE. E→A violates BCNF because E is not a superkey. A is prime\nbecause it belongs to AB.\n\n3. All remaining determinants are keys. The prime right side of E→A meets the 3NF exception.",
@@ -144,6 +168,8 @@
  },
  {
   "n": 14,
+  "diagram": "diagrams/dbms-014.svg",
+  "diagramAlt": "R (V, W, X, Y)    •    VW, WX, WY. Given functional dependencies in the order listed.",
   "page": 4,
   "text": "R(V,W,X,Y) has V→W, W→X, X→Y, Y→W. It is decomposed into VW, WX and WY. Which\ndescription is correct?\nA. Lossless and preserving    B. Lossy and preserving\nC. Lossless and not preserving    D. Lossy and not preserving",
   "solution": "1. W determines X and Y. Join VW to WX on W and then to WY on W. In both joins W\ndetermines the added relation, ensuring losslessness.\n\n2. VW retains V→W. WX retains W→X and X→W via Y. WY retains Y→W and W→Y via X.\nRecover X→Y using X→W→Y.",
@@ -155,6 +181,8 @@
  },
  {
   "n": 15,
+  "diagram": "diagrams/dbms-015.svg",
+  "diagramAlt": "X (P, Q, R, S, T). Given functional dependencies in the order listed.",
   "page": 4,
   "text": "X(P,Q,R,S,T) has P→QR, QR→ST and Q→R. When decomposing into BCNF, which\nstatement is correct?\nA. Both losslessness and dependency preservation are possible.\nB. Preservation is possible but losslessness is impossible.\nC. Losslessness is possible but preservation is impossible.    D. None",
   "solution": "1. Q gives R and then ST. Use PQ and QRST. In PQ the key is P, and in QRST the key is Q.\nNeither component has a nonkey determinant of a nontrivial FD.\n\n2. Q determines QRST, so the common attribute makes the split lossless. P→Q plus Q→R\nrecovers P→QR. Both other rules are local to QRST.",
@@ -166,6 +194,8 @@
  },
  {
   "n": 16,
+  "diagram": "diagrams/dbms-015.svg",
+  "diagramAlt": "X (P, Q, R, S, T). Given functional dependencies in the order listed.",
   "page": 5,
   "text": "X(P,Q,R,S,T) has P→QR, QR→ST and Q→R. What is the minimum number of subrelations\nfor a lossless, dependency-preserving BCNF decomposition?",
   "solution": "1. One relation is impossible because Q→R is nontrivial and Q cannot determine P.\n\n2. Use PQ and QRST. Q determines RST, so their join is lossless. P→Q and Q→R recover P→QR,\nand QR→ST is retained. Both components are BCNF.",
@@ -177,6 +207,8 @@
  },
  {
   "n": 17,
+  "diagram": "diagrams/dbms-017.svg",
+  "diagramAlt": "X (P, Q, R, S, T). Given functional dependencies in the order listed.",
   "page": 5,
   "text": "X(P,Q,R,S,T) has P→Q, Q→R and QS→T. Which statement is correct for a BCNF\ndecomposition?\nA. Both losslessness and dependency preservation are possible.\nB. Only dependency preservation is possible. C. Only losslessness is possible. D. None",
   "solution": "1. Split off QR using Q→R. The remaining PQST splits into QST and PQS using QS→T. Finally\nuse P→Q to split PQS into PQ and PS.\n\n2. Each split is lossless because its intersection determines the removed component. QR, QST\nand PQ have keys Q, QS and P. PS has no nontrivial dependency.\n\n3. Every original rule occurs in one component. The lecture uses PST in place of PS. That also\nworks because PS determines T via Q, and PS is a key of PST. This construction needs no\njoin to enforce those rules.",
@@ -188,6 +220,8 @@
  },
  {
   "n": 18,
+  "diagram": "diagrams/dbms-018.svg",
+  "diagramAlt": "R (A, B, C, D)    •    R1 (A, C) and R2 (B, A, D). Given functional dependencies in the order listed.",
   "page": 5,
   "text": "R(A,B,C,D) has AD→B, A→C and B→D. It is split into R1(A,C) and R2(B,A,D). Which\nstatements are false?\nA. Both are in BCNF.    B. Lossless and preserving.\nC. Lossy and preserving.    D. Lossless and not preserving.",
   "solution": "1. A is the intersection and A→C determines R1, making the join lossless. A→C is in R1 and the\nremaining rules are in R2.\n\n2. In R2, B determines D but cannot determine A, violating BCNF. B is the only true option.",
@@ -199,6 +233,8 @@
  },
  {
   "n": 19,
+  "diagram": "diagrams/dbms-019.svg",
+  "diagramAlt": "Relation keys and foreign key from S.A to R.A.",
   "page": 5,
   "text": "R(A,B,C) has 30 tuples and primary key A. S(A,D,E) has 50 tuples, primary key AD and\nforeign key A referencing R.A. If X and Y are the minimum and maximum natural join\nsizes, find the absolute value of X+Y.",
   "solution": "1. S.A is part of its primary key, so it cannot be NULL. Referential integrity gives a match in R\nfor every S row.\n\n2. The uniqueness of R.A limits each S row to one match. Hence X=Y=50 even if S repeats A\nvalues.",
@@ -210,6 +246,8 @@
  },
  {
   "n": 20,
+  "diagram": "diagrams/dbms-020.svg",
+  "diagramAlt": "Relation keys and foreign key from S.A to R.A.",
   "page": 5,
   "text": "R(A,B,C) has 50 rows and primary key A. S(A,D,E) has 100 rows, primary key D and\nnullable foreign key A referencing R.A. Find m+n for the minimum and maximum sizes\nof the natural join.",
   "solution": "1. All S.A values may be NULL because D is the key. NULL equals no value under ordinary join\nequality, so m=0.\n\n2. Each non-NULL A matches one row in R. All 100 can be non-NULL because S.A may repeat,\nso n=100.",
@@ -221,6 +259,8 @@
  },
  {
   "n": 21,
+  "diagram": "diagrams/dbms-021.svg",
+  "diagramAlt": "Input tuples of R.",
   "page": 6,
   "text": "R(A,B,C) contains (1,2,3), (1,2,4), (3,2,1). How many tuples result when π[A,B](R) is\njoined to S(A,B)=ρ[S(A,B)](π[B,C](R)) on R.B < S.B?",
   "solution": "1. Projection removes duplicates. The left side is {(1,2),(3,2)}. On the right the renamed pairs\nare (2,3),(2,4),(2,1).\n\n2. Both left B values are 2. Each matches right B values 3 and 4 but fails against 1. The pairs\nretain both sides of the comparison.",
@@ -232,6 +272,8 @@
  },
  {
   "n": 22,
+  "diagram": "diagrams/dbms-022.svg",
+  "diagramAlt": "R and S share the attribute B.",
   "page": 6,
   "text": "For R(A,B) and S(B,C), which expression is not equivalent to the other three? JOIN\ndenotes natural join.\nA. π[A,B](R JOIN S)    B. R JOIN π[B](S)\nC. R ∩ (π[A](R) × π[B](S))    D. π[A,R.B](R × S)",
   "solution": "1. A and B keep exactly those R rows whose B occurs in S. C forms possible pairs but\nintersects with R, producing the same filter.\n\n2. D imposes no equality. For R={(1,2)} and S={(3,4)}, the first three return nothing but D\nreturns (1,2).",
@@ -243,6 +285,8 @@
  },
  {
   "n": 23,
+  "diagram": "diagrams/dbms-022.svg",
+  "diagramAlt": "R and S share the attribute B.",
   "page": 6,
   "text": "Let R(A,B), S(B,C). Q1 is R natural join S. Q2 is σ[R.B=S.B](R × S). Compare the results.\nA. Equal    B. Q1 always contained in Q2    C. Q2 always contained in Q1    D. Different",
   "solution": "1. Both match the same pairs, but Q1 coalesces the shared B into a single attribute, returning\n(A,B,C).\n\n2. Q2 retains (A,R.B,S.B,C). With different schemas, ordinary subset comparison does not\napply. Project away one B to recover Q1.",
@@ -254,6 +298,8 @@
  },
  {
   "n": 24,
+  "diagram": "diagrams/dbms-024.svg",
+  "diagramAlt": "Two copies of the input relation with the stated comparison.",
   "page": 6,
   "text": "EMP(name,salary) has name as a key. We want the names of employees with greatest\nsalary. Let L=σ[E1.salary<E2.salary](ρ[E1](EMP) × ρ[E2](EMP)). Choose the strongest\nrelationship that always holds after matching attribute names.\nQ1 = π[name](EMP − π[E1.name,E1.salary](L))\nQ2 = π[name](EMP) − π[E1.name](L)\nA. Equal    B. Q1 always contained in Q2    C. Q2 always contained in Q1    D. Different",
   "solution": "1. L identifies every employee who earns less than someone else. Q1 removes those\nemployee rows before projecting names.\n\n2. A name identifies just one row. Removing the corresponding names directly, as Q2 does,\ntherefore removes exactly the same people. Tied maxima survive. Equality implies both\nnon-strict containments, so A states the most information.",
@@ -265,6 +311,8 @@
  },
  {
   "n": 25,
+  "diagram": "diagrams/dbms-025.svg",
+  "diagramAlt": "Two copies of the input relation with the stated comparison.",
   "page": 7,
   "text": "EMP(name,salary) now allows repeated names. Let\nL=σ[E1.salary<E2.salary](ρ[E1](EMP) × ρ[E2](EMP)). Compare the greatest-salary\nqueries.\nQ1 = π[name](EMP − π[E1.name,E1.salary](L))\nQ2 = π[name](EMP) − π[E1.name](L)\nA. Equal B. Q1 always contained in Q2 C. Q2 always contained in Q1 D. Always\ndifferent",
   "solution": "1. Q1 keeps a name if at least one of its rows has the maximum salary. Q2 removes a name if\neven one of its rows is below the maximum.\n\n2. For (Ram,5000) and (Ram,2000), Q1 returns Ram while Q2 removes Ram. If names are all\ndistinct the answers coincide.",
@@ -276,6 +324,8 @@
  },
  {
   "n": 26,
+  "diagram": "diagrams/dbms-026.svg",
+  "diagramAlt": "Two copies of the input relation with the stated comparison.",
   "page": 7,
   "text": "Enroll(Sid,Cid,marks) has key (Sid,Cid). Find student IDs attaining the global maximum\nin some row. Form L by pairing E1 and E2 copies of Enroll where E1.marks < E2.marks.\nQ1 = π[Sid](Enroll − π[E1.Sid,E1.Cid,E1.marks](L))\nQ2 = π[Sid](Enroll) − π[E1.Sid](L)\nA. Both always correct    B. Q1⊆Q2    C. Q2⊆Q1    D. Always different",
   "solution": "1. Q1 removes individual below-maximum records, so a student with at least one maximum\nsurvives.\n\n2. Q2 discards a whole ID if it occurs in any lower-scoring row. A student with scores 100 and\n60 when 100 is highest survives only in Q1.",
@@ -287,6 +337,8 @@
  },
  {
   "n": 27,
+  "diagram": "diagrams/dbms-027.svg",
+  "diagramAlt": "Relations R and S with eleven and three tuples respectively.",
   "page": 7,
   "text": "Use these relations under set semantics. Each parenthesis represents one tuple.\nR(A,B,C,D)  (1,2,3,4) (2,2,3,1) (3,1,2,4) (4,3,1,2)\n            (1,1,2,5) (2,1,2,6) (3,2,3,4) (4,2,3,5)\n            (1,3,1,5) (5,3,1,4) (3,3,1,6)\nS(B,C,E)    (1,2,6) (2,3,5) (3,1,9)\nLet X,Y,Z count the results of π[A,C,B](R) ÷ π[B](S), π[A,B,C](R) ÷ π[C](S) and\nπ[A,B,C](R) ÷ π[B,C](S), respectively. Find X+Y+Z.",
   "solution": "1. The first division needs every B for a fixed (A,C). Each C in R has only one B. Thus X=0.\n\n2. Similarly each B has only one C, so no fixed (A,B) has all three C values. Y=0.\n\n3. For Z require all three pairs (1,2),(2,3),(3,1) for the same A. Only A=1 and A=3 have all\nthree.",
@@ -298,6 +350,8 @@
  },
  {
   "n": 28,
+  "diagram": "diagrams/dbms-028.svg",
+  "diagramAlt": "Attributes of store.",
   "page": 8,
   "text": "For store(store_id,owner_name,country), which SQL statement lists the number of\nstores in each country along with its name?\nA. SELECT COUNT(store_id),country FROM store GROUP BY country\nB. SELECT COUNT(store_id),country FROM store GROUP BY store_id,country\nC. SELECT COUNT(store_id,country) FROM store GROUP BY country\nD. SELECT COUNT(store_id,country) FROM store GROUP BY store_id,country",
   "solution": "1. Group on country alone. Including the store ID in the grouping creates one group per store\nif IDs are unique.\n\n2. COUNT(store_id) counts every non-NULL ID. The two-argument COUNT forms are invalid in\nstandard SQL and omit country as a separate result column.",
@@ -309,6 +363,8 @@
  },
  {
   "n": 29,
+  "diagram": "diagrams/dbms-029.svg",
+  "diagramAlt": "Salesman and Customer tables, each with six rows.",
   "page": 8,
   "text": "For the following instances, Q1 and Q2 return X and Y rows. Find X+Y.\nSalesman(Sid,Sname,City)\n1 Vishal Ujjain       2 Venkat Hyderabad    3 Abhishek Hyderabad\n4 Satya Hyderabad     5 Rohit Lucknow       6 Mili Delhi\nCustomer(Cid,Cname,Sid)\n1 Akshay 3    2 Mohit 1    3 Ram 2    4 Soham 3    5 Reema 3    6 James 2\nQ1  SELECT Sid,Sname FROM Salesman AS S WHERE\n    (SELECT COUNT(*) FROM Customer AS C WHERE S.Sid=C.Sid)>1\nQ2  SELECT DISTINCT S.Sid,S.Sname FROM Salesman S,Customer C\n    WHERE S.Sid=C.Sid GROUP BY S.Sid,S.Sname HAVING COUNT(S.Sid)>1",
   "solution": "1. Count customers by Sid. IDs 1,2,3 have 1,2,3 customers respectively. IDs 4 through 6 have\nnone.\n\n2. Q1 keeps Venkat and Abhishek. Q2 groups the matching rows and applies the identical\nthreshold. DISTINCT changes nothing after grouping.",
@@ -320,6 +376,8 @@
  },
  {
   "n": 30,
+  "diagram": "diagrams/dbms-030.svg",
+  "diagramAlt": "Salesman and Customer with their primary keys.",
   "page": 8,
   "text": "Salesman(salesman_id,name,city) and\nCustomer(customer_id,c_name,city,salesman_id) have their respective IDs as primary\nkeys. What does the query produce?\nSELECT name FROM Salesman WHERE salesman_id IN\n(SELECT DISTINCT a.salesman_id FROM Customer a WHERE NOT EXISTS\n (SELECT * FROM Customer b WHERE a.salesman_id=b.salesman_id\n  AND a.customer_id<>b.customer_id))\nA. No customers    B. Exactly one    C. More than one    D. At most one",
   "solution": "1. The subquery begins with a customer a, so a salesperson with no customer cannot qualify.\n\n2. NOT EXISTS requires no second customer of that salesperson with a different ID. Since\ncustomer IDs are unique, exactly one customer remains.",
@@ -331,6 +389,8 @@
  },
  {
   "n": 31,
+  "diagram": "diagrams/dbms-031.svg",
+  "diagramAlt": "Five rows of Agents.",
   "page": 9,
   "text": "Agents(aid,name,City,Rating) contains these rows. How many rows does the query\nreturn?\n1 Ram Bhopal 5     2 John Ujjain 7     3 Geeta Indore 3\n4 Mohan Bhopal 4   5 Shyam Ujjain 2\nSELECT COUNT(*) FROM Agents GROUP BY City HAVING AVG(Rating)>4",
   "solution": "1. Bhopal averages (5+4)/2=4.5. Ujjain averages (7+2)/2=4.5. Indore averages 3.\n\n2. Two groups pass HAVING. Each produces COUNT(*)=2. Equal output values remain\nseparate because there is no DISTINCT.",
@@ -342,6 +402,8 @@
  },
  {
   "n": 32,
+  "diagram": "diagrams/dbms-032.svg",
+  "diagramAlt": "The six supply tuples.",
   "page": 9,
   "text": "Supply(Counter_no,Part,Cost) contains the tuples below. How many rows are returned?\n(1,P1,2) (1,P2,1) (1,P3,3) (2,P1,4) (2,P3,3) (3,P3,1)\nSELECT Counter_no FROM Supply GROUP BY Counter_no,Part\nHAVING MAX(Cost)>=2",
   "solution": "1. Each counter and part combination is a different group. Their maximum costs in the listed\norder are 2,1,3,4,3,1.\n\n2. The first, third, fourth and fifth groups pass. Projecting only the counter returns two 1s and\ntwo 2s, in unspecified order.",
@@ -353,6 +415,8 @@
  },
  {
   "n": 33,
+  "diagram": "diagrams/dbms-033.svg",
+  "diagramAlt": "Movie database schema. Arrows connect matching ID fields. Titles are unique.",
   "page": 9,
   "text": "actor(insta_id, name, language, age), movie(movie_id, title, year, director_id),\nacts_in(insta_id, movie_id, character_name), director(director_id, name, language).\nPrimary keys in this order are insta_id, movie_id, (insta_id, movie_id) and director_id.\nActor names, director names and movie titles are unique.\nRetrieve all details of movies released in 2010. Preserve the movie schema.",
   "solution": "1. The movie table already holds the year and all required output attributes. No join is\nnecessary.\n\n2. Filter for 2010 and retain every column in the original order.",
@@ -364,6 +428,8 @@
  },
  {
   "n": 34,
+  "diagram": "diagrams/dbms-033.svg",
+  "diagramAlt": "Movie database schema. Arrows connect matching ID fields. Titles are unique.",
   "page": 10,
   "text": "actor(insta_id, name, language, age), movie(movie_id, title, year, director_id),\nacts_in(insta_id, movie_id, character_name), director(director_id, name, language).\nPrimary keys in this order are insta_id, movie_id, (insta_id, movie_id) and director_id.\nActor names, director names and movie titles are unique.\nRetrieve all details of actors outside their thirties, meaning age below 30 or above 39.\nPreserve the actor schema.",
   "solution": "1. Use the actor table and exclude the inclusive interval 30 through 39.\n\n2. Either outside range qualifies. Use OR because a single age cannot satisfy both\ninequalities. Unknown ages fail the filter.",
@@ -375,6 +441,8 @@
  },
  {
   "n": 35,
+  "diagram": "diagrams/dbms-033.svg",
+  "diagramAlt": "Movie database schema. Arrows connect matching ID fields. Titles are unique.",
   "page": 10,
   "text": "actor(insta_id, name, language, age), movie(movie_id, title, year, director_id),\nacts_in(insta_id, movie_id, character_name), director(director_id, name, language).\nPrimary keys in this order are insta_id, movie_id, (insta_id, movie_id) and director_id.\nActor names, director names and movie titles are unique.\nRetrieve the name of each actor together with the titles of the movies in which they\nhave performed.",
   "solution": "1. Start with acts_in. Each row identifies a performance through an actor ID and a movie ID.\n\n2. Join each ID to its own table and project the two descriptive columns. Inner joins exclude\npeople with no recorded performance.",
@@ -386,6 +454,8 @@
  },
  {
   "n": 36,
+  "diagram": "diagrams/dbms-033.svg",
+  "diagramAlt": "Movie database schema. Arrows connect matching ID fields. Titles are unique.",
   "page": 10,
   "text": "actor(insta_id, name, language, age), movie(movie_id, title, year, director_id),\nacts_in(insta_id, movie_id, character_name), director(director_id, name, language).\nPrimary keys in this order are insta_id, movie_id, (insta_id, movie_id) and director_id.\nActor names, director names and movie titles are unique.\nRetrieve the names of all actors who played the character “Ravan”.",
   "solution": "1. Filter the performance table by the exact character name. A movie join is unnecessary\nbecause no movie field is requested.\n\n2. Match the actor ID and use DISTINCT to avoid repeating an actor who played Ravan in\nseveral movies.",
@@ -397,6 +467,8 @@
  },
  {
   "n": 37,
+  "diagram": "diagrams/dbms-033.svg",
+  "diagramAlt": "Movie database schema. Arrows connect matching ID fields. Titles are unique.",
   "page": 11,
   "text": "actor(insta_id, name, language, age), movie(movie_id, title, year, director_id),\nacts_in(insta_id, movie_id, character_name), director(director_id, name, language).\nPrimary keys in this order are insta_id, movie_id, (insta_id, movie_id) and director_id.\nActor names, director names and movie titles are unique.\nRetrieve the names of actors who played “Ravan”, together with the release year of\nthe corresponding movies.",
   "solution": "1. Restrict acts_in to the required character. Join the actor ID to get the name.\n\n2. Join movie_id to get each corresponding year. Preserve separate performances even if two\nreleases share a year.",
@@ -408,6 +480,8 @@
  },
  {
   "n": 38,
+  "diagram": "diagrams/dbms-033.svg",
+  "diagramAlt": "Movie database schema. Arrows connect matching ID fields. Titles are unique.",
   "page": 11,
   "text": "actor(insta_id, name, language, age), movie(movie_id, title, year, director_id),\nacts_in(insta_id, movie_id, character_name), director(director_id, name, language).\nPrimary keys in this order are insta_id, movie_id, (insta_id, movie_id) and director_id.\nActor names, director names and movie titles are unique.\nRetrieve all actors who acted in the movie titled “Bahubali”. Preserve the actor\nschema.",
   "solution": "1. Find the movie by title and link it to acts_in by movie_id.\n\n2. For each actor, test whether a matching performance exists. Selecting a.* preserves the\nactor schema and avoids duplicate actors.",
@@ -419,6 +493,8 @@
  },
  {
   "n": 39,
+  "diagram": "diagrams/dbms-033.svg",
+  "diagramAlt": "Movie database schema. Arrows connect matching ID fields. Titles are unique.",
   "page": 11,
   "text": "actor(insta_id, name, language, age), movie(movie_id, title, year, director_id),\nacts_in(insta_id, movie_id, character_name), director(director_id, name, language).\nPrimary keys in this order are insta_id, movie_id, (insta_id, movie_id) and director_id.\nActor names, director names and movie titles are unique.\nRetrieve titles of all movies in which Amitabh and Jaya co-acted.",
   "solution": "1. Join performances to actor names and titles. Restrict the rows to the two names of interest.\n\n2. Group by movie and require two distinct matching names. A movie with only one of the\nactors cannot pass. In the alternative on lecture 5, page 19, the CTE declares two columns\nbut selects only one. Select both M.movie_id and M.title in that CTE.",
@@ -430,6 +506,8 @@
  },
  {
   "n": 40,
+  "diagram": "diagrams/dbms-040.svg",
+  "diagramAlt": "Movie database schema. Arrows connect matching ID fields. Titles may repeat.",
   "page": 12,
   "text": "actor(insta_id, name, language, age), movie(movie_id, title, year, director_id),\nacts_in(insta_id, movie_id, character_name), director(director_id, name, language).\nPrimary keys in this order are insta_id, movie_id, (insta_id, movie_id) and director_id.\nActor and director names are unique. Movie titles may repeat.\nRetrieve all actors who acted in every movie titled “Bahubali”. Preserve the actor\nschema.",
   "solution": "1. For each actor, search the set of qualifying movies for a missing performance. Match on\nboth movie_id and insta_id.\n\n2. Retain the actor only when no such missing movie exists. This implements universal\nquantification. If there are no movies with that title, every actor qualifies by vacuous truth.",
@@ -441,6 +519,8 @@
  },
  {
   "n": 41,
+  "diagram": "diagrams/dbms-041.svg",
+  "diagramAlt": "Teams and players linked by tid.",
   "page": 13,
   "text": "Given teams(tid,tname) and players(pid,pname,tid), which tuple relational calculus\nquery returns the names of players who play for the team named MI? Each option\nreturns p.pname for tuples satisfying the stated condition.\nA. p∈players ∧ ∃t(t∈teams ∧ p.tid=t.tid ∧ t.tname='MI')\nB. p∈teams ∧ ∃t(t∈players ∧ p.tid=t.tid ∧ t.tname='MI')\nC. p∈players ∧ ∃t(t∈teams ∧ t.tname='MI')\nD. p∈teams ∧ ∃t(t∈players ∧ t.tname='MI')",
   "solution": "1. The returned attribute pname belongs to players and tname belongs to teams. This rules\nout B and D.\n\n2. Require the same team ID in both tuples. C would return every player whenever MI exists,\neven a player on another team.",
@@ -474,6 +554,8 @@
  },
  {
   "n": 44,
+  "diagram": "diagrams/dbms-044.svg",
+  "diagramAlt": "Employee and department schemas.",
   "page": 14,
   "text": "EMP(EmpId,EmpName,DeptId) permits NULL in DeptId. DEPT has attributes DeptName\nand DeptId. Which queries are safe? Each returns t satisfying ∃u∈EMP\n(t[EMPName]=u[EmpName] ∧ F). Use the two output attributes EMPName and DeptId.\nRead the bare DeptId in each F as v[DeptId]. If no listed option fits, give the safe\nsubset.\nI. ∀v∈DEPT (t[DeptId] ≠ DeptId)\nII. ∃v∈DEPT (t[DeptId] ≠ DeptId)\nIII. ∃v∈DEPT (t[DeptId] = DeptId)\nA. I and II only    B. I and III only    C. II and III only    D. I, II and III",
   "solution": "1. The employee name is bound, but the formula never equates t[DeptId] with u[DeptId].\nConsider one employee and a department with ID 5.\n\n2. I permits every output ID except 5. II also permits every ID except 5 on this instance. Both\nadmit arbitrary new domain values. III restricts the output to stored department IDs. It can\npair any employee name with any stored department ID, so safety alone does not make it\na correct employee–department join.\n\n3. If each test uses u[DeptId] instead and only names are returned, all results come from\nEMP. That interpretation explains the marked D. Nullability alone does not decide safety.",
@@ -485,6 +567,8 @@
  },
  {
   "n": 45,
+  "diagram": "diagrams/dbms-045.svg",
+  "diagramAlt": "The query compares an employee’s supervisorName with another employee’s name.",
   "page": 14,
   "text": "In employee(name,sex,supervisorName), name is the key. What does this query\nreturn?\n{e.name ∣ employee(e) ∧ ∀x (¬employee(x) ∨ x.supervisorName ≠ e.name ∨\nx.sex=\"male\")}\nA. Employees with a male supervisor B. Employees with no immediate male\nsubordinates\nC. Employees with no immediate female subordinates D. Employees with a female\nsupervisor",
   "solution": "1. Only employees x who directly report to e can make the first two alternatives false. For\nthose x the final alternative must hold.\n\n2. All direct reports must be male. Under the two non-null sex values assumed in the options,\nthis excludes female direct reports. Someone with no direct reports qualifies too.",
@@ -496,6 +580,8 @@
  },
  {
   "n": 46,
+  "diagram": "diagrams/dbms-046.svg",
+  "diagramAlt": "Two indexing alternatives. Only the block pointer width is specified.",
   "page": 15,
   "text": "A file has 10,000 records and 1,000-byte blocks. A single-level index is built on either\nan unordered 12-byte key or an ordered 20-byte nonkey field. Block pointers occupy\n10 bytes. With unspanned storage, state any pointer-size assumption and find the\nabsolute difference between the two index blocking factors X and Y.",
   "solution": "1. Use the lecture assumption of a 10-byte pointer in both entries. For the unordered key,\n12+10=22 bytes per entry. 45 fit because 45×22=990 and 46×22=1,012.\n\n2. For the ordered field, 20+10=30 bytes per entry. 33 fit. If the dense index uses a record\npointer of r bytes, X is the integer part of 1,000/(12+r). The given block-pointer width alone\ndoes not specify r.",
@@ -507,6 +593,8 @@
  },
  {
   "n": 47,
+  "diagram": "diagrams/dbms-047.svg",
+  "diagramAlt": "A block holds whole records only. Number of record slots is schematic.",
   "page": 15,
   "text": "An unordered file contains 100,000 records of 100 bytes each. Blocks are 1 KB and\nrecords are unspanned. No system information occupies any part of a block. How\nmany blocks are needed?",
   "solution": "1. A 1,024-byte block holds 10 complete records. The remaining 24 bytes cannot hold the\nnext record.\n\n2. Divide the record count by capacity. The slide prints 10,0000, read as 100,000 following\nthe digits and the worked calculation.",
@@ -518,6 +606,8 @@
  },
  {
   "n": 48,
+  "diagram": "diagrams/dbms-048.svg",
+  "diagramAlt": "Multilevel index. Upper index — Entries point to lower index blocks. First-level index — Entries locate data. Data file — Blocks of records",
   "page": 15,
   "text": "Which statements are true for a multilevel index on a database file?\nA. Multiple sparse first-level indexes can be built on different keys.\nB. Multiple dense first-level indexes can be built on different keys.\nC. The first level can be sparse or dense.\nD. There is no benefit to a dense second level.",
   "solution": "1. Under the lecture model, a sparse index uses the physical ordering of the file. One file has\nonly one independent physical order, so A fails.\n\n2. Dense indexes point directly to records. Several can coexist. An ordered file can instead\nuse sparse entries, establishing B and C.\n\n3. The first index is ordered. A block anchor suffices at the next level. A dense copy would\nretain every entry and forfeit the usual reduction in entry count. D refers to the goal of\nshrinking the next level in this model.",
@@ -529,6 +619,8 @@
  },
  {
   "n": 49,
+  "diagram": "diagrams/dbms-049.svg",
+  "diagramAlt": "EMPLOYEE record fields, deletion marker, block and pointer sizes.",
   "page": 15,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is ordered by key Eid with a primary index on Eid.\nWhat is the record size in bytes?",
   "solution": "1. Add the first four widths. 30+9+9+40=88. The remaining fields contribute\n9+8+1+4+4=26.\n\n2. The fields occupy 114 bytes. Add the deletion marker once. Index pointers are stored\nseparately.",
@@ -540,6 +632,8 @@
  },
  {
   "n": 50,
+  "diagram": "diagrams/dbms-049.svg",
+  "diagramAlt": "EMPLOYEE record fields, deletion marker, block and pointer sizes.",
   "page": 16,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is ordered by key Eid with a primary index on Eid.\nHow many blocks store the data file?",
   "solution": "1. The record occupies 88+26+1=115 bytes. Four require 460 bytes. Five would require 575,\nexceeding 512.\n\n2. Unspanned storage leaves 52 bytes unused per full block. Divide 30,000 by four records\nper block.",
@@ -551,6 +645,8 @@
  },
  {
   "n": 51,
+  "diagram": "diagrams/dbms-051.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Index on Eid — Eid (9 B)   +   block pointer (6 B). EMPLOYEE   •   30,000 records — Ordered by Eid",
   "page": 16,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is ordered by key Eid with a primary index on Eid.\nFind the index blocking factor.",
   "solution": "1. A primary index stores the first key for each data block and a pointer to that block. Each\nentry occupies 9+6=15 bytes.\n\n2. Divide 512 by 15 and round down. 34 entries occupy 510 bytes with two bytes left.",
@@ -562,6 +658,8 @@
  },
  {
   "n": 52,
+  "diagram": "diagrams/dbms-052.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Index on Eid — Eid (9 B)   +   record pointer (7 B). EMPLOYEE   •   30,000 records — Unordered on Eid",
   "page": 16,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is unordered by key Eid with an index on Eid.\nFind the index blocking factor.",
   "solution": "1. Without a physical order on Eid, use a dense entry for each key. The pointer must locate a\nrecord, so use seven bytes.\n\n2. Each entry takes 9+7=16 bytes. Divide the block size by this width. There is no remainder.",
@@ -573,6 +671,8 @@
  },
  {
   "n": 53,
+  "diagram": "diagrams/dbms-051.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Index on Eid — Eid (9 B)   +   block pointer (6 B). EMPLOYEE   •   30,000 records — Ordered by Eid",
   "page": 17,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is ordered by key Eid with a primary index on Eid.\nHow many entries are in the first-level index?",
   "solution": "1. The fields plus deletion marker occupy 115 bytes. A 512-byte block holds four whole\nrecords. The file therefore uses 30,000/4=7,500 blocks.\n\n2. Eid is the ordering key. A sparse first level needs one key and pointer per data block.",
@@ -584,6 +684,8 @@
  },
  {
   "n": 54,
+  "diagram": "diagrams/dbms-052.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Index on Eid — Eid (9 B)   +   record pointer (7 B). EMPLOYEE   •   30,000 records — Unordered on Eid",
   "page": 17,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is unordered by key Eid with an index on Eid.\nHow many entries are in the first-level index?",
   "solution": "1. A block anchor cannot describe an ordered range of Eid values in this unordered file. Use a\ndense first level.\n\n2. Eid is a key, so the 30,000 records have 30,000 different key values. Each needs one entry.",
@@ -595,6 +697,8 @@
  },
  {
   "n": 55,
+  "diagram": "diagrams/dbms-051.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Index on Eid — Eid (9 B)   +   block pointer (6 B). EMPLOYEE   •   30,000 records — Ordered by Eid",
   "page": 17,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is ordered by key Eid with a primary index on Eid.\nHow many disk blocks store the first-level index?",
   "solution": "1. Four 115-byte records fit per block. The sparse index has 30,000/4=7,500 entries. Each\nuses 9+6=15 bytes, giving 34 per block.\n\n2. 220 blocks hold 7,480 entries. Allocate another block for the remaining 20.",
@@ -606,6 +710,8 @@
  },
  {
   "n": 56,
+  "diagram": "diagrams/dbms-052.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Index on Eid — Eid (9 B)   +   record pointer (7 B). EMPLOYEE   •   30,000 records — Unordered on Eid",
   "page": 17,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is unordered by key Eid with an index on Eid.\nHow many disk blocks store the first-level index?",
   "solution": "1. The dense index needs 30,000 entries. Each uses a 9-byte key and 7-byte record pointer.\nThus 512/16=32 entries fit.\n\n2. 937 full blocks store 29,984 entries. The last 16 require one more block.",
@@ -617,6 +723,8 @@
  },
  {
   "n": 57,
+  "diagram": "diagrams/dbms-057.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Higher levels, if needed — Eid (9 B)   +   block pointer (6 B). Index on Eid — Eid (9 B)   +   block pointer (6 B). EMPLOYEE   •   30,000 records — Ordered by Eid",
   "page": 18,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is ordered by key Eid with a primary index on Eid.\nHow many index levels are needed for a multilevel index?",
   "solution": "1. Each data block stores four 115-byte records. The first level has 7,500 entries and holds 34\nper block because 512/(9+6) rounds down to 34. It needs 221 blocks.\n\n2. Index those 221 blocks with one entry each. Six blocks hold only 204 entries, so level two\nneeds seven blocks.\n\n3. Seven entries fit in one root block. Stop when a single block remains. Exclude the data file.",
@@ -628,6 +736,8 @@
  },
  {
   "n": 58,
+  "diagram": "diagrams/dbms-058.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Higher levels, if needed — Eid (9 B)   +   block pointer (6 B). Index on Eid — Eid (9 B)   +   record pointer (7 B). EMPLOYEE   •   30,000 records — Unordered on Eid",
   "page": 18,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is unordered by key Eid with an index on Eid.\nHow many index levels are needed for a multilevel index?",
   "solution": "1. Each first-level entry uses 9+7=16 bytes. At 32 entries per block, 30,000 dense entries\nneed 938 blocks.\n\n2. The first-level index itself is sorted. Higher levels use 6-byte block pointers and hold 34\nentries per block. Divide 938 by 34 and round up to 28.\n\n3. One root block holds all 28 anchors. The data blocks are outside the index.",
@@ -639,6 +749,8 @@
  },
  {
   "n": 59,
+  "diagram": "diagrams/dbms-057.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Higher levels, if needed — Eid (9 B)   +   block pointer (6 B). Index on Eid — Eid (9 B)   +   block pointer (6 B). EMPLOYEE   •   30,000 records — Ordered by Eid",
   "page": 18,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is ordered by key Eid with a primary index on Eid.\nHow many disk blocks are required to store the entire multilevel index?",
   "solution": "1. Four records fit per data block. This gives 7,500 primary entries. Each 15-byte index entry\nincludes a block pointer, giving capacity 34.\n\n2. Round up after each division by 34. The successive block counts are 221, 7 and 1. Add only\nthese index levels.",
@@ -650,6 +762,8 @@
  },
  {
   "n": 60,
+  "diagram": "diagrams/dbms-058.svg",
+  "diagramAlt": "512-byte blocks   •   unspanned records. Higher levels, if needed — Eid (9 B)   +   block pointer (6 B). Index on Eid — Eid (9 B)   +   record pointer (7 B). EMPLOYEE   •   30,000 records — Unordered on Eid",
   "page": 18,
   "text": "EMPLOYEE has 30,000 unspanned records. Blocks hold 512 bytes. Block and record\npointers occupy 6 and 7 bytes respectively. Field widths in bytes are Ename 30, Eid 9,\nDid 9, Location 40, Contact 9, DOB 8, Gender 1, Role 4 and Salary 4, plus a one-byte\ndeletion marker. The file is unordered by key Eid with an index on Eid.\nHow many disk blocks are required to store the entire multilevel index?",
   "solution": "1. A 16-byte dense entry gives capacity 32. Round 30,000/32 up to 938 first-level blocks.\n\n2. Higher entries use 9+6=15 bytes. Capacity is 34, so 938 anchors require 28 blocks, then\n28 anchors require one root.",
@@ -661,6 +775,8 @@
  },
  {
   "n": 61,
+  "diagram": "diagrams/dbms-061.svg",
+  "diagramAlt": "Schedule in chronological order with one column per transaction.",
   "page": 19,
   "text": "Choose the correct classification for this schedule. Ri and Wi denote a read and a write\nby transaction Ti, in the order shown.\nR1(X)  W2(X)  R3(X)  W3(X)  R4(Z)  W5(Z)  R1(Z)\nA. View serializable only    B. Conflict serializable only\nC. Both view and conflict serializable    D. Neither",
   "solution": "1. Draw an edge for operations by different transactions on the same item when at least one\nwrites. On X the edges are 1→2, 1→3 and 2→3.\n\n2. On Z the edges are 4→5 and 5→1. The two reads alone impose no edge. The order\n4,5,1,2,3 respects all edges.\n\n3. The graph is acyclic, so the schedule is conflict serializable. Conflict equivalence also\npreserves the sources of reads and the final writes.",
@@ -672,6 +788,8 @@
  },
  {
   "n": 62,
+  "diagram": "diagrams/dbms-062.svg",
+  "diagramAlt": "Schedule in chronological order with one column per transaction.",
   "page": 19,
   "text": "Which serial order is conflict equivalent to schedule S? Ri reads and Wi writes for Ti.\nR1(X)  W2(X)  R3(X)  W3(X)  R4(Z)  W4(Z)  W5(Z)  R1(Z)\nA. 1→2→3→4→5    B. 4→5→1→3→2    C. 4→1→5→2→3    D. 4→5→1→2→3",
   "solution": "1. T1 reads X before T2 writes it. T3 then reads and writes X. These conflicts require 1→2→3\nand 1→3.\n\n2. On Z, T4 writes before T5 writes, and T1 reads after both. The edges are 4→5, 4→1 and\n5→1.\n\n3. Join the two chains at T1. Every position is forced.",
@@ -683,6 +801,8 @@
  },
  {
   "n": 63,
+  "diagram": "diagrams/dbms-063.svg",
+  "diagramAlt": "Schedule in chronological order with one column per transaction.",
   "page": 19,
   "text": "How many conflict-equivalent serial orders are possible for S? Ri reads and Wi writes\nfor Ti.\nR1(X)  W1(X)  W2(X)  R2(Z)  R4(Z)  W3(Z)\nA. 1    B. 2    C. 3    D. 4",
   "solution": "1. On X, T1 precedes T2. On Z, both T2 and T4 must precede T3. Their two reads do not\nconflict with each other.\n\n2. T3 must come last. Keep T1 before T2 and insert T4 before them, between them or after\nthem.",
@@ -694,6 +814,8 @@
  },
  {
   "n": 64,
+  "diagram": "diagrams/dbms-064.svg",
+  "diagramAlt": "Wait-for graph options A through D with all five directed edges in each option.",
   "page": 19,
   "text": "T1 waits for T2 and T3. T2 waits for T3. T4 waits for T2 and T3 to release a data item.\nIdentify the correct wait-for graph. Numbers denote transaction IDs.\nA. 1→2, 1→3, 2→3, 2→4, 4→3\nB. 2→1, 1→3, 2→3, 2→4, 4→3\nC. 2→1, 3→1, 3→2, 2→4, 3→4\nD. 1→2, 1→3, 2→3, 4→2, 4→3",
   "solution": "1. An edge goes from a waiting transaction to the transaction it needs to release a resource.\nT1 has outgoing edges to T2 and T3.\n\n2. T2 points to T3. T4 points to both T2 and T3. In particular, the edge between T4 and T2\nstarts at T4.",
@@ -705,6 +827,8 @@
  },
  {
   "n": 65,
+  "diagram": "diagrams/dbms-065.svg",
+  "diagramAlt": "Schedule in chronological order with one column per transaction.",
   "page": 20,
   "text": "Which serial executions are equivalent to S? Ri and Wi denote reads and writes by Ti.\nR1(A)  A:=A−200  W1(A)  R2(C)  temp:=C×0.1  C:=C−temp\nR1(B)  B:=B+200  W1(B)  W2(C)  R2(D)  D:=D+temp  W2(D)\nA. Only T1,T2    B. Only T2,T1    C. Neither    D. Both",
   "solution": "1. T1 transfers 200 between A and B. T2 transfers 10% of C from C to D using its own\ntemporary value.\n\n2. The accessed sets {A,B} and {C,D} are disjoint. There is no cross-transaction conflict, so\nthe precedence graph has no edges.",
@@ -716,6 +840,8 @@
  },
  {
   "n": 66,
+  "diagram": "diagrams/dbms-066.svg",
+  "diagramAlt": "Shared and exclusive lock compatibility.",
   "page": 20,
   "text": "Identify the incorrect statement(s). S is a shared lock and X an exclusive lock. The\nmatrix shows compatibility on the same item between different transactions.\nHeld / requested       S        X\nS                    True     False\nX                    False    False\nA. A held S prevents another X.    B. A held S permits another S.\nC. A held X prevents another X.    D. A held X may permit another S.",
   "solution": "1. Read the S row. Another reader can share the item, but a writer must wait. This confirms A\nand B.\n\n2. The X row contains two false entries. Another X is blocked as C says, and another S is also\nblocked.",
@@ -727,6 +853,8 @@
  },
  {
   "n": 67,
+  "diagram": "diagrams/dbms-067.svg",
+  "diagramAlt": "T1, T2 and T4 request items held by T3. TS denotes timestamp.",
   "page": 20,
   "text": "T1,T2,T3,T4 have timestamps 10,20,30,40 respectively. T3 holds items requested by\nT1,T2 and T4. Which statements are correct under wait-die deadlock prevention?\nA. T1 and T4 wait for T3.    B. T1 and T2 wait for T3.\nC. T2 and T4 wait for T3.    D. T4 rolls back.",
   "solution": "1. In wait-die, an older requester waits and a younger requester aborts. The smaller\ntimestamp is older.\n\n2. 10 and 20 precede 30, so T1 and T2 can wait. T4 has timestamp 40 and therefore rolls\nback.",
@@ -738,6 +866,8 @@
  },
  {
   "n": 68,
+  "diagram": "diagrams/dbms-068.svg",
+  "diagramAlt": "Each column is a separate transaction in program order.",
   "page": 20,
   "text": "X and S denote exclusive and shared lock acquisition, U denotes unlock, R denotes\nread and W denotes write. Which option describes these two transactions?\nT1  X(A) R(A) W(A) X(B) R(B) W(B) U(B) commit U(A)\nT2  X(A) R(A) W(A) S(B) R(B) U(B) commit U(A)\nA. Both follow strict two-phase locking.    B. Neither follows strict two-phase locking.\nC. T1 follows basic two-phase locking only and T2 follows strict two-phase locking.\nD. T1 follows strict two-phase locking only and T2 follows rigorous two-phase locking.",
   "solution": "1. Both acquire all locks before releasing any. They therefore obey the growing and shrinking\nphases of basic two-phase locking.\n\n2. Strict locking retains all exclusive locks through commit. T1 releases X(B) early, so it fails\nthis test.\n\n3. T2 releases only S(B) early and retains X(A) through commit. It is strict. Rigorous locking\nwould retain shared locks too.",
@@ -749,6 +879,8 @@
  },
  {
   "n": 69,
+  "diagram": "diagrams/dbms-069.svg",
+  "diagramAlt": "Candidate keys given in the question, shown against the attributes of R.",
   "page": 21,
   "text": "A database relation R has 6 attributes {A, B, C, D, E, F}. “CD” is known to be a candidate key of relation R. There may be other candidate keys, which are unknown. What is the maximum number of candidate keys that R could simultaneously have?",
   "solution": "1. A candidate key is minimal. Once CD is a key, no other key can contain both C and D. Neither C nor D can be a key alone.\n\n2. There are C(6, 3) = 20 triples. Four contain CD (ACD, BCD, CDE and CDF). That leaves 16 triples. None contains another, so all 16 can coexist with CD. For example, declare each of these 17 sets to determine all attributes and impose no other dependencies.\n\n3. Why can’t mixing sizes beat 16 other keys? Replace the smallest remaining keys of size below 3 by all their one-attribute extensions that avoid CD. Each singleton has at least 4 extensions and each pair at least 3. Each new pair can be reached at most twice, and each new triple at most 3 times. So the number of sets cannot decrease. None can contain or be contained in an untouched key, since the original keys were incomparable.\n\n4. Similarly, shrink the largest sets above size 3 by one attribute at a time. Each produces at least 4 subsets and each subset comes from at most 3 such sets. Again, the count cannot decrease. We end with at most 16 allowed triples. Including CD, the maximum is 16 + 1 = 17.",
@@ -771,6 +903,8 @@
  },
  {
   "n": 71,
+  "diagram": "diagrams/dbms-071.svg",
+  "diagramAlt": "Candidate keys given in the question, shown against the attributes of R.",
   "page": 22,
   "text": "The relation R(A, B, C, D, E) has exactly two candidate keys, {A} and {B, C}. How many superkeys does R have?",
   "solution": "Every superkey contains at least one candidate key. The two cases do not overlap, so the total is 16 + 4 = 20.",
@@ -782,6 +916,8 @@
  },
  {
   "n": 72,
+  "diagram": "diagrams/dbms-072.svg",
+  "diagramAlt": "The four cardinality cases for E₁ and E₂ in the given order.",
   "page": 22,
   "text": "Entity sets E₁(A, B, C) and E₂(D, E, F) have keys A and D. For each cardinality from E₁ to E₂, identify the candidate key or keys of the binary relationship R. Consider 1:1, 1:many, many:1 and many:many in that order.",
   "solution": "A key must identify a pair uniquely. In a one-to-one relationship either side suffices. In each one-to-many relationship the identifier on the many side determines the other side. In a many-to-many relationship both identifiers are needed.",
@@ -793,6 +929,8 @@
  },
  {
   "n": 73,
+  "diagram": "diagrams/dbms-073.svg",
+  "diagramAlt": "M and N each have a many-to-one relationship toward P.",
   "page": 23,
   "text": "M(M1, M2, M3), P(P1, P2) and N(N1, N2) have primary keys M1, P1 and N1. R1 links M to P and R2 links N to P. Both are many-to-one toward P and have no attributes.\nWhat is the minimum number of tables needed to represent M, N, P, R1 and R2?\nA. 2\nB. 3\nC. 4\nD. 5",
   "solution": "Use M, N and P. Store P1 as a foreign key in M for R1 and in N for R2.",
@@ -805,6 +943,8 @@
  },
  {
   "n": 74,
+  "diagram": "diagrams/dbms-073.svg",
+  "diagramAlt": "M and N each have a many-to-one relationship toward P.",
   "page": 23,
   "text": "M(M1, M2, M3), P(P1, P2) and N(N1, N2) have primary keys M1, P1 and N1. R1 links M to P and R2 links N to P. Both are many-to-one toward P and have no attributes.\nWhich option is the complete attribute set of one table in the minimum mapping above?\nA. {M1, M2, M3, P1}\nB. {M1, P1, N1, N2}\nC. {M1, P1, N1}\nD. {M1, P1}",
   "solution": "R1 adds the foreign key P1 to M while preserving M1, M2 and M3.",
@@ -817,6 +957,8 @@
  },
  {
   "n": 75,
+  "diagram": "diagrams/dbms-075.svg",
+  "diagramAlt": "Entity relationships with cardinalities marked at each end.",
   "page": 24,
   "text": "There are three entity sets E₁, E₂ and E₃. R₁ relates E₁ to E₂ as 1 : M, R₂ relates E₂ to E₃ as M : 1, and R₃ relates E₁ to E₃ as M : N. What is the minimum number of relational tables required?",
   "solution": "Create a table for each entity. Put the keys of E₁ and E₃ in E₂ as foreign keys for R₁ and R₂. Only R₃ needs a separate table to store the many-to-many pairs. Total = 3 + 1 = 4.",
@@ -828,6 +970,8 @@
  },
  {
   "n": 76,
+  "diagram": "diagrams/dbms-076.svg",
+  "diagramAlt": "Entity relationships with cardinalities marked at each end. R₄ is recursive on E₂.",
   "page": 24,
   "text": "How many tables does the standard ER-to-relational mapping produce for the following relationships?\nR₁ and R₅ are distinct M:N relationships between E₁ and E₂. R₂ is 1:1 between E₂ and E₃. R₃ is M:N between E₂ and E₃. R₄ is a recursive 1:1 relationship on E₂. Use unique foreign keys for 1:1 relationships.",
   "solution": "R₁ and R₅ represent distinct relationships between the same two entities. Count both. R₄ relates E₂ to itself, so a unique foreign key in E₂ can store it. Total = 3 + 3 = 6.",
@@ -839,6 +983,8 @@
  },
  {
   "n": 77,
+  "diagram": "diagrams/dbms-077.svg",
+  "diagramAlt": "Four candidate insertion batches for R(A,B). Each table starts empty.",
   "page": 25,
   "text": "In R(A, B), A is the primary key and B is a foreign key that references R.A. Which of the following sequences of rows can be inserted successfully? Assume an empty table and constraint checking after the whole batch.\nA. (1,2) (2,3) (3,1) (4,2) (5,3) (5,4)\nB. (1,2) (2,3) (3,1) (4,2) (5,9) (6,2)\nC. (1,2) (2,3) (3,1) (4,2) (5,6) (6,3) (7,NULL)\nD. (1,2) (2,3) (3,1) (NULL,2) (4,2) (5,1)",
   "solution": "In C, every A is unique and non-NULL. Every non-NULL B occurs in A, and B may be NULL. Option A repeats the key 5, B refers to a missing key 9, and D has a NULL primary key.",
@@ -850,6 +996,8 @@
  },
  {
   "n": 78,
+  "diagram": "diagrams/dbms-078.svg",
+  "diagramAlt": "C references A with cascading delete.",
   "page": 25,
   "text": "In the table below, A is the primary key and C references A with ON DELETE CASCADE. When (2, 4) is deleted, which additional tuples must be deleted to preserve referential integrity?\n(A, C) = (2,4), (3,4), (4,3), (5,2), (7,2), (9,5), (6,4)\nA. (3, 4) and (6, 4)\nB. (5, 2) and (7, 2)\nC. (5, 2), (7, 2) and (9, 5)\nD. 1",
   "solution": "Deleting key 2 removes the rows with C = 2. Their keys are 5 and 7. The row (9, 5) then loses its parent 5. No row refers to 7 or 9, so the cascade stops.",
@@ -862,6 +1010,8 @@
  },
  {
   "n": 79,
+  "diagram": "diagrams/dbms-079.svg",
+  "diagramAlt": "S.d references the primary key of R.",
   "page": 26,
   "text": "Relations R(a, b, c) and S(d, e, f) have a foreign key S.d that references the primary key of R. Which operations can cause a violation of this referential integrity constraint?\n(i) Insert into R    (ii) Insert into S\n(iii) Delete from R    (iv) Delete from S\nA. None of the four\nB. All four\nC. Both (i) and (iv)\nD. Both (ii) and (iii)",
   "solution": "An inserted child can refer to a missing parent. Deleting a parent can leave existing children without a match. Adding a parent or removing a child cannot create a dangling reference.",
@@ -874,6 +1024,8 @@
  },
  {
   "n": 80,
+  "diagram": "diagrams/dbms-080.svg",
+  "diagramAlt": "Checkpoint log with transactions and old and new values, ending in a crash.",
   "page": 26,
   "text": "A system uses simple checkpointing and logs the operations below in order. It crashes immediately after the final write. Which transactions belong to the undo and redo lists?\n(start, T4) (write, T4, y, 2, 3) (start, T1)\n(commit, T4) (write, T1, z, 5, 7)\n(checkpoint)\n(start, T2) (write, T2, x, 1, 9) (commit, T2)\n(start, T3) (write, T3, z, 7, 2)\nA. Undo T3, T1 / Redo T2\nB. Undo T3, T1 / Redo T2, T4\nC. Undo none / Redo T2, T4, T3, T1\nD. Undo T3, T1, T4 / Redo T2",
   "solution": "T4 committed before the checkpoint. Redo T2, which committed after it. T1 and T3 never committed, so undo their writes in reverse log order, starting with T3.",
@@ -898,6 +1050,8 @@
  },
  {
   "n": 82,
+  "diagram": "diagrams/dbms-082.svg",
+  "diagramAlt": "Original journal relation R and its decomposition into R1 and R2.",
   "page": 27,
   "text": "A journal stores research articles using the following schema and primary key.\nR(VOLUME, NUMBER, STARTPAGE, ENDPAGE, TITLE, YEAR, PRICE)\nK = (VOLUME, NUMBER, STARTPAGE, ENDPAGE)\nThe functional dependencies are K → TITLE, (VOLUME, NUMBER) → YEAR and K → PRICE. The database is redesigned using these two schemas.\nR1(VOLUME, NUMBER, STARTPAGE, ENDPAGE, TITLE, PRICE)\nR2(VOLUME, NUMBER, YEAR)\nWhich is the weakest normal form the new database satisfies that the old one does not?\nA. 1NF\nB. 2NF\nC. 3NF\nD. BCNF",
   "solution": "YEAR depends on just VOLUME and NUMBER, a proper subset of K. This partial dependency violates 2NF. In R2 the pair is the whole key, and in R1 both TITLE and PRICE depend on the whole key K. This removes the partial dependency.",
@@ -910,6 +1064,8 @@
  },
  {
   "n": 83,
+  "diagram": "diagrams/dbms-083.svg",
+  "diagramAlt": "Course enrolments by student. A check indicates one tuple.",
   "page": 28,
   "text": "The relation CR(StudentName, CourseName) contains the enrolments below. Each listed course is a separate tuple. How many rows does the query return in T2?\nSA CA, CB, CC\nSB CB, CC\nSC CA, CB, CC\nSD CA, CB, CC, CD\nSE CD, CA, CB\nSF CA, CB, CC\nT1 ← π[CourseName](σ[StudentName = 'SA'](CR))\nT2 ← CR ÷ T1",
   "solution": "T1 is {CA, CB, CC}, the courses taken by SA. Division keeps every student who takes all three. SB lacks CA and SE lacks CC. SD qualifies even though SD also takes CD.",
@@ -934,6 +1090,8 @@
  },
  {
   "n": 85,
+  "diagram": "diagrams/dbms-085.svg",
+  "diagramAlt": "Inputs to the SQL query, showing player, coach, team and members.",
   "page": 29,
   "text": "Using the four tables below, what integer does the SQL query return?\nplayer(pid, pname, age)\n(1, Jasprit, 31), (2, Atharva, 24), (3, Ishan, 26), (4, Axar, 30)\ncoach(cid, cname) = (101, Ricky), (102, Mark), (103, Trevor)\nteam(tid, tname, city, cid)\n(10, MI, Mumbai, 102), (20, DC, Delhi, 101), (30, PK, Mohali, 103)\nmembers(pid, tid) = (1,10), (2,30), (3,10), (4,20)\n SELECT MIN(P.age)\n FROM player P\n WHERE P.pid IN (\n SELECT M.pid\n FROM team T, coach C, members M\n WHERE C.cname = 'Mark'\n AND T.cid = C.cid\n AND M.tid = T.tid\n )",
   "solution": "The inner query returns player IDs 1 and 3. Their ages are 31 and 26, so MIN returns 26. Atharva is younger, but he plays for team 30.",
@@ -946,6 +1104,8 @@
  },
  {
   "n": 86,
+  "diagram": "diagrams/dbms-086.svg",
+  "diagramAlt": "Secondary index   •   1,024-byte blocks. Second level — Key (6 B) + pointer (10 B). First level — Key (6 B) + pointer (10 B). Data file — 16,384 unspanned records of 32 B",
   "page": 29,
   "text": "An unspanned file contains 16,384 records of 32 bytes each. Its key field is 6 bytes, but the file is ordered on a non-key field. Each disk block holds 1,024 bytes and a block pointer takes 10 bytes. A multilevel secondary index is built on the key. How many blocks are in its first and second levels, respectively?\nA. 8 and 0\nB. 128 and 6\nC. 256 and 4\nD. 512 and 5",
   "solution": "Each 16-byte entry gives 64 entries per block. The two levels take 16,384/64 = 256 and 256/64 = 4 blocks. The file is ordered on a different field. The dense first level needs one entry per record, and the second needs one entry per first-level block. Each index entry takes 16 bytes.",
@@ -958,6 +1118,8 @@
  },
  {
   "n": 87,
+  "diagram": "diagrams/dbms-087.svg",
+  "diagramAlt": "Unspanned entries   •   4,096-byte blocks. Index entry — ANum (12 B) + record pointer (7 B). Student records — 150,000 records sorted by RollNo",
   "page": 30,
   "text": "A file of 1,50,000 student records is sorted by the primary key RollNo. Each disk block holds 4,096 bytes. ANum is a 12-byte candidate key. A separate index on the same disk stores each ANum and a 7-byte pointer to the corresponding record. Neither data nor index records may span blocks. How many blocks does the index file occupy?",
   "solution": "Each block holds floor(4096/19) = 215 entries. The index needs an entry for every student. The first 697 blocks hold 697 × 215 = 1,49,855 entries. The remaining 145 entries need one more block.",

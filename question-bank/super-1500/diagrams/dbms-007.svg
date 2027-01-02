@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="258" viewBox="0 0 580 258">
+<title>R (P, Q, R, S). Given functional dependencies in the order listed.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="290" y="32.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">R (P, Q, R, S)</text>
+<rect x="31" y="54" width="228" height="38" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="145" y="78.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">F1</text>
+<rect x="31" y="104" width="80" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="71" y="128.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">P</text>
+<rect x="179" y="104" width="80" height="38" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="219" y="128.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Q</text>
+<path d="M111 123L179 123" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M171 119L179 123L171 127" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="31" y="152" width="80" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="71" y="176.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Q</text>
+<rect x="179" y="152" width="80" height="38" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="219" y="176.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">R</text>
+<path d="M111 171L179 171" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M171 167L179 171L171 175" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="31" y="200" width="80" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="71" y="224.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">R</text>
+<rect x="179" y="200" width="80" height="38" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="219" y="224.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">S</text>
+<path d="M111 219L179 219" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M171 215L179 219L171 223" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="321" y="54" width="228" height="38" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="435" y="78.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">F2</text>
+<rect x="321" y="104" width="80" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="361" y="128.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">P</text>
+<rect x="469" y="104" width="80" height="38" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="509" y="128.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">QR</text>
+<path d="M401 123L469 123" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M461 119L469 123L461 127" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="321" y="152" width="80" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="361" y="176.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">R</text>
+<rect x="469" y="152" width="80" height="38" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="509" y="176.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">S</text>
+<path d="M401 171L469 171" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M461 167L469 171L461 175" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
