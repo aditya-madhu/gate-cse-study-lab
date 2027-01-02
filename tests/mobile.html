@@ -70,6 +70,32 @@ async function prepare(){
      }
     }
    }
+   // Exercise the actual phone controls in the isolated, offline frame.
+   const questions=await win.loadBank('DE');
+   const originalConfirm=win.confirm;
+   win.confirm=()=>true;
+   try{
+    const click=selector=>d.querySelector(selector).click();
+    for(const w of sizes.filter(w=>w<=930)){
+     frame.width=w;await tick();
+     win.bankSetup('DE');await tick();measure('session setup');
+     click('#startBtn');measure('practice');
+     if(d.querySelectorAll('.phone-options .choice').length!==4)throw Error('Missing answer choices');
+     for(const id of ['#bookmarkBtn','#reviewBtn'])if(d.querySelector(id).getAttribute('aria-pressed')!=='true')click(id);
+     click('#navigatorToggle');measure('navigator');
+     click('.qnum[data-value="11"]');measure('diagram');
+     if(!d.querySelector('.bank-diagram')||d.querySelector('.phone-sheet[open]'))throw Error('Navigator jump failed');
+     click('#navigatorToggle');click('.qnum[data-value="0"]');
+     if(!win.rec(questions[0]).bookmarked||!win.rec(questions[0]).review)throw Error('Lost question flags');
+     click('[data-choice="A"]');measure('answer');
+     click('.phone-fold summary');measure('history');
+     click('.quiz-dock [aria-label="More tools"]');measure('study tools');
+     click('.phone-sheet [aria-label="Close"]');
+     click('[data-action="endSession"]');
+     click('.phone-tabs [aria-haspopup="dialog"]');measure('menu');
+     click('.phone-sheet [data-view="dashboard"]');
+    }
+   }finally{win.confirm=originalConfirm;}
    report.textContent=count+' checks • '+failures.length+' possible overflows\n'+failures.join('\n');
   }catch(e){report.textContent=e.message}
   finally{picker.onchange();d.querySelector('#nav button').click();run.disabled=picker.disabled=false;}

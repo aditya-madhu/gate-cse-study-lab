@@ -1,0 +1,236 @@
+.phone-tabs,.phone-logo,.phone-icon {display:none}
+@media(max-width:930px) {
+  :root {
+    --edge:clamp(16px,5vw,28px);
+    --safe:env(safe-area-inset-bottom,0px);
+    --accent:#315bd9;
+    --on-accent:white;
+    --brand:#315bd9;
+    --brandsoft:#e8eeff;
+    --line:#dde2ec;
+    --muted:#58667e;
+    --bg:#f5f7fb;
+    --shadow:none;
+  }
+  html[data-theme=dark] {
+    --bg:#10141d;--panel:#191f2b;--ink:#f1f4fc;--muted:#a6b1c6;--line:#303949;
+    --brand:#a1bcff;--brandsoft:#26385e;--accent:#a5beff;--on-accent:#102758;
+  }
+  body {font-family:Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  .shell,.shell.sidebar-hidden {display:block}
+  .shell>.sidebar,.top :is(#sidebarToggle,#fullscreenEnter,#focusToggle),.top #subtitle,
+  .top #eyebrow:not(:has(#bankBack)),.top .profile-menu>summary span {display:none}
+  .main {margin:0 auto;padding:0 var(--edge) calc(96px + var(--safe));max-width:720px}
+  .top {display:flex;flex-flow:row nowrap;align-items:center;gap:10px;margin:0;min-height:74px}
+  .top h1 {font-size:clamp(18px,5vw,23px);font-weight:700;letter-spacing:-.65px}
+  .top>.row {width:auto;flex:none;margin-left:auto;gap:0}
+  .phone-logo {display:block;width:30px;height:30px}
+  .phone-icon {display:block;width:22px;height:22px;flex:none}
+  .top>.row #themeBtn,.top .profile-menu>summary,button.phone-action,.quiz-toolbar button.phone-action {
+    display:grid;place-items:center;background:transparent;color:var(--ink);padding:0;
+    width:44px;height:44px;border:0;border-radius:50%;font-size:0;gap:0;flex:none;
+  }
+  .top .profile-menu>summary {background:var(--brandsoft);color:var(--brand);width:38px;height:38px}
+  .profile-menu[open] .profile-content {position:fixed;top:66px;right:var(--edge);width:min(320px,90vw)}
+  .phone-tabs,.quiz-dock {
+    display:flex;align-items:center;position:fixed;bottom:0;left:0;right:0;
+    z-index:10;background:var(--panel);border-top:1px solid var(--line);
+    padding:8px max(6px,calc((100vw - 640px)/2)) calc(8px + var(--safe));
+  }
+  .phone-tabs button {
+    display:grid;justify-items:center;align-content:center;gap:4px;color:var(--muted);
+    padding:4px 0;font-size:11px;line-height:1.2;flex:1;background:none;border:0;
+  }
+  .phone-tabs svg {width:52px;height:30px;padding:4px 15px;border-radius:20px}
+  html[data-view=dashboard] .phone-tabs [data-view=dashboard],
+  html[data-view=practice] .phone-tabs [data-view=practice],
+  html[data-view^=bank] .phone-tabs [data-view=bank],
+  html[data-view=revision] .phone-tabs [data-view=revision] {color:var(--brand)}
+  html[data-view=dashboard] .phone-tabs [data-view=dashboard] svg,
+  html[data-view=practice] .phone-tabs [data-view=practice] svg,
+  html[data-view^=bank] .phone-tabs [data-view=bank] svg,
+  html[data-view=revision] .phone-tabs [data-view=revision] svg {background:var(--brandsoft)}
+  html:not([data-view=dashboard]) .workspace-rail {display:none}
+  .panel {border-radius:18px;padding:16px}
+  .stack {gap:14px;grid-template-columns:minmax(0,1fr)}
+  button.primary,.primary:hover {background:var(--accent);color:var(--on-accent);border-color:transparent}
+  input,textarea,select {font-size:16px;max-width:100%}
+  .filtergrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filtergrid .field {min-width:0;align-content:start}
+  .filtergrid select {width:100%;padding-inline:9px}
+  .filtergrid .session-size {grid-template-columns:minmax(0,1fr);align-content:start;gap:6px}
+  .filtergrid .session-size label {font-weight:600;font-size:13px;color:var(--muted)}
+  .filtergrid .session-size input {width:100%;grid-area:auto;text-align:left}
+  .row:has(>.session-size) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .field:has(>#fQuery) {grid-column:1/-1;min-width:0}
+  .row>.session-size {grid-template-columns:1fr;gap:6px}
+  .row>.session-size input {grid-area:auto;width:100%}
+  .row>.session-size label {font-weight:600;font-size:13px;color:var(--muted)}
+  .row:has(>#startBtn) {width:100%;flex-wrap:nowrap}
+  .row:has(>#startBtn) button {font-size:13px;min-height:46px;border-radius:24px;padding:8px 10px}
+  #startBtn {flex:1}
+  :is(#bankList,#matchList) :is(table,tbody) {display:block;min-width:0}
+  :is(#bankList,#matchList) thead {display:none}
+  :is(#bankList,#matchList) tr {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:5px 12px;padding:12px 0;border-top:1px solid var(--line)}
+  :is(#bankList,#matchList) td {background:none;border:0;padding:0;white-space:normal;font-size:12px}
+  :is(#bankList,#matchList) td:first-child button {font-size:14px}
+  :is(#bankList,#matchList) td:nth-child(4) {grid-area:1/2}
+  :is(#bankList,#matchList) td:nth-child(4) .row {justify-content:flex-end}
+  :is(#bankList,#matchList) td:nth-child(3) {grid-area:3/1;color:var(--muted)}
+  :is(#bankList,#matchList) td:last-child::before {content:'Attempts  ';color:var(--muted)}
+  :is(#bankList,#matchList) td:last-child {grid-area:3/2}
+  .field>label {font-size:13px}
+  .bank-subject .row {gap:8px}
+  .bank-subject a {padding:10px 4px;border:0;font-size:13px}
+  .bank-subject button.primary {border-radius:24px;padding:10px 16px}
+  .bank-folders>details>summary {min-height:48px}
+  .bank-folders>details>summary svg {width:44px;height:44px;padding:10px;background:var(--brandsoft);border-radius:13px}
+  .bank-folders>details:nth-child(2)>summary svg {color:var(--bookmark);background:var(--bookmarksoft)}
+  .bank-folders>.panel:has([data-view=bankQuiz]) {order:-1;border-color:var(--brand)}
+  .revisiongrid {grid-template-columns:minmax(0,1fr);gap:0;background:var(--panel);border-radius:18px;border:1px solid var(--line)}
+  .revisiongrid .revisioncard,#bankRevision .revisiongrid .revisioncard {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;
+    border:0;border-radius:0;padding:14px 0;margin:0 14px;background:transparent;
+  }
+  .revisiongrid .revisioncard+.revisioncard {border-top:1px solid var(--line)!important}
+  .revisioncard .between {justify-content:flex-start;gap:8px}
+  .revisioncard h2 {font-size:15px}
+  .revisiongrid .revisioncard p,#bankRevision .revisiongrid .revisioncard p {font-size:12px;margin:0;color:var(--muted)}
+  .revisiongrid .revisioncard button,#bankRevision .revisiongrid .revisioncard button {
+    grid-area:1/2/3;align-self:center;margin:0;max-width:100px;font-size:12px;padding:9px;min-height:44px;
+  }
+  html[data-view=dashboard] :is(#app,.dashboard-left) {display:contents}
+  html[data-view=dashboard] .workspace-rail {grid-row:2;align-items:stretch}
+  .workspace-rail .exam-countdown {height:100%;border-radius:18px}
+  .study-hero {padding:18px}
+  .study-actions button {min-height:44px}
+  .study-actions .primary {width:100%;border-radius:24px;font-size:15px}
+  .study-actions button:not(.primary) {flex:1;border:none;background:transparent;color:var(--brand);padding:4px}
+  .study-hero .study-progress {order:-1}
+  .study-hero>div:first-child {order:-2}
+  .study-hero>div:nth-child(2):not(:has(+.study-actions [data-action=resume])) {display:none}
+  #toast {bottom:calc(90px + var(--safe))}
+
+  /* Navigation and study sheets use native modal focus and Android back dismissal. */
+  html:has(.phone-sheet[open]) {overflow:hidden}
+  .phone-sheet {color:var(--ink);background:var(--panel);border:0;position:fixed;inset:auto 0 0;
+    margin:0 auto;width:min(100%,640px);max-width:100%;max-height:90dvh;
+    border-radius:24px 24px 0 0;padding:0;overflow:hidden}
+  .phone-sheet[open] {display:flex;flex-direction:column}
+  .phone-sheet::backdrop {background:rgb(3 8 20 / .6)}
+  .phone-sheet header {display:flex;align-items:center;justify-content:space-between;
+    padding:12px 14px 8px 22px;border-bottom:1px solid var(--line)}
+  .sheet-body {overflow:auto;overscroll-behavior:contain;padding:16px 20px calc(20px + var(--safe))}
+  .sheet-body>button,.sheet-body .discussion-row>* {display:flex;align-items:center;
+    width:100%;min-height:48px;text-align:left;border:0;background:none;font-size:15px;
+    color:var(--ink);border-radius:10px;gap:10px;justify-content:flex-start}
+  .sheet-body>button[hidden] {display:none}
+  .sheet-body #focusToggle[aria-pressed=true] {color:var(--good);background:var(--goodsoft)}
+  .sheet-body .discussion-row {display:grid;gap:0}
+  .sheet-body .question-info {border-top:1px solid var(--line);padding-top:16px;margin-top:12px}
+  .sheet-body>.tiny {margin-top:12px}
+  .phone-sheet .sidebar {display:block;position:static;border:0;padding:0;overflow:visible;height:auto}
+  .phone-sheet .sidebar :is(.brand,.sidefoot) {display:none}
+  .phone-sheet .nav {display:grid;gap:14px;overflow:visible}
+  .phone-sheet .nav-label {margin-top:12px;font-size:11px}
+  .phone-sheet .nav button {display:flex;align-items:center;gap:10px;min-height:46px;font-size:15px;white-space:normal;padding:10px 12px}
+  .phone-sheet .nav button span,.phone-sheet #themeBtn span {display:none}
+  .phone-sheet .nav button svg {width:20px}
+  .sheet-body #quizNavigator>.row {gap:4px}
+  .sheet-body #quizNavigator>.row .tag {background:none;color:var(--muted);padding:2px;border:0;font-size:11px}
+  .sheet-body #quizNavigator>.row .correct {color:var(--good)}
+  .sheet-body #quizNavigator>.row .incorrect {color:var(--bad)}
+  .sheet-body #quizNavigator>.row .bookmark {color:var(--bookmark)}
+  .sheet-body #quizNavigator>.row .review {color:var(--review)}
+  .sheet-body #quizNavigator {display:grid;position:static;gap:12px;border:0;padding:0}
+  .sheet-body #quizNavigator>.between:first-child,.sheet-body #quizNavigator>.tiny {display:none}
+  .sheet-body .qnums {grid-template-columns:repeat(auto-fit,minmax(44px,1fr));max-height:48dvh;gap:8px;padding:4px}
+  .sheet-body .qnum {font-size:14px;height:48px;padding:5px 0}
+  .sheet-body .qnum .flags:empty {display:none}
+
+  /* Single focused reading surface during a practice session. */
+  body:has(.quiz-toolbar) :is(.top,.phone-tabs),.quizgrid>#quizNavigator,
+  .question>:is(.question-info,.discussion-row,.tiny),.quiz-actions>.row,
+  .quiz-toolbar :is(.stopwatch-caption,.stopwatch-hint) {display:none}
+  body:has(.quiz-toolbar) {background:var(--bg)}
+  body:has(.quiz-toolbar) .main {padding-bottom:calc(100px + var(--safe))}
+  #app>.stack:has(.quiz-toolbar) {gap:0}
+  .quiz-toolbar {
+    top:0;margin:0 calc(-1 * var(--edge));padding:8px max(8px,calc(var(--edge) - 10px));
+    background:var(--bg);border:none;border-radius:0;box-shadow:none;gap:4px;flex-wrap:nowrap;
+  }
+  .quiz-toolbar::after {content:"";position:absolute;bottom:0;left:0;right:0;height:3px;
+    background:linear-gradient(to right,var(--brand) max(6px,var(--position)),var(--line) 0)}
+  .session-title {display:grid;min-width:0;flex:1;line-height:1.45}
+  .session-title>* {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .session-title strong {font-size:16px;letter-spacing:-.3px}
+  .session-title small {color:var(--muted);font-size:12px}
+  .quiz-toolbar .question-stopwatch {padding:7px 10px;gap:6px;border:none;border-radius:22px;flex-wrap:nowrap}
+  .question-stopwatch .timer {font-weight:650;font-size:14px;letter-spacing:0}
+  .question-stopwatch .phone-icon {width:16px;height:16px}
+  .quizgrid .panel.question {background:none;padding:0;border:none;gap:16px}
+  .question-status {flex-wrap:nowrap;gap:0;margin-top:12px}
+  .question-status>div {flex:1;display:flex;align-items:center;gap:10px}
+  .question-status h2 {font-size:21px;letter-spacing:-.55px}
+  .question-status>div span {font-size:11px;letter-spacing:.4px;color:var(--brand);font-weight:700;background:var(--brandsoft);padding:3px 8px;border-radius:7px}
+  .question-status button {color:var(--muted)}
+  .question-status button[aria-pressed=true] svg {fill:currentColor}
+  .question-status #reviewBtn[aria-pressed=true] {color:var(--review)}
+  .question-status #bookmarkBtn[aria-pressed=true] {color:var(--bookmark)}
+  .phone-topic {margin-top:-19px;font-size:13px;color:var(--muted)}
+  .bank-prompt {font-size:18px;line-height:1.55;font-weight:500;padding-top:7px;white-space:normal}
+  .bank-prompt .bank-data {background:var(--panel);font-size:14px}
+  .question-image .qimg {cursor:zoom-in}
+  .question-image button.zoom-question {display:flex;align-items:center;justify-content:center;
+    background:#e8eeff;color:#24488a;width:100%;height:40px;border-radius:7px;gap:6px;font-size:13px}
+  .zoom-question::after {content:'Enlarge image'}
+  .zoom-question svg {width:18px}
+  .sheet-body:has(.enlarged-question) {background:white;padding:8px}
+  .enlarged-question {display:block;min-width:100%;max-width:none}
+  .bank-diagram img {max-height:48dvh;object-fit:contain}
+  #answerArea .field {gap:12px}
+  #answerArea .field>label {font-weight:500;color:var(--muted)}
+  .choicegrid.phone-options {grid-template-columns:minmax(0,1fr);gap:11px}
+  .phone-options .choice {display:flex;align-items:center;gap:14px;min-height:64px;
+    padding:12px 14px;text-align:left;font-size:16px;font-weight:500;line-height:1.45;border-radius:16px;overflow-wrap:anywhere}
+  .phone-options .choice span:nth-child(2) {flex:1;min-width:0;white-space:pre-line}
+  .option-letter {display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--muted)}
+  .choice:is(.selected,.incorrect,.correct) .option-letter {background:var(--panel);color:inherit;border-color:currentColor}
+  .quiz-actions:has(> .row:only-child) {display:none}
+  .quiz-actions #retryBtn {margin-left:auto}
+  .quiz-actions #lastBtn {border:0;background:none;color:var(--brand);padding:8px 0}
+  .previous-status.correct {color:var(--good)}
+  .previous-status.incorrect {color:var(--bad)}
+  .phone-fold {border-top:1px solid var(--line);padding:0}
+  .phone-fold+.phone-fold {margin-top:-16px}
+  .phone-fold summary {display:flex;align-items:center;gap:10px;min-height:54px;color:var(--muted);font-weight:500;list-style:none}
+  .phone-fold .phone-icon {width:19px;height:19px}
+  .phone-fold .phone-icon:last-child {margin-left:auto}
+  .phone-fold[open] summary .phone-icon:last-child {transform:rotate(180deg)}
+  .phone-fold[open] {padding-bottom:14px}
+  .phone-fold .histtable :is(tbody,tr) {display:grid}
+  .phone-fold .histtable {display:block;min-width:0}
+  .phone-fold .histtable thead,.phone-fold .histtable td:first-child {display:none}
+  .phone-fold .histtable tr {grid-template-columns:1fr auto;align-items:center;gap:5px;padding:12px 0;border-top:1px solid var(--line)}
+  .phone-fold .histtable td {background:transparent;border:none;padding:0;white-space:normal;overflow-wrap:anywhere}
+  .phone-fold .histtable td:nth-child(4) {grid-area:1/2}
+  .phone-fold .histtable td:nth-child(3)::before {content:"Answer  ";color:var(--muted)}
+  .phone-fold .histtable td:nth-child(5)::before {content:"Time  ";color:var(--muted)}
+  .phone-fold .histtable td:last-child::before {content:"Score  ";color:var(--muted)}
+  .question .answerbox {scroll-margin:80px 0 105px}
+  .quiz-dock {padding:11px max(var(--edge),calc((100vw - 650px)/2)) calc(11px + var(--safe));gap:10px}
+  .quiz-dock #prevBtn {background:var(--bg);border:1px solid var(--line)}
+  .quiz-dock #skipBtn {margin-left:auto;display:flex;align-items:center;justify-content:center;
+    gap:12px;width:min(40%,170px);height:48px;border-radius:30px;font-size:16px;font-weight:700}
+  .quiz-dock #skipBtn svg {width:19px}
+  @media(max-width:360px) {
+    .quiz-toolbar {gap:0;padding-inline:4px}
+    .session-title small {font-size:11px}
+    .phone-logo {display:none}
+    .bank-subject .row {gap:4px}
+    .bank-subject button.primary {padding-inline:10px}
+    .question-status h2 {font-size:18px}
+  }
+}

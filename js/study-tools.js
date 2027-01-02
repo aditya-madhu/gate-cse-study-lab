@@ -13,7 +13,7 @@ function applyLayout(){
  const mainToggle=$('sidebarToggle');mainToggle.textContent=layout.sidebar?'☰ Show sidebar':'☰ Hide sidebar';mainToggle.setAttribute('aria-expanded',String(!layout.sidebar));
  const quiz=document.querySelector('.quizgrid'),toggle=$('navigatorToggle');
  if(quiz)quiz.classList.toggle('navigator-hidden',layout.navigator);
- if(toggle){toggle.textContent=layout.navigator?'▤ Show navigator':'▤ Hide navigator';toggle.setAttribute('aria-expanded',String(!layout.navigator));toggle.onclick=()=>{layout.navigator=!layout.navigator;persistLayout();applyLayout();};}
+ if(toggle&&!window.GateMobile?.phone.matches){toggle.textContent=layout.navigator?'▤ Show navigator':'▤ Hide navigator';toggle.setAttribute('aria-expanded',String(!layout.navigator));toggle.onclick=()=>{layout.navigator=!layout.navigator;persistLayout();applyLayout();};}
 }
 $('sidebarToggle').onclick=()=>{layout.sidebar=!layout.sidebar;persistLayout();applyLayout();};
 function closeHelp(){helpQuestion=null;panel.hidden=true;document.body.classList.remove('question-help-open');panel.replaceChildren();}

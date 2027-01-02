@@ -11,6 +11,7 @@ function statTable(groups,withPlan=false){return `<div class="tablewrap"><table>
 const bankSubjects=[['COA','COA'],['OS','Operating System'],['DE','Digital Electronics'],['DBMS','DBMS'],['ALG','Algorithms'],['GO1','GO Test 1'],['GO2','GO Test 2']];
 const bankSubjectNames=bankSubjects.map(([code])=>bankCatalog[code][0]);
 function setView(v){
+ window.GateMobile?.dismiss();
  if(view!==v&&inQuiz())window.GateCloud?.leaveQuiz?.();
  if(v==='bankQuiz'&&(!state.bankSession||state.bankSession.done))v='bank';
  if(view!==v&&['library','bankLibrary'].includes(view)&&!['library','bankLibrary'].includes(v))window.GateAdvanced?.clearEditor();
