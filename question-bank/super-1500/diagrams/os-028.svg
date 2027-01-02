@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="144" viewBox="0 0 704 144">
+<title>SRTF trace in chronological order.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="352" y="30.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">SRTF trace</text>
+<rect x="30" y="52" width="46" height="48" rx="0" fill="#e6f3ff" stroke="#18354f"/>
+<text x="53" y="81.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">P1</text>
+<rect x="76" y="52" width="46" height="48" rx="0" fill="#dcf6ed" stroke="#18354f"/>
+<text x="99" y="81.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">P2</text>
+<rect x="122" y="52" width="92" height="48" rx="0" fill="#fdf0d9" stroke="#18354f"/>
+<text x="168" y="81.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">P3</text>
+<rect x="214" y="52" width="46" height="48" rx="0" fill="#dcf6ed" stroke="#18354f"/>
+<text x="237" y="81.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">P2</text>
+<rect x="260" y="52" width="46" height="48" rx="0" fill="#ebe6fc" stroke="#18354f"/>
+<text x="283" y="81.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">P4</text>
+<rect x="306" y="52" width="92" height="48" rx="0" fill="#dcf6ed" stroke="#18354f"/>
+<text x="352" y="81.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">P2</text>
+<rect x="398" y="52" width="276" height="48" rx="0" fill="#e6f3ff" stroke="#18354f"/>
+<text x="536" y="81.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">P1</text>
+<text x="30" y="125.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">0</text>
+<text x="76" y="125.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">1</text>
+<text x="122" y="125.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">2</text>
+<text x="214" y="125.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">4</text>
+<text x="260" y="125.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">5</text>
+<text x="306" y="125.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">6</text>
+<text x="398" y="125.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">8</text>
+<text x="674" y="125.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">14</text>
+</svg>

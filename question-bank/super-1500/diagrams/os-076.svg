@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="476" height="196" viewBox="0 0 476 196">
+<title>Virtual addresses   •   decimal. Read each row from left to right.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="238" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Virtual addresses   •   decimal</text>
+<rect x="16" y="70" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="52" y="94.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">1257</text>
+<text x="52" y="62.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">1</text>
+<rect x="90" y="70" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="126" y="94.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">12296</text>
+<text x="126" y="62.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">2</text>
+<rect x="164" y="70" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="200" y="94.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">8210</text>
+<text x="200" y="62.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">3</text>
+<rect x="238" y="70" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="274" y="94.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">161</text>
+<text x="274" y="62.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">4</text>
+<rect x="312" y="70" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="348" y="94.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">5486</text>
+<text x="348" y="62.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">5</text>
+<rect x="386" y="70" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="422" y="94.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">13288</text>
+<text x="422" y="62.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">6</text>
+<rect x="16" y="140" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="52" y="164.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">12167</text>
+<text x="52" y="132.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">7</text>
+<rect x="90" y="140" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="126" y="164.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">14367</text>
+<text x="126" y="132.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">8</text>
+<rect x="164" y="140" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="200" y="164.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">16378</text>
+<text x="200" y="132.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">9</text>
+<rect x="238" y="140" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="274" y="164.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">10221</text>
+<text x="274" y="132.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">10</text>
+<rect x="312" y="140" width="71" height="38" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="348" y="164.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">4393</text>
+<text x="348" y="132.42" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#075c92">11</text>
+</svg>

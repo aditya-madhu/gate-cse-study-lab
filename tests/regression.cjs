@@ -21,15 +21,17 @@ async function test(){
  await env.window.GateData.init();
  for(const name of ['storage','dashboard','quiz','history-settings','study-tools','advanced-study','calculator','mock-tests','accuracy-math','time-math','daily-activity','weak-topics','tasks','study-plan','accuracy-charts','accuracy','time-charts','time-insights'])load(name);
  env.renderBookmarks=env.window.renderBookmarks;
- const digital=JSON.parse(fs.readFileSync('question-bank/super-1500/DE.json'));
- const illustrated=digital.filter(q=>q.diagram);
- assert(illustrated.length>=65);
- for(const q of illustrated){
-  const path='question-bank/super-1500/'+q.diagram;
-  assert.match(fs.readFileSync(path,'utf8'),/<svg[ >]/,path);
-  assert(q.diagramAlt?.trim(),path);
-  const html=env.bankPrompt(q);
-  assert(html.includes('src="'+path+'"')&&html.includes('href="'+path+'"'),path);
+ for(const code of ['DE','OS']){
+  const rows=JSON.parse(fs.readFileSync('question-bank/super-1500/'+code+'.json'));
+  const illustrated=rows.filter(q=>q.diagram);
+  assert(illustrated.length>=65,code);
+  for(const q of illustrated){
+   const path='question-bank/super-1500/'+q.diagram;
+   assert.match(fs.readFileSync(path,'utf8'),/<svg[ >]/,path);
+   assert(q.diagramAlt?.trim(),path);
+   const html=env.bankPrompt(q);
+   assert(html.includes('src="'+path+'"')&&html.includes('href="'+path+'"'),path);
+  }
  }
  await vm.runInContext('('+checks.toString()+')()',env);
 }

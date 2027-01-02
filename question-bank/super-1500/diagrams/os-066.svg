@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="263" viewBox="0 0 520 263">
+<title>Three candidate representations, from most to least recent page.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="24" y="30.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="start" fill="#075c92">1. Doubly linked</text>
+<text x="24" y="56.1" font-family="Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start" fill="#18354f">Head and tail</text>
+<rect x="225" y="20" width="65" height="44" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="257" y="47.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">MRU</text>
+<text x="309" y="49.48" font-family="Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#075c92">⇄</text>
+<rect x="329" y="20" width="65" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="361" y="47.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">…</text>
+<text x="413" y="49.48" font-family="Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#075c92">⇄</text>
+<rect x="433" y="20" width="65" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="465" y="47.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">LRU</text>
+<text x="24" y="118.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="start" fill="#075c92">2. Array</text>
+<text x="24" y="144.1" font-family="Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start" fill="#18354f">TOP and fixed bottom</text>
+<rect x="225" y="108" width="65" height="44" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="257" y="135.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">MRU</text>
+<rect x="290" y="108" width="65" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="322" y="135.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">…</text>
+<rect x="355" y="108" width="65" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="387" y="135.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">LRU</text>
+<text x="24" y="206.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="start" fill="#075c92">3. Singly linked</text>
+<text x="24" y="232.1" font-family="Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start" fill="#18354f">Head only</text>
+<rect x="225" y="196" width="65" height="44" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="257" y="223.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">MRU</text>
+<text x="309" y="225.48" font-family="Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#075c92">→</text>
+<rect x="329" y="196" width="65" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="361" y="223.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">…</text>
+<text x="413" y="225.48" font-family="Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#075c92">→</text>
+<rect x="433" y="196" width="65" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="465" y="223.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">LRU</text>
+</svg>

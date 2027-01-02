@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="351" height="199" viewBox="0 0 351 199">
+<title>S = 2   •   count = 1. Each of four processes.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="175.5" y="30.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">S = 2   •   count = 1</text>
+<rect x="16" y="48" width="319" height="135" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<rect x="16" y="48" width="319" height="36" rx="5" fill="#18354f" stroke="#b8cfe0"/>
+<text x="175.5" y="71.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">Each of four processes</text>
+<text x="29" y="111.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">wait(S);</text>
+<text x="29" y="138.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">atomic increment(count);</text>
+<text x="29" y="165.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">signal(S);</text>
+</svg>

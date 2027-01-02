@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="253" viewBox="0 0 470 253">
+<title>Repeat with both flags initially false. P1, P2.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="235" y="30.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Repeat with both flags initially false</text>
+<rect x="16" y="48" width="215" height="189" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<rect x="16" y="48" width="215" height="36" rx="5" fill="#18354f" stroke="#b8cfe0"/>
+<text x="123.5" y="71.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">P1</text>
+<text x="29" y="111.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#075c92">while (lock2);</text>
+<text x="29" y="138.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">lock1 = true;</text>
+<text x="29" y="165.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">CS;</text>
+<text x="29" y="192.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">lock1 = false;</text>
+<text x="29" y="219.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">RS;</text>
+<rect x="239" y="48" width="215" height="189" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<rect x="239" y="48" width="215" height="36" rx="5" fill="#18354f" stroke="#b8cfe0"/>
+<text x="346.5" y="71.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">P2</text>
+<text x="252" y="111.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#075c92">while (lock1);</text>
+<text x="252" y="138.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">lock2 = true;</text>
+<text x="252" y="165.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">CS;</text>
+<text x="252" y="192.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">lock2 = false;</text>
+<text x="252" y="219.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">RS;</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="366" viewBox="0 0 510 366">
+<title>Process tree with memory requirements in KB. P2 has children P3, P4 and P5. P4 has P6 and P7. P5 has P8.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="198" y="20" width="114" height="54" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="255" y="42.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">P1</text>
+<text x="255" y="64.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">40 KB</text>
+<rect x="198" y="104" width="114" height="54" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="255" y="126.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">P2</text>
+<text x="255" y="148.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">20 KB</text>
+<rect x="26" y="198" width="114" height="54" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="83" y="220.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">P3</text>
+<text x="83" y="242.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">60 KB</text>
+<rect x="198" y="198" width="114" height="54" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="255" y="220.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">P4</text>
+<text x="255" y="242.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">50 KB</text>
+<rect x="370" y="198" width="114" height="54" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="427" y="220.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">P5</text>
+<text x="427" y="242.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">90 KB</text>
+<rect x="99" y="292" width="114" height="54" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="156" y="314.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">P6</text>
+<text x="156" y="336.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">20 KB</text>
+<rect x="246" y="292" width="114" height="54" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="303" y="314.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">P7</text>
+<text x="303" y="336.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">30 KB</text>
+<rect x="370" y="292" width="114" height="54" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="427" y="314.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">P8</text>
+<text x="427" y="336.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">10 KB</text>
+<path d="M255 74V103 M255 158V197 M83 197V178H427V197 M255 252V272 M156 291V272H303V291 M427 252V291" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 97l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78 191l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 191l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M422 191l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M151 285l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M298 285l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M422 285l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

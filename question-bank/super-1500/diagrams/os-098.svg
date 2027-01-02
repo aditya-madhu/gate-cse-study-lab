@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="682" height="248" viewBox="0 0 682 248">
+<title>Request cylinders in green. Head starts at 146 moving toward higher cylinders.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="341" y="30.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">Cylinder positions</text>
+<path d="M46 146H636 M46 139V153 M636 139V153" fill="none" stroke="#18354f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="46" y="176.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">0</text>
+<text x="636" y="176.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">299</text>
+<path d="M56 146L56 130V129" fill="none" stroke="#086453" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="53" y="143" width="6" height="6" rx="3" fill="#086453" stroke="#086453"/>
+<text x="56" y="121.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">5</text>
+<path d="M105 146L105 130V98" fill="none" stroke="#086453" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="102" y="143" width="6" height="6" rx="3" fill="#086453" stroke="#086453"/>
+<text x="105" y="90.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">30</text>
+<path d="M255 146L255 130V129" fill="none" stroke="#086453" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="252" y="143" width="6" height="6" rx="3" fill="#086453" stroke="#086453"/>
+<text x="255" y="121.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">106</text>
+<path d="M310 146L310 130V98" fill="none" stroke="#086453" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="307" y="143" width="6" height="6" rx="3" fill="#086453" stroke="#086453"/>
+<text x="310" y="90.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">134</text>
+<path d="M364 146L364 130V129" fill="none" stroke="#086453" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="361" y="143" width="6" height="6" rx="3" fill="#086453" stroke="#086453"/>
+<text x="364" y="121.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">161</text>
+<path d="M539 146L539 130V129" fill="none" stroke="#086453" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="536" y="143" width="6" height="6" rx="3" fill="#086453" stroke="#086453"/>
+<text x="539" y="121.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">250</text>
+<path d="M569 146L569 130V98" fill="none" stroke="#086453" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="566" y="143" width="6" height="6" rx="3" fill="#086453" stroke="#086453"/>
+<text x="569" y="90.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">265</text>
+<path d="M334 147V198h68l-8 -6m8 6l-8 6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="334" y="227.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#075c92">Head at 146</text>
+</svg>

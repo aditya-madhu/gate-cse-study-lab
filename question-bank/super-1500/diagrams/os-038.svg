@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="554" height="199" viewBox="0 0 554 199">
+<title>Repeat with lock initially false. P1, P2.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="277" y="30.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Repeat with lock initially false</text>
+<rect x="16" y="48" width="257" height="135" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<rect x="16" y="48" width="257" height="36" rx="5" fill="#18354f" stroke="#b8cfe0"/>
+<text x="144.5" y="71.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">P1</text>
+<text x="29" y="111.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#075c92">while (lock != true);</text>
+<text x="29" y="138.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">CS;</text>
+<text x="29" y="165.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">lock = false;</text>
+<rect x="281" y="48" width="257" height="135" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<rect x="281" y="48" width="257" height="36" rx="5" fill="#18354f" stroke="#b8cfe0"/>
+<text x="409.5" y="71.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">P2</text>
+<text x="294" y="111.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#075c92">while (lock != false);</text>
+<text x="294" y="138.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">CS;</text>
+<text x="294" y="165.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">lock = true;</text>
+</svg>

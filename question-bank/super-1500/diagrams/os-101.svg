@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="397" viewBox="0 0 480 397">
+<title>An index block points to each data block separately.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="242" y="30.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Single-level indexed allocation</text>
+<rect x="24" y="56" width="170" height="293" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="109" y="376.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">Index block</text>
+<rect x="36" y="66" width="146" height="34" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="109" y="88.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Pointer 1</text>
+<path d="M182 83H282l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="284" y="66" width="162" height="34" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="365" y="88.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Data block 1</text>
+<rect x="36" y="105" width="146" height="34" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="109" y="127.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Pointer 2</text>
+<path d="M182 122H282l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="284" y="105" width="162" height="34" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="365" y="127.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Data block 2</text>
+<rect x="36" y="144" width="146" height="34" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="109" y="166.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Pointer 3</text>
+<path d="M182 161H282l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="284" y="144" width="162" height="34" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="365" y="166.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Data block 3</text>
+<rect x="36" y="183" width="146" height="34" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="109" y="205.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Pointer 4</text>
+<path d="M182 200H282l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="284" y="183" width="162" height="34" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="365" y="205.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Data block 4</text>
+<rect x="36" y="222" width="146" height="34" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="109" y="244.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Pointer 5</text>
+<path d="M182 239H282l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="284" y="222" width="162" height="34" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="365" y="244.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Data block 5</text>
+<rect x="36" y="261" width="146" height="34" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="109" y="283.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Pointer 6</text>
+<path d="M182 278H282l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="284" y="261" width="162" height="34" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="365" y="283.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Data block 6</text>
+<rect x="36" y="300" width="146" height="34" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="109" y="322.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Pointer 7</text>
+<path d="M182 317H282l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="284" y="300" width="162" height="34" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="365" y="322.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Data block 7</text>
+<text x="349" y="376.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">16 free index slots</text>
+</svg>

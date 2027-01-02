@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="226" viewBox="0 0 354 226">
+<title>Same code in all four processes. P1, P2, P3, P4.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="177" y="30.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Same code in all four processes</text>
+<rect x="16" y="48" width="322" height="162" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<rect x="16" y="48" width="322" height="36" rx="5" fill="#18354f" stroke="#b8cfe0"/>
+<text x="177" y="71.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="white">P1, P2, P3, P4</text>
+<text x="29" y="111.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#075c92">while (lock) {</text>
+<text x="29" y="138.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">  run critical section;</text>
+<text x="29" y="165.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">}</text>
+<text x="29" y="192.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="start" fill="#18354f">lock = true;</text>
+</svg>

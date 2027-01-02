@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="248" viewBox="0 0 470 248">
+<title>Both P1 entries in the queue refer to one process control block.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="235" y="31.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Ready queue   •   quantum = 2</text>
+<rect x="24" y="55" width="78" height="40" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="63" y="81.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">P1</text>
+<path d="M102 75h36l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="138" y="55" width="78" height="40" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="177" y="81.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">P2</text>
+<path d="M216 75h36l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="252" y="55" width="78" height="40" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="291" y="81.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">P1</text>
+<path d="M330 75h36l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="366" y="55" width="78" height="40" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="405" y="81.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">P3</text>
+<path d="M63 95V167 M177 95V167 M291 95V130H185Q177 116 169 130H86V167 M405 95V167" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 161l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M81 161l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M172 161l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 161l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="12" y="169" width="102" height="62" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="63" y="192.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">PCB 1</text>
+<text x="63" y="218.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">6 units</text>
+<rect x="126" y="169" width="102" height="62" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="177" y="192.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">PCB 2</text>
+<text x="177" y="218.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">4 units</text>
+<rect x="354" y="169" width="102" height="62" rx="5" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="405" y="192.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">PCB 3</text>
+<text x="405" y="218.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">5 units</text>
+</svg>

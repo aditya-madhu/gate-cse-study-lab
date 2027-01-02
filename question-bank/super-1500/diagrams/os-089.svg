@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="238" viewBox="0 0 540 238">
+<title>Schematic fields of Physical address   •   44 bits, Page table entry.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="270" y="31.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Physical address   •   44 bits</text>
+<rect x="18" y="48" width="310.655" height="42" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="173.328" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Frame number</text>
+<rect x="328.655" y="48" width="193.345" height="42" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="425.328" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Offset</text>
+<text x="270" y="133.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Page table entry</text>
+<rect x="18" y="150" width="206.51" height="42" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="121.255" y="176.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Frame number</text>
+<rect x="224.51" y="150" width="297.49" height="42" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="373.255" y="176.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Protection (2 bits)</text>
+<text x="270" y="220.76" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#075c92">Field widths are schematic</text>
+</svg>

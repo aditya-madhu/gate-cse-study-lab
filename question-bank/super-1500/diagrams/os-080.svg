@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="154" viewBox="0 0 468 154">
+<title>10 distinct pages scanned in order 5 times.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="234" y="30.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">5 initially empty frames</text>
+<rect x="25" y="54" width="80" height="42" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="65" y="80.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">P1</text>
+<path d="M105 75h31l-6 -5m6 5l-6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="136" y="54" width="80" height="42" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="176" y="80.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">P2</text>
+<path d="M216 75h31l-6 -5m6 5l-6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="247" y="54" width="80" height="42" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="287" y="80.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">…</text>
+<path d="M327 75h31l-6 -5m6 5l-6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="358" y="54" width="80" height="42" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="398" y="80.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">P10</text>
+<path d="M398 96V125H65V96" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M393 113l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="144" y="107" width="184" height="36" rx="5" fill="white" stroke="white"/>
+<text x="236" y="130.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">5 scans in total</text>
+</svg>

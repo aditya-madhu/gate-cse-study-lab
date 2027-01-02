@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="392" viewBox="0 0 616 392">
+<title>Deadlock detection loop. Scan unfinished processes, release allocations, and repeat until none qualifies.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="48" y="16" width="385" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="240" y="43.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Work ← Available</text>
+<rect x="48" y="81" width="385" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="240" y="108.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Mark processes holding nothing as finished</text>
+<rect x="48" y="146" width="385" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="240" y="173.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Find unfinished i with Request[i] ≤ Work</text>
+<rect x="48" y="265" width="385" height="44" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="240" y="292.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Work ← Work + Allocation[i]</text>
+<rect x="48" y="330" width="385" height="44" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="240" y="357.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Mark i as finished</text>
+<path d="M240 60V80" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M235 74l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M240 125V145" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M235 139l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M240 190V264" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M235 258l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M240 309V329" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M235 323l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="268" y="226.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#086453">Found</text>
+<path d="M48 352H18V168H48l-7 -5m7 5l-7 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M433 168H545V214" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M540 208l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="507" y="155.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">None found</text>
+<rect x="495" y="215" width="100" height="44" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="545" y="242.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Stop</text>
+</svg>

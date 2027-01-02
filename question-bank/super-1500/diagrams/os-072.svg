@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="136" viewBox="0 0 540 136">
+<title>Schematic fields of Virtual space   •   256 MB.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="270" y="31.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Virtual space   •   256 MB</text>
+<rect x="18" y="48" width="189.176" height="42" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="112.588" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Outer index</text>
+<rect x="207.176" y="48" width="189.176" height="42" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="301.765" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Inner index</text>
+<rect x="396.353" y="48" width="125.647" height="42" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="459.176" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Offset</text>
+<text x="270" y="118.76" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#075c92">Field widths are schematic</text>
+</svg>

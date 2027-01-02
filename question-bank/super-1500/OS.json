@@ -23,6 +23,8 @@
  },
  {
   "n": 3,
+  "diagram": "diagrams/os-003.svg",
+  "diagramAlt": "Both P1 entries in the queue refer to one process control block.",
   "page": 2,
   "text": "P1, P2 and P3 require 6, 4 and 5 CPU units. The ready queue initially contains\nreferences to P1, P2, P1 and P3 in that order. Trace round robin with a quantum of 2.\nBoth P1 references point to the same process.",
   "solution": "1. Use a single remaining-time counter for P1. At each turn subtract at most 2 and requeue a\nreference only if work remains.\n\n2. The first four slices are P1 0–2, P2 2–4, P1 4–6 and P3 6–8. Remaining times are 2, 2 and 3.\n\n3. P1 completes at 10 and P2 at 12. Skip any now-obsolete P1 reference. P3 runs 12–14 and\n14–15.",
@@ -142,6 +144,8 @@
  },
  {
   "n": 13,
+  "diagram": "diagrams/os-013.svg",
+  "diagramAlt": "CPU bursts in the given order.",
   "page": 4,
   "text": "Four tasks T1–T4 release one instance each at time 0 and every 25 ms thereafter. CPU\ntimes are 7, 5, 8 and 3 ms respectively. No I/O is required. Find the throughput in\ninstances per second with non-preemptive SJF.",
   "solution": "1. Sort each batch by burst length. T4 runs 0–3, T2 3–8, T1 8–15 and T3 15–23 ms.\n\n2. All four finish before the next release. The CPU waits 2 ms, so each complete cycle lasts 25\nms, not 23.\n\n3. There are 1,000/25 = 40 batches per second, each with four instances.",
@@ -154,6 +158,8 @@
  },
  {
   "n": 14,
+  "diagram": "diagrams/os-014.svg",
+  "diagramAlt": "Process table showing Arrival, CPU burst.",
   "page": 4,
   "text": "Calculate average waiting time and turnaround time using FCFS.\nProcess       P1   P2   P3   P6   P7\nArrival        5    2    8    0    3\nCPU burst      6    3    4    1    2",
   "solution": "1. Sort by arrival. P6 runs 0–1, the CPU is idle 1–2, then P2 runs 2–5, P7 5–7, P1 7–13 and P3\n13–17.\n\n2. In table order, completion times are 13, 5, 17, 1, 7. Turnaround equals completion minus\narrival, giving 8, 3, 9, 1, 4.\n\n3. Subtract each burst from turnaround to get waits 2, 0, 5, 0, 2. Divide each total by five.",
@@ -165,6 +171,8 @@
  },
  {
   "n": 15,
+  "diagram": "diagrams/os-015.svg",
+  "diagramAlt": "Process table showing Arrival, CPU burst.",
   "page": 4,
   "text": "Find average waiting and turnaround times using non-preemptive SJF. Break equal\nbursts by earlier arrival.\nProcess       P1   P2   P3   P4   P5   P6   P7\nArrival        5    3    1    2    4    0    1\nCPU burst      6    3    4    2    1    5    2",
   "solution": "1. Only P6 is ready at 0. It runs until 5. Choose the shortest available burst at each\ncompletion. P7 precedes P4 because it arrived earlier.\n\n2. The remaining timeline is P5 5–6, P7 6–8, P4 8–10, P2 10–13, P3 13–17, P1 17–23.\n\n3. Subtract arrivals from completion times in table order. Turnarounds are 18, 10, 16, 8, 2, 5,\n7. Subtract bursts to get waits 12, 7, 12, 6, 1, 0, 5.",
@@ -176,6 +184,8 @@
  },
  {
   "n": 16,
+  "diagram": "diagrams/os-016.svg",
+  "diagramAlt": "CPU bursts in the given order.",
   "page": 5,
   "text": "P1–P4 arrive at time 0 with bursts 4, 3, 1 and 5. Throughput is completed processes\ndivided by scheduling duration. Find throughput under FCFS and SJF.",
   "solution": "1. FCFS orders P1, P2, P3, P4. Completion times are 4, 7, 8 and 13.\n\n2. SJF orders P3, P2, P1, P4. Completion times are 1, 4, 8 and 13. Neither schedule has idle\ntime or switching overhead.\n\n3. Each completes four jobs in 13 units.",
@@ -187,6 +197,8 @@
  },
  {
   "n": 17,
+  "diagram": "diagrams/os-017.svg",
+  "diagramAlt": "CPU bursts in the given order.",
   "page": 5,
   "text": "Four processes A, B, C and D arrive at time 0 in that order. Their CPU bursts are 5, 4, 8\nand 7 ns. Find the average waiting time under FCFS.",
   "solution": "1. A starts immediately. B waits for A, or 5 ns. C waits for A and B, or 5 + 4 = 9 ns.\n\n2. D waits for the first three bursts, or 5 + 4 + 8 = 17 ns. The sum is 0 + 5 + 9 + 17 = 31 ns.",
@@ -199,6 +211,8 @@
  },
  {
   "n": 18,
+  "diagram": "diagrams/os-018.svg",
+  "diagramAlt": "Process table showing Arrival, CPU burst.",
   "page": 5,
   "text": "How much average waiting time is saved by SRTF compared with non-preemptive SJF?\nProcess       P1   P2   P3   P4   P5   P6   P7\nArrival        6    2    0    5    3    1    4\nCPU burst      1    4    9    6    2    8    7",
   "solution": "1. SJF finishes P3 first. The order is P3, P1, P5, P2, P4, P7, P6 with end times 9, 10, 12, 16, 22,\n29, 37.\n\n2. For each job use wait = finish − arrival − burst. In table order SJF waits are 3, 10, 0, 11, 7,\n28, 18. Total = 77.\n\n3. With SRTF, retain the older job on ties. Run P3 0–2, P2 2–3, P5 3–5, P2 5–6, P1 6–7, P2 7–9,\nP4 9–15, P3 15–22, P7 22–29 and P6 29–37.\n\n4. SRTF waits are 0, 3, 13, 4, 0, 28, 18. Total = 66. Divide the difference by seven.",
@@ -210,6 +224,8 @@
  },
  {
   "n": 19,
+  "diagram": "diagrams/os-019.svg",
+  "diagramAlt": "CPU bursts in the given order.",
   "page": 5,
   "text": "P1, P2 and P3 enter the ready queue together in that order. Bursts are 10, 5 and 7 ms.\nWhat is the average turnaround time under round robin with a 2 ms quantum?",
   "solution": "1. Two full rounds take 12 ms and leave 6, 1 and 3 ms. P1 runs 12–14 and P2 finishes at 15.\n\n2. P3 runs 15–17, P1 runs 17–19, P3 finishes at 20 and P1 finishes at 22.\n\n3. All arrivals are zero, so the three turnarounds are 22, 15 and 20 ms.",
@@ -222,6 +238,8 @@
  },
  {
   "n": 20,
+  "diagram": "diagrams/os-020.svg",
+  "diagramAlt": "Process table showing Arrival, CPU burst.",
   "page": 5,
   "text": "Trace FCFS, non-preemptive SJF, SRTF and round robin with quantum 2. Compare\naverage waiting and turnaround times. Use arrival order on ties and enqueue arrivals\nbefore a simultaneous quantum expiry.\nProcess       P1   P2   P3   P4   P5\nArrival        0    4    2    1    9\nCPU burst      8    1    3    6    1",
   "solution": "1. Write each process number followed by its end time in parentheses. FCFS gives 1(8), 4(14),\n3(17), 2(18), 5(19). SJF gives 1(8), 2(9), 5(10), 3(13), 4(19).\n\n2. SRTF gives 1(1), 4(2), 3(5), 2(6), 4(9), 5(10), 4(12), 1(19). At time 4, P3 and P2 both need\none unit, so P3 continues.\n\n3. RR gives 1(2), 4(4), 3(6), 1(8), 2(9), 4(11), 3(12), 1(14), 5(15), 4(17), 1(19). Use each\nprocess’s last end time for completion.\n\n4. Subtract total arrivals 16 from each completion sum to get total turnarounds 60, 43, 36,\n56. Subtract total CPU time 19 to get total waits 41, 24, 17, 37. Divide by five.",
@@ -244,6 +262,8 @@
  },
  {
   "n": 22,
+  "diagram": "diagrams/os-022.svg",
+  "diagramAlt": "Round robin   •   q = s in chronological order.",
   "page": 6,
   "text": "A round-robin CPU has context-switch overhead s and quantum q. If q = s, what is the\nefficiency?\nA. 50%    B. Zero    C. 100%    D. None",
   "solution": "1. Assume every slice is full and followed by a switch. Useful CPU time is q and elapsed time\nis q + s.\n\n2. Efficiency = q/(q + s). Substitute s = q to get q/(2q).",
@@ -255,6 +275,8 @@
  },
  {
   "n": 23,
+  "diagram": "diagrams/os-023.svg",
+  "diagramAlt": "Arrival times and CPU bursts separated by I/O.",
   "page": 6,
   "text": "Each process runs on the CPU, performs I/O and runs on the CPU once more. I/O can\noverlap freely. Find mean ready-queue waiting time with non-preemptive SJF.\nProcess       Arrival   CPU 1   I/O   CPU 2\nP1                0       5      2      6\nP2                0       8      4      4\nP3                0       4      2      2\nP4                0       3      3      1",
   "solution": "1. Choose the shortest ready CPU burst. Run P4 0–3 and P3 3–7. P4 returns at 6, so its last\nburst runs 7–8.\n\n2. P3 is still doing I/O at 8. Run P1 8–13, P3 13–15, P1 15–21 and P2 21–29. Idle until 33 and\nfinish P2 at 37.\n\n3. For each process subtract both CPU bursts and I/O from turnaround. Waits are 21−13 = 8,\n37−16 = 21, 15−8 = 7 and 8−7 = 1.",
@@ -266,6 +288,8 @@
  },
  {
   "n": 24,
+  "diagram": "diagrams/os-024.svg",
+  "diagramAlt": "Arrival times and CPU bursts separated by I/O.",
   "page": 7,
   "text": "Each process executes two CPU bursts separated by I/O. I/O operations can overlap.\nFind mean ready-queue waiting time under preemptive SRTF.\nProcess       Arrival   CPU 1   I/O   CPU 2\nP1                0       6      7      6\nP2                1       4      4      1\nP3                2       1      2      2",
   "solution": "1. Schedule the shortest remaining current burst. P1 runs 0–1, P2 1–2, P3 2–3 and P2 3–6. P3\nreturns at 5 but P2 needs only one more unit.\n\n2. P3 finishes 6–8. P1 runs 8–10, P2 returns and finishes 10–11, then P1 completes its first\nburst at 14. After I/O it runs 21–27.\n\n3. Turnarounds are 27, 10 and 6. Subtract CPU and I/O totals 19, 9 and 5 to get waits 8, 1 and\n1.",
@@ -288,6 +312,8 @@
  },
  {
   "n": 26,
+  "diagram": "diagrams/os-026.svg",
+  "diagramAlt": "Process table showing Arrival, CPU burst, Priority.",
   "page": 7,
   "text": "Use preemptive dynamic priority scheduling. Higher numbers win. Each full time unit\nspent waiting raises priority by one. Smaller process ID wins ties. Find average waiting\ntime.\nProcess       A   B   C   D\nArrival       0   0   2   4\nBurst         3   4   2   3\nPriority      4   3   5   8",
   "solution": "1. A wins at 0 and the tie at 1. At 2, B has aged to 5 and ties the new C, so B wins. At 3, C has\nreached 6 and wins.\n\n2. D arrives at 4 with priority 8 and runs until 6. A then wins the tie at priority 8. The rest is B\n7–8, C 8–9, D 9–10 and B 10–12.\n\n3. Completion times are 7, 12, 9, 10. Subtract arrivals and bursts to obtain 4, 8, 5, 3.",
@@ -299,6 +325,8 @@
  },
  {
   "n": 27,
+  "diagram": "diagrams/os-027.svg",
+  "diagramAlt": "Process table showing Arrival, CPU burst.",
   "page": 7,
   "text": "Four processes run under preemptive SRTF. How many times must the scheduler\ndecide which process runs next?\nProcess       A   B   C   D\nArrival       0   1   2   3\nBurst         6   4   3   1",
   "solution": "1. Reconsider on every arrival, including time 0. A starts at 0, B preempts at 1, and C ties B at\n2. Keep B by FCFS. D starts at 3.\n\n2. D finishes at 4. Run B to 6, C to 9 and A to 14. Completions at 4, 6 and 9 each require a\nnew selection.\n\n3. The decision at 2 counts even though the running process stays the same. There is no next\nprocess at 14.",
@@ -310,6 +338,8 @@
  },
  {
   "n": 28,
+  "diagram": "diagrams/os-028.svg",
+  "diagramAlt": "SRTF trace in chronological order.",
   "page": 8,
   "text": "P1–P4 arrive at 0, 1, 2 and 5. Given the SRTF trace below, recover their CPU bursts in\nprocess order.\nTime       0–1   1–2   2–4   4–5   5–6   6–8   8–14\nProcess     P1    P2    P3    P2    P4    P2     P1\nA. 7, 4, 1, 1    B. 6, 5, 1, 1    C. 7, 4, 2, 1    D. 6, 5, 1, 2",
   "solution": "1. Add the durations of all slices belonging to each process. P1 uses (1−0) + (14−8) = 7.\n\n2. P2 uses (2−1) + (5−4) + (8−6) = 4. P3 uses 4−2 = 2 and P4 uses 6−5 = 1.\n\n3. The bursts sum to 14, equal to the complete busy interval.",
@@ -321,6 +351,8 @@
  },
  {
   "n": 29,
+  "diagram": "diagrams/os-029.svg",
+  "diagramAlt": "Process table showing Arrival, CPU burst.",
   "page": 8,
   "text": "Two CPUs can run five independent jobs without I/O. Preemption and migration are\nallowed, but a job cannot run on two CPUs simultaneously. Find the earliest time by\nwhich all jobs can finish.\nProcess       P1   P2   P3   P4   P5\nArrival        0    0    1    4    9\nBurst          5    4   11    3    1",
   "solution": "1. There are 24 units of work, so two CPUs need at least 12 units. P3 alone cannot finish\nbefore 1 + 11 = 12.\n\n2. On CPU 1 run P1 0–1 and P3 1–12. On CPU 2 run P2 0–4, P1 4–8, P4 8–11 and P5 11–12.\n\n3. P1 gets its full five units in nonoverlapping slices. All releases are respected, so the lower\nbound is attainable.",
@@ -332,6 +364,8 @@
  },
  {
   "n": 30,
+  "diagram": "diagrams/os-030.svg",
+  "diagramAlt": "SRTF inputs with unknown arrival time t.",
   "page": 8,
   "text": "Three tasks P1, P2 and P3 have bursts 15, 12 and 5 and arrive at 0, t and 8. SRTF uses\nFCFS for equal remaining times. For which t are there three context switches? Ignore\nthe initial and final switches.\nA. 0 < t < 3    B. t = 0    C. t ≥ 3    D. 3 ≤ t < 8",
   "solution": "1. At t = 0, P2 starts and has only four units left at 8. The order P2 → P3 → P1 gives two\nswitches.\n\n2. If 0 < t < 3, P2 interrupts P1. At 8, P2 has 4 + t left. For t ≤ 1 it finishes before P3 runs,\nincluding the tie at t = 1. The order P1 → P2 → P3 → P1 gives three switches.\n\n3. For 1 < t < 3, P3 interrupts P2, which resumes before P1. This gives four switches. At t = 3,\nFCFS keeps P1 running because P1 and P2 both need 12.\n\n4. For 3 ≤ t ≤ 20 the order is P1 → P3 → P1 → P2. For t > 20 there is an idle gap before P2.\nCounting consecutive jobs and ignoring idle time still gives three changes, whereas\ntreating idle as a separate task gives four.",
@@ -343,6 +377,8 @@
  },
  {
   "n": 31,
+  "diagram": "diagrams/os-031.svg",
+  "diagramAlt": "Two independent lists of schedulers and activities to match.",
   "page": 8,
   "text": "Match the scheduler types to their activities.\n(i) Long-term    (ii) Medium-term    (iii) Short-term\nP. Runs very frequently and must minimize CPU overhead.\nQ. Controls admission and degree of multiprogramming.    R. Handles swapping.\nA. R, P, Q    B. Q, R, P    C. P, R, Q    D. R, Q, P",
   "solution": "1. The long-term scheduler admits jobs and controls how many enter memory, so (i) maps to\nQ.\n\n2. The medium-term scheduler swaps jobs out and back in, giving (ii) → R. The short-term\nscheduler selects a runnable job frequently, giving (iii) → P.",
@@ -354,6 +390,8 @@
  },
  {
   "n": 32,
+  "diagram": "diagrams/os-032.svg",
+  "diagramAlt": "SRTF inputs with unknown arrival time t.",
   "page": 9,
   "text": "Three CPU-bound tasks with bursts 15, 12 and 5 arrive at 0, t and 8. SRTF uses FCFS\nfor ties. What value of t gives four context switches, excluding initial dispatch and final\nexit?",
   "solution": "1. P2 must interrupt P1. At t, P1 has 15 − t left, so require 0 < t and 12 < 15 − t. Hence t < 3.\n\n2. At 8, P2 has 12 − (8 − t) = 4 + t left. P3 preempts only if 5 < 4 + t, so t > 1.\n\n3. For t = 2, the timeline is P1 0–2, P2 2–8, P3 8–13, P2 13–19 and P1 19–32. Five runs give\nfour switches.",
@@ -365,6 +403,8 @@
  },
  {
   "n": 33,
+  "diagram": "diagrams/os-033.svg",
+  "diagramAlt": "SRTF inputs with unknown arrival time t.",
   "page": 9,
   "text": "With bursts 15, 12 and 5, arrivals 0, t and 8, and SRTF with FCFS tie-breaking, what\nvalue of t gives two context switches? Ignore the initial and final switches.",
   "solution": "1. At t = 0 both P1 and P2 are available. P2 starts because it has the shorter burst. At time 8\nit has four units remaining, less than P3’s five.\n\n2. P2 finishes at 12, P3 at 17 and P1 at 32. The two changes are P2 → P3 and P3 → P1.\n\n3. For positive t up to 20, the analysis in Q030 gives at least three changes. If t > 20 the\nsequence is P1 → P3 → P1 → idle → P2. Counting only direct process-to-process switches\ngives two in that special convention.",
@@ -387,6 +427,8 @@
  },
  {
   "n": 35,
+  "diagram": "diagrams/os-035.svg",
+  "diagramAlt": "Concurrent updates to X by process.",
   "page": 9,
   "text": "Initially X = 10. Three concurrent processes each execute one update, P1 adds 2, P2\nadds 4 and P3 subtracts 3. How many distinct final values are possible if reads and\nwrites can interleave?",
   "solution": "1. Each write depends on the value that process read. A delayed write can overwrite\nintervening changes, so the final value includes a nonempty subset of the three updates.\n\n2. One surviving update gives 12, 14 or 7. Two give 10 + 2 + 4 = 16, 10 + 2 − 3 = 9 or 10 +\n4 − 3 = 11.\n\n3. All three give 13. Every subset can occur by delaying a selected write until the omitted\nupdates have been overwritten. The seven results are distinct.",
@@ -398,6 +440,8 @@
  },
  {
   "n": 36,
+  "diagram": "diagrams/os-036.svg",
+  "diagramAlt": "Concurrent updates to X by process.",
   "page": 9,
   "text": "Repeat the preceding updates to X = 10 with mutually exclusive access to X. What is\nthe final value?",
   "solution": "1. The critical section now covers reading, computing and writing. No process can write a\nstale value over another update.\n\n2. All three changes survive. Their net effect is 2 + 4 − 3 = 3, independent of their serial\norder.",
@@ -410,6 +454,8 @@
  },
  {
   "n": 37,
+  "diagram": "diagrams/os-037.svg",
+  "diagramAlt": "Concurrent updates to B by process.",
   "page": 9,
   "text": "Five time-shared processes update B, initially 23, by +10, −8, +3, +6 and −5\nrespectively. Let M and N be the minimum and maximum possible final values. Find M\n− N.",
   "solution": "1. For the minimum, apply −8 to reach 15. Let the −5 process read 15, delay its write while\nthe positive updates run, then store 10.\n\n2. For the maximum, apply +10 and +3 to reach 36. Let the +6 process read 36, run the\nnegative updates, then store 42.\n\n3. A surviving chain can use each update at most once. Using only negatives or only positives\ntherefore gives the two extremes.",
@@ -421,6 +467,8 @@
  },
  {
   "n": 38,
+  "diagram": "diagrams/os-038.svg",
+  "diagramAlt": "Repeat with lock initially false. P1, P2.",
   "page": 10,
   "text": "A shared Boolean lock starts false. Each process repeats the following steps. Which\nstatements hold? CS means critical section.\nP1: while(lock != true);   CS; lock = false;\nP2: while(lock != false);  CS; lock = true;\nA. Mutual exclusion B. Progress C. Bounded overtaking D. Indefinite waiting is possible",
   "solution": "1. P2 can enter first. The flag changes only after leaving the CS, so the other process cannot\nenter concurrently.\n\n2. After P2 exits, only P1 may enter. Strict alternation allows the other process to overtake a\nwaiting process at most once.\n\n3. If the designated process stops requesting entry, its partner can wait forever even with a\nfree CS. Thus progress fails despite bounded overtaking.",
@@ -432,6 +480,8 @@
  },
  {
   "n": 39,
+  "diagram": "diagrams/os-039.svg",
+  "diagramAlt": "Repeat with both flags initially false. P1, P2.",
   "page": 10,
   "text": "Two flags begin false. Assess mutual exclusion, progress, bounded waiting, deadlock\nand starvation for the following repeated code. RS denotes the remainder section.\nP1: while(lock2); lock1=true; CS; lock1=false; RS;\nP2: while(lock1); lock2=true; CS; lock2=false; RS;",
   "solution": "1. Both processes can test the other flag before either sets its own. Both then enter, violating\nmutual exclusion.\n\n2. A waiting process has not yet set its own flag. Thus the two cannot both be waiting on each\nother with both flags set. A contender can make progress.\n\n3. One process can repeatedly clear and reset its flag before the other observes it clear. The\nother can starve, so there is no bound on overtaking.",
@@ -443,6 +493,8 @@
  },
  {
   "n": 40,
+  "diagram": "diagrams/os-040.svg",
+  "diagramAlt": "Same code in all four processes. P1, P2, P3, P4.",
   "page": 10,
   "text": "Four processes execute the same code with a shared Boolean lock. Which statements\nare true?\nwhile (lock) { run critical section; }\nlock = true;\nA. At most one process can execute the critical section.\nB. All can enter together and then terminate if lock starts false.\nC. All can enter together and then terminate if lock starts true.\nD. None can ever enter if lock starts false.",
   "solution": "1. With true initially, multiple processes can execute the loop body. No statement resets the\nlock, so they cannot exit normally. This rules out A and C.\n\n2. With false initially, the first process skips the loop and sets lock true. It did not enter the\nCS, ruling out B.\n\n3. Later processes can observe true and enter, ruling out D.",
@@ -454,6 +506,8 @@
  },
  {
   "n": 41,
+  "diagram": "diagrams/os-041.svg",
+  "diagramAlt": "Each process repeats. P1 and P2.",
   "page": 10,
   "text": "Two processes repeat the code below. The initial value of lock may be true or false.\nWhich statement is correct?\nlock = false; while (lock) { lock = true; } CS; lock = false;\nA. Mutual exclusion fails.    B. Progress holds only if initially false.\nC. Progress holds only if initially true.    D. Initial true can cause starvation.",
   "solution": "1. Each process writes false before its first test. The initial value is therefore overwritten\nbefore it can control entry.\n\n2. Both can write false, skip the loop and enter their critical sections concurrently. There is no\nsuccessful acquisition step.",
@@ -465,6 +519,8 @@
  },
  {
   "n": 42,
+  "diagram": "diagrams/os-042.svg",
+  "diagramAlt": "Repeat with both flags initially true. P1, P2.",
   "page": 11,
   "text": "Both flags start true. P1 and P2 repeat the code below. Which statements apply? The\nassignment immediately following each while is its loop body.\nP1: while (lock1 OR lock2) lock1=false; CS; lock1=true;\nP2: while (lock1 OR lock2) lock2=false; CS; lock2=true;\nA. Mutual exclusion fails. B. Progress holds. C. Deadlock is possible. D. Either may\nstarve.",
   "solution": "1. If both clear their flags, both can see false OR false and enter. A holds.\n\n2. If only P1 wants to enter, it clears lock1 but lock2 remains true. It can wait for a\nnonparticipant, so progress fails.\n\n3. When both participate, each can clear its flag. There is no permanent circular wait in that\nloop. However one may miss every interval in which both flags are false.",
@@ -520,6 +576,8 @@
  },
  {
   "n": 47,
+  "diagram": "diagrams/os-047.svg",
+  "diagramAlt": "S = 2   •   count = 1. Each of four processes.",
   "page": 12,
   "text": "A semaphore S starts at 2 and count starts at 1. Four processes each execute wait(S),\nan atomic count increment and signal(S). Which statements are false after all finish?\nA. Minimum is 2.    B. Maximum is 5.    C. A result of 3 is possible.    D. Minimum is 5.",
   "solution": "1. S allows two processes inside at once, but count++ is explicitly atomic. No increment can\nbe lost.\n\n2. Four completed increments add exactly four to the initial value 1. Both the minimum and\nmaximum are 5.",
@@ -531,6 +589,8 @@
  },
  {
   "n": 48,
+  "diagram": "diagrams/os-048.svg",
+  "diagramAlt": "Concurrent updates to x by process.",
   "page": 12,
   "text": "A shared x starts at 3. Processes W and X each add 3, while Y and Z each subtract 4.\nEvery process performs P(S) before reading and V(S) after writing. S starts at one. Find\nthe maximum final value.",
   "solution": "1. One permit allows just one read-modify-write operation at a time. Each process therefore\nreads the latest completed value.\n\n2. Add both increases and both decreases. The total change is 2 × 3 − 2 × 4 = −2 regardless\nof order.",
@@ -542,6 +602,8 @@
  },
  {
   "n": 49,
+  "diagram": "diagrams/os-049.svg",
+  "diagramAlt": "Repeat forever   •   fill the slots. P0, P1.",
   "page": 12,
   "text": "Two processes loop forever. P0 prints 0 and P1 prints 1. Insert binary semaphore\noperations before and after each print to force 101010… . What is the minimum\nnumber of semaphores?",
   "solution": "1. Give P1 the first turn by initializing S1 = 1 and S0 = 0. P1 waits on S1, prints 1, then\nsignals S0.\n\n2. P0 waits on S0, prints 0 and signals S1. After every pair the original state returns.\n\n3. A single ordinary shared permit cannot specify which process must take it next. The\nreleasing process could reacquire it.",
@@ -553,6 +615,8 @@
  },
  {
   "n": 50,
+  "diagram": "diagrams/os-050.svg",
+  "diagramAlt": "Repeat forever   •   fill the slots. P0, P1, P2.",
   "page": 12,
   "text": "P0, P1 and P2 repeatedly print 0, 1 and 2 respectively. Use only binary semaphore\noperations before and after each print to generate the pattern ((0 + 1) 2)⁺, where +\ninside the parentheses means a choice. Find the minimum number.",
   "solution": "1. Each pair begins with either 0 or 1 and must end in 2. Initialize choice = 1 and two = 0.\n\n2. P0 and P1 both wait on choice, print their digit and signal two. The single permit allows\nexactly one to print.\n\n3. P2 waits on two, prints 2 and signals choice. The two stages need distinct permissions,\nsince a common reusable permit would allow consecutive choices.",
@@ -586,6 +650,8 @@
  },
  {
   "n": 53,
+  "diagram": "diagrams/os-053.svg",
+  "diagramAlt": "Allocation and maximum claim matrices with resource totals.",
   "page": 13,
   "text": "Total resources (A, B, C, D) are (3, 14, 11, 12). Which statements are true under the\nbanker’s safety test?\nProcess     Allocation       Maximum\nP1           0 0 0 2         0 3 1 2\nP2           1 0 0 0         1 7 5 0\nP3           1 3 5 4         2 3 5 6\nP4           0 6 3 2         0 6 5 4\nP5           0 0 1 3         0 6 5 6\nA. Unsafe    B. Safe in order 1, 2, 3, 4, 5\nC. Safe in order 1, 3, 2, 4, 5    D. Safe in order 1, 4, 3, 2, 5",
   "solution": "1. Column totals allocated are (2,9,9,11). Subtract from the system totals to get available\n(1,5,2,1).\n\n2. Maximum minus allocation gives needs (0,3,1,0), (0,7,5,0), (1,0,0,2), (0,0,2,2), (0,6,4,3).\n\n3. After P1, work = (1,5,2,3). P2 still needs 7 B and 5 C, so B fails. P3 can finish, yielding\n(2,8,7,7), enough for P2, P4 and P5.\n\n4. Alternatively P4 can follow P1, yielding (1,11,5,5). P3 then releases its holdings and P2 and\nP5 can finish.",
@@ -597,6 +663,8 @@
  },
  {
   "n": 54,
+  "diagram": "diagrams/os-054.svg",
+  "diagramAlt": "Process table showing Maximum, Allocated.",
   "page": 13,
   "text": "Find the minimum number of unallocated units required for a deadlock-free system\nwith one resource type.\nProcess       P1   P2   P3   P4\nMaximum        4    8    3    4\nAllocated      1    4    2    0",
   "solution": "1. The remaining claims are 3, 4, 1, 4. For a guarantee against every possible future\nallocation, fill each claim up to one short. That absorbs 2 + 3 + 0 + 3 = 8 more units.\n\n2. A ninth spare prevents an all-waiting state. Eight can fail if the holdings become 3, 7, 2 and\n3 with each process requesting one more. This is the guarantee used in the lecture.\n\n3. For the weaker question of whether a safe order exists, begin with one spare. P3 finishes\nand releases two, then P1 releases one. Four are now available for P2 and P4. With zero no\nprocess can finish at maximum claim.",
@@ -608,6 +676,8 @@
  },
  {
   "n": 55,
+  "diagram": "diagrams/os-055.svg",
+  "diagramAlt": "Semaphore acquisition order for each option.",
   "page": 14,
   "text": "Three processes acquire binary semaphores, all initially 1, in the orders shown. Each\nreleases its semaphores after execution. Which option guarantees freedom from\ndeadlock?\nOption       P1          P2          P3\nA            z y x       y x w       x w z\nB            z y x       x y w       x w z\nC            y z x       y x w       z x w\nD            y z x       x y w       x w z",
   "solution": "1. A permits a cycle. P1 holds z waiting for y, P2 holds y waiting for x and P3 holds x and w\nwaiting for z.\n\n2. In B, P1 can hold z and y while P3 holds x and w. Each needs a lock held by the other. In D,\nP1 and P2 can similarly wait for x and y.\n\n3. In C every process follows the same global order y → z → x → w, skipping unused locks. A\nwait cycle would have to go backward in this order.",
@@ -619,6 +689,8 @@
  },
  {
   "n": 56,
+  "diagram": "diagrams/os-056.svg",
+  "diagramAlt": "Schematic fields of Page table entry.",
   "page": 14,
   "text": "A system has 4K pages of 4 KB each and an 11 KB page table. Each entry stores a\nframe number and one bit each for valid, modified and replacement status. Express\nthe number of frames as a multiple of 2²⁰.",
   "solution": "1. The table holds 4,096 entries. Each gets 11 × 1,024 × 8/4,096 = 22 bits, assuming packed\nentries.\n\n2. Three status bits leave 19 frame bits. These identify 2¹⁹ frames.",
@@ -641,6 +713,8 @@
  },
  {
   "n": 58,
+  "diagram": "diagrams/os-058.svg",
+  "diagramAlt": "Schematic fields of Virtual address   •   43 bits, Physical address   •   512 GB space.",
   "page": 14,
   "text": "A machine uses 43-bit virtual addresses, 512 GB of physical address space, 1 KB pages\nand an 8 KB direct-mapped TLB. Each translation has a valid, dirty and protection bit.\nWhat is the minimum TLB tag length?",
   "solution": "1. The offset needs 10 bits. A 39-bit physical address leaves 29 frame bits. Adding three flags\ngives a 32-bit translation payload.\n\n2. Using the lecture’s convention that 8 KB measures payload, there are 8,192/4 = 2,048\nentries and 11 index bits.\n\n3. The virtual page number uses 43 − 10 = 33 bits. Remove the 11 index bits. If the 8 KB\nbudget includes tags too, 1,024 entries fit with 23-bit tags instead.",
@@ -674,6 +748,8 @@
  },
  {
   "n": 61,
+  "diagram": "diagrams/os-061.svg",
+  "diagramAlt": "Schematic fields of Logical address   •   36 bits.",
   "page": 15,
   "text": "A k-way set-associative TLB stores 1,024 translations with 17-bit tags. Logical\naddresses have 36 bits and pages are 4 KB. Find k.",
   "solution": "1. The offset is 12 bits. The virtual page number has 36 − 12 = 24 bits.\n\n2. Remove the 17-bit tag to leave 7 set bits, hence 128 sets.\n\n3. Each set contains 1,024/128 translations.",
@@ -685,6 +761,8 @@
  },
  {
   "n": 62,
+  "diagram": "diagrams/os-062.svg",
+  "diagramAlt": "Page to frame mapping. Page size is 128 bytes.",
   "page": 15,
   "text": "There are eight pages, 16 frames and 128 bytes per page. Translate decimal logical\naddress 505 using the table below.\nPage       0   1   2   3   4   5   6   7\nFrame      8   0  14  12   9   2  10   1",
   "solution": "1. Divide 505 by 128. The quotient is page 3 and the remainder is 505 − 384 = 121.\n\n2. Page 3 maps to frame 12. The offset stays unchanged. The frame starts at 12 × 128 =\n1,536.",
@@ -696,6 +774,8 @@
  },
  {
   "n": 63,
+  "diagram": "diagrams/os-063.svg",
+  "diagramAlt": "Page to frame mapping. Page size is 128 bytes.",
   "page": 15,
   "text": "There are eight pages, 16 frames and 128 bytes per page. Find the decimal logical\naddress corresponding to physical address 1719.\nPage       0   1   2   3   4   5   6   7\nFrame      5  14   8   9  11   2  13   1",
   "solution": "1. Divide 1,719 by 128 to obtain frame 13 and offset 1,719 − 1,664 = 55.\n\n2. Search the frame row for 13. Its page is 6. Preserve the offset and replace the frame with\nthat page.",
@@ -707,6 +787,8 @@
  },
  {
   "n": 64,
+  "diagram": "diagrams/os-064.svg",
+  "diagramAlt": "Schematic fields of Logical address   •   32 bits, Physical address   •   38 bits, Page table entry.",
   "page": 16,
   "text": "A machine has 4 KB pages, 32-bit logical addresses and 38-bit physical addresses. A\nprocess’s page table occupies at most 4 MB. Each entry contains translation and\nprotection bits only. How many protection bits are in each entry?",
   "solution": "1. A 4 KB page has 12 offset bits. There are 2^(32−12) = 2²⁰ virtual pages.\n\n2. Divide 4 × 2²⁰ bytes by 2²⁰ entries. Each entry has four bytes or 32 bits.\n\n3. The physical frame number uses 38 − 12 = 26 bits. The remaining bits are for protection.",
@@ -718,6 +800,8 @@
  },
  {
   "n": 65,
+  "diagram": "diagrams/os-065.svg",
+  "diagramAlt": "Deadlock detection loop. Scan unfinished processes, release allocations, and repeat until none qualifies.",
   "page": 16,
   "text": "A deadlock detector handles m processes and n resource types with multiple\ninstances. Work starts at Available. Processes with no holdings are marked finished.\nRepeatedly scan for an unfinished process whose Request ≤ Work, add its Allocation to\nWork and mark it finished. Stop if none qualifies. What is the worst-case order of\noperations?\nA. mn    B. m²n    C. mn²    D. m²n²",
   "solution": "1. Comparing a request vector against Work takes up to n component comparisons. Scanning\nall processes therefore costs O(mn).\n\n2. Each successful scan marks at least one process finished. In the worst case only one\nqualifies per pass, and the search restarts up to m times.\n\n3. Vector addition costs O(n) per completion and does not dominate repeated scans.",
@@ -729,6 +813,8 @@
  },
  {
   "n": 66,
+  "diagram": "diagrams/os-066.svg",
+  "diagramAlt": "Three candidate representations, from most to least recent page.",
   "page": 16,
   "text": "An LRU stack keeps the most recent page at the top and the least recent at the\nbottom. Which implementations can locate the replacement victim in constant time?\n1. Doubly linked list with head and tail pointers.\n2. Array with TOP and a known fixed bottom position.\n3. Singly linked list with only a head pointer to the top.\nA. Only 1    B. 1 and 2    C. 2 and 3    D. 1 and 3",
   "solution": "1. A tail pointer locates the least recent node directly. In an array the bottom slot can be read\ndirectly if its position is fixed.\n\n2. A head-only singly linked list needs a traversal to find the tail. That takes time proportional\nto the stack length.\n\n3. The question asks about locating the victim. Finding an arbitrary referenced page or\nmoving array entries can still be linear.",
@@ -786,6 +872,8 @@
  },
  {
   "n": 71,
+  "diagram": "diagrams/os-071.svg",
+  "diagramAlt": "Process tree with memory requirements in KB. P2 has children P3, P4 and P5. P4 has P6 and P7. P5 has P8.",
   "page": 17,
   "text": "Under contiguous memory allocation, find the minimum RAM for this process tree if\nparents remain resident while sibling subtrees execute one at a time. Sizes are in KB.\nP1 (40) → P2 (20)\nP2 → P3 (60), P4 (50), P5 (90)\nP4 → P6 (20), P7 (30)       P5 → P8 (10)",
   "solution": "1. With serial sibling execution, reuse each completed branch’s region. Only one root-to-leaf\npath needs to be resident at once.\n\n2. Through P3 the demand is 40 + 20 + 60 = 120 KB. Through P4 the two totals are 40 + 20\n+ 50 + 20 = 130 KB and 140 KB.\n\n3. Through P5 the demand is 40 + 20 + 90 + 10 = 160 KB. The maximum path sets a lower\nbound and depth-first allocation attains it.",
@@ -798,6 +886,8 @@
  },
  {
   "n": 72,
+  "diagram": "diagrams/os-072.svg",
+  "diagramAlt": "Schematic fields of Virtual space   •   256 MB.",
   "page": 18,
   "text": "A 256 MB virtual address space uses four-byte page table entries. The inner page table\nis stored on exactly four pages. With at most two levels, find the minimum page size in\nKB.",
   "solution": "1. Read the four pages as the total space for all leaf entries. Write the page size as P bytes.\nThe virtual space contains 2²⁸/P pages, each requiring one entry.\n\n2. The four leaf pages together fit 4P/4 = P entries. The outer table selects one of those four\npages using two bits.\n\n3. Require P ≥ 2²⁸/P. Multiplying by P gives P² ≥ 2²⁸, so P ≥ 2¹⁴ bytes. Check that four 16 KB\npages contain 16,384 entries, covering 16,384 × 16 KB = 256 MB.",
@@ -810,6 +900,8 @@
  },
  {
   "n": 73,
+  "diagram": "diagrams/os-073.svg",
+  "diagramAlt": "Optimal   •   4 empty frames. Read each row from left to right.",
   "page": 18,
   "text": "Use optimal replacement with four initially empty frames. A hit costs 12 ms and a fault\ncosts 120 ms. Find effective access time for this reference string.\n0 3 0 3 5 6 5 3 5 0 5 0 5 7 5 7 9 7",
   "solution": "1. The first occurrences of 0, 3, 5 and 6 fill the frames at positions 1, 2, 5 and 6. All further\nreferences through position 13 hit.\n\n2. At position 14 load 7, evicting a page not needed again. At 17 load 9 while preserving 7.\nThere are six faults and 12 hits.\n\n3. Treat the stated costs as complete outcomes. Total = 6 × 120 + 12 × 12 = 864 ms. Divide\nby 18.",
@@ -822,6 +914,8 @@
  },
  {
   "n": 74,
+  "diagram": "diagrams/os-074.svg",
+  "diagramAlt": "Original references from Q73   •   4 empty frames. Read each row from left to right.",
   "page": 18,
   "text": "In the preceding four-frame optimal replacement example, each fault causes a repeat\naccess that hits. Count attempts, hits and faults when the 18 original references are\nretried this way.",
   "solution": "1. The original string contains 12 direct hits and 6 faults. Each fault causes one additional\nsuccessful access.\n\n2. Add six retries to the original 18 attempts. The hit count rises from 12 to 18, while faults\nremain at six.",
@@ -834,6 +928,8 @@
  },
  {
   "n": 75,
+  "diagram": "diagrams/os-075.svg",
+  "diagramAlt": "FIFO   •   read and write requests. Read each row from left to right.",
   "page": 18,
   "text": "Four frames start empty. Use FIFO with dirty bits. The following operations are reads R\nand writes W. Each faulting request retries and hits. A hit costs 100 ns. Faults with no\nvictim, a clean victim and a dirty victim cost 1,000, 1,100 and 2,000 ns respectively.\nFind mean time per access attempt to one decimal place.\nR4 R2 R4 W4 R3 R2 W3 R0 W1 R4 R2 R3",
   "solution": "1. The first loads of 4, 2, 3 and 0 fill the frames in that FIFO order. W4 and W3 set dirty bits.\nHits do not change FIFO order.\n\n2. W1 evicts dirty 4. R4 evicts clean 2. R2 evicts dirty 3. R3 evicts clean 0. That gives four\ninitial faults, two clean replacements and two dirty replacements.\n\n3. There are four original hits and eight retry hits, so 12 hits in 20 attempts. Total time = 12 ×\n100 + 4 × 1,000 + 2 × 1,100 + 2 × 2,000 = 11,400 ns.",
@@ -846,6 +942,8 @@
  },
  {
   "n": 76,
+  "diagram": "diagrams/os-076.svg",
+  "diagramAlt": "Virtual addresses   •   decimal. Read each row from left to right.",
   "page": 18,
   "text": "A process has one initially empty frame with local replacement. The virtual space is\n128 MB and pages are 4 KB. Count page faults for these decimal virtual addresses.\n1257 12296 8210 161 5486 13288 12167 14367 16378 10221 4393",
   "solution": "1. Each page covers 4,096 addresses. Divide each address by 4,096 and discard the\nremainder. For example, 12,296 = 3 × 4,096 + 8.\n\n2. The page sequence is 0, 3, 2, 0, 1, 3, 2, 3, 3, 2, 1. One frame can retain only the previous\npage.\n\n3. Only the adjacent pair 3, 3 yields a hit. Subtract one hit from eleven references.",
@@ -857,6 +955,8 @@
  },
  {
   "n": 77,
+  "diagram": "diagrams/os-077.svg",
+  "diagramAlt": "Schematic fields of Virtual space   •   512 GB.",
   "page": 19,
   "text": "A two-level paging system has 8 KB pages, four-byte entries and 512 GB of virtual\nspace. The innermost table occupies 2^x pages when fully populated. Find x.",
   "solution": "1. The virtual space has 2³⁹ bytes. Each page holds 2¹³ bytes, so there are 2²⁶ virtual pages\nneeding entries.\n\n2. One page of entries holds 2¹³/2² = 2¹¹ entries. Divide the required entry count by this\ncapacity.",
@@ -868,6 +968,8 @@
  },
  {
   "n": 78,
+  "diagram": "diagrams/os-078.svg",
+  "diagramAlt": "Schematic fields of Virtual address   •   4 KB pages.",
   "page": 19,
   "text": "A three-level page table uses 4 KB pages and eight-byte entries at every level. Tables\nfill their pages exactly. What maximum virtual address space is supported in GB?",
   "solution": "1. Each page table page contains 4,096/8 = 512 entries, so each level contributes 9 index\nbits.\n\n2. The 4 KB page needs a 12-bit offset. Address width = 3 × 9 + 12 = 39 bits.\n\n3. 2³⁹ bytes divided by 2³⁰ bytes per GB gives 2⁹.",
@@ -880,6 +982,8 @@
  },
  {
   "n": 79,
+  "diagram": "diagrams/os-079.svg",
+  "diagramAlt": "Page references. Read each row from left to right.",
   "page": 19,
   "text": "Starting from empty memory, find the minimum number of frames needed to keep\npage faults strictly below seven.\n4 5 7 5 3 6 7 3 4 2 3 4 2 5 3 2 4 6 7",
   "solution": "1. There are six distinct pages, 2 through 7. Their first references already force six faults, so\nno reload can be tolerated.\n\n2. When 2 first appears at position 10, the five earlier pages 3, 4, 5, 6 and 7 will all be used\nagain. Evicting any one would cause a seventh fault.\n\n3. Six frames keep all pages resident after their first loads.",
@@ -891,6 +995,8 @@
  },
  {
   "n": 80,
+  "diagram": "diagrams/os-080.svg",
+  "diagramAlt": "10 distinct pages scanned in order 5 times.",
   "page": 19,
   "text": "Five frames start empty. The reference string P1 through P10 in order is scanned five\ntimes in total. What is the minimum possible number of page faults?",
   "solution": "1. Use optimal replacement. The first pass must fault ten times. A page with the farthest next\nuse is always the best eviction candidate.\n\n2. A feasible optimal trace has faults on pages 1–10 in pass one, 5–9 in pass two, 4–8 in pass\nthree, 3–7 in pass four and 2–6 in pass five.\n\n3. Each later pass touches ten distinct pages but starts with only five resident, so it needs at\nleast five faults. The trace reaches this lower bound.",
@@ -902,6 +1008,8 @@
  },
  {
   "n": 81,
+  "diagram": "diagrams/os-081.svg",
+  "diagramAlt": "100 distinct pages scanned in order 4 times.",
   "page": 19,
   "text": "A sequence of 100 distinct pages is scanned in the same order four times. There are\nfour initially empty frames. What is the minimum possible number of faults?",
   "solution": "1. The first pass faults on all 100 pages. A later pass can start with at most four of its 100\npages resident, so at least 96 faults are unavoidable.\n\n2. Optimal replacement keeps the nearest future references. For passes 2, 3 and 4 the four\nhit sets can be {1,2,3,100}, {1,2,99,100} and {1,98,99,100}, respectively.\n\n3. These four hits per later pass attain the bound. The sequence is scanned as a whole, not\nfour consecutive uses of each individual page.",
@@ -913,6 +1021,8 @@
  },
  {
   "n": 82,
+  "diagram": "diagrams/os-082.svg",
+  "diagramAlt": "FIFO access events and complete times.",
   "page": 19,
   "text": "Four initially empty frames use FIFO and dirty bits. Hits are 75% of references,\nfree-frame faults 12%, clean replacements 7% and dirty replacements the rest. Their\ncomplete access times are 50, 1,000, 1,200 and 2,000 ns respectively. Find the\neffective access time.",
   "solution": "1. The dirty-replacement fraction is 1 − 0.75 − 0.12 − 0.07 = 0.06.\n\n2. Multiply probabilities by the four complete times. Hits contribute 37.5 ns, free-frame faults\n120 ns, clean replacements 84 ns and dirty replacements 120 ns.\n\n3. Sum the four contributions without adding another retry to the stated complete costs.",
@@ -925,6 +1035,8 @@
  },
  {
   "n": 83,
+  "diagram": "diagrams/os-083.svg",
+  "diagramAlt": "Schematic fields of Virtual address   •   32 bits.",
   "page": 20,
   "text": "A 32-bit virtual address space uses three-level paging, 2 KB pages and four-byte\nentries. Find the maximum total page table storage across all levels in KB.",
   "solution": "1. The offset uses 11 bits. Each page holds 2,048/4 = 512 entries, or 9 index bits. Split 21\npage-number bits into 3, 9 and 9.\n\n2. A full tree has one root, 2³ = 8 second-level pages and 8 × 512 = 4,096 leaf pages.\n\n3. Assume whole pages are allocated even to the partially used root. Total pages = 1 + 8 +\n4,096 = 4,105.",
@@ -959,6 +1071,8 @@
  },
  {
   "n": 86,
+  "diagram": "diagrams/os-086.svg",
+  "diagramAlt": "LRU and optimal   •   3 empty frames. Read each row from left to right.",
   "page": 20,
   "text": "Three frames start empty. Let x and y be the fault counts under LRU and optimal\nreplacement respectively. Find x − y.\n2 3 2 4 3 5 6 2 3 4 5 2 7 3 8 9 8 9 8 9 2 6 5 6 5 3",
   "solution": "1. Number references from 1. On LRU hits update recency. At position 6 the least recently\nused resident is 2. Evict it to load 5.\n\n2. LRU faults occur at 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23 and 26. Thus x =\n18.\n\n3. Optimal replacement evicts the farthest future use. At position 6 it evicts 4, preserving 2\nand 3. Its faults occur at 1, 2, 4, 6, 7, 10, 11, 13, 15, 16, 22, 23 and 26. Thus y = 13.",
@@ -970,6 +1084,8 @@
  },
  {
   "n": 87,
+  "diagram": "diagrams/os-087.svg",
+  "diagramAlt": "Virtual addresses   •   hexadecimal. Read each row from left to right.",
   "page": 20,
   "text": "LRU paging uses 64-byte pages and 256 bytes of physical memory. Pages 3, 10 and 5\nare resident, with 3 most recent and 5 least recent. How many faults occur for these\nhexadecimal virtual addresses?\n0x020F   0x02B4   0x00CD   0x017A   0x0362   0x028B",
   "solution": "1. There are 256/64 = 4 frames, so one is initially free. Remove the lowest six bits of each\naddress to obtain pages 8, 10, 3, 5, 13, 10.\n\n2. Page 8 faults into the free frame. Accesses to 10, 3 and 5 hit. The order from least to most\nrecent is now 8, 10, 3, 5.\n\n3. Page 13 faults and evicts 8. Page 10 remains present, so the final request hits.",
@@ -993,6 +1109,8 @@
  },
  {
   "n": 89,
+  "diagram": "diagrams/os-089.svg",
+  "diagramAlt": "Schematic fields of Physical address   •   44 bits, Page table entry.",
   "page": 21,
   "text": "A page table occupies 8 KB. Page size is 16 KB. Each entry holds the frame number\nand two protection bits. Physical addresses are 44 bits. Find the logical address width.",
   "solution": "1. A 16 KB page uses 14 offset bits. The frame number takes 44 − 14 = 30 bits.\n\n2. With two protection bits each entry is 32 bits or 4 bytes. The table holds 8,192/4 = 2,048\nentries, requiring 11 page bits.",
@@ -1072,6 +1190,8 @@
  },
  {
   "n": 96,
+  "diagram": "diagrams/os-096.svg",
+  "diagramAlt": "An index block points to each data block separately.",
   "page": 22,
   "text": "A file system uses single-level indexed allocation with 4 KB blocks and 2³² disk blocks.\nWhat is the maximum supported file size in MB?",
   "solution": "1. A pointer to one of 2³² blocks requires 32 bits, or four bytes.\n\n2. One index block stores 4,096/4 = 1,024 pointers. Each points to 4,096 bytes of data.",
@@ -1095,6 +1215,8 @@
  },
  {
   "n": 98,
+  "diagram": "diagrams/os-098.svg",
+  "diagramAlt": "Request cylinders in green. Head starts at 146 moving toward higher cylinders.",
   "page": 22,
   "text": "A disk has six platters, two recording surfaces each and 300 cylinders numbered\n0–299. The head is at 146 moving upward. Requests are 265, 161, 30, 134, 250, 106\nand 5. With SSTF, 2 ms per cylinder and 3 ms per reversal, find total seek time.",
   "solution": "1. The slide says six requests but lists seven. Use all seven. The classroom SSTF rule\nminimizes cylinder distance, then charges for reversals. Its path is 146 → 134 → 161 → 106\n→ 30 → 5 → 250 → 265.\n\n2. Distances sum to 12 + 27 + 55 + 76 + 25 + 245 + 15 = 455. Count the initial reversal and\nturns at 134, 161 and 5. Total = 455 × 2 + 4 × 3 = 922 ms.\n\n3. If SSTF minimizes actual next-seek time, at 134 continuing to 106 costs 28 × 2 = 56 ms.\nReversing to 161 costs 27 × 2 + 3 = 57 ms. The shorter distance now takes longer.\n\n4. With this rule the path is 146 → 134 → 106 → 161 → 250 → 265 → 30 → 5. The distances\ntotal 459 and there are three reversals. Total = 459 × 2 + 3 × 3 = 927 ms.",
@@ -1107,6 +1229,8 @@
  },
  {
   "n": 99,
+  "diagram": "diagrams/os-099.svg",
+  "diagramAlt": "Request cylinders in green. Head starts at 35 moving toward higher cylinders.",
   "page": 23,
   "text": "A disk has cylinders 0–99. Requests arrive for 46, 12, 18, 61, 82, 4, 91 and 3. The head\nstarts at 35 moving upward. How many cylinders does SCAN travel to serve all\nrequests?",
   "solution": "1. Serve 46, 61, 82 and 91 on the upward sweep. SCAN continues to endpoint 99, moving 99\n− 35 = 64 cylinders.\n\n2. Reverse and serve 18, 12, 4 and 3. Stop at the final pending request, so the descending\ndistance is 99 − 3 = 96.",
@@ -1118,6 +1242,8 @@
  },
  {
   "n": 100,
+  "diagram": "diagrams/os-100.svg",
+  "diagramAlt": "Request cylinders in green. Head starts at 57 moving toward higher cylinders.",
   "page": 23,
   "text": "Cylinders are numbered 1–150. The head starts at 57 moving upward. Under C-SCAN,\nhow many cylinders must it travel to reach cylinder 56? Count physical movement\nduring the return.",
   "solution": "1. The head services requests in the increasing direction. It first travels 150 − 57 = 93\ncylinders.\n\n2. The return from 150 to 1 costs 149 cylinders without servicing. The next sweep travels 56\n− 1 = 55 cylinders.",
@@ -1129,6 +1255,8 @@
  },
  {
   "n": 101,
+  "diagram": "diagrams/os-101.svg",
+  "diagramAlt": "An index block points to each data block separately.",
   "page": 23,
   "text": "A single-level indexed file has seven data blocks. Append three new blocks whose\ncontents are already in RAM. The index has 16 unused entries and many disk blocks\nare free. What is the minimum number of disk block accesses?",
   "solution": "1. Each new block of data must be written once. With the data in RAM there are no input\nreads for the three data blocks.\n\n2. All three pointers fit in the current index block. If cached, update all pointers in memory\nand write the index once.\n\n3. If the index must be fetched first, add a read. The single access written on the slide cannot\ninclude all three data writes. It can describe the cached index update alone. Assume the\nfree-space map is cached and ignore journaling.",
@@ -1140,6 +1268,8 @@
  },
  {
   "n": 102,
+  "diagram": "diagrams/os-102.svg",
+  "diagramAlt": "Request cylinders in green. Head starts at 2150 moving toward higher cylinders.",
   "page": 23,
   "text": "A disk has cylinders 0–4999. The head is at 2150 after serving 2051. Which algorithms\ntravel more than 7,500 cylinders for the pending queue in arrival order?\n2069 1212 2296 2800 544 1618 356 1523 4965 3681\nA. FCFS    B. SSTF    C. SCAN    D. LOOK",
   "solution": "1. FCFS adds the absolute differences in arrival order. The distances are 81, 857, 1,084, 504,\n2,256, 1,074, 1,262, 1,167, 3,442 and 1,284. Total = 13,011.\n\n2. SSTF visits 2069, 2296, 2800, 3681, 4965, 1618, 1523, 1212, 544, 356. Movement = 81 +\n(4,965 − 2,069) + (4,965 − 356) = 7,586.\n\n3. The previous request sets the upward direction. SCAN travels (4,999 − 2,150) + (4,999 −\n356) = 7,492. LOOK reverses at 4,965, giving 2,815 + 4,609 = 7,424.",

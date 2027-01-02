@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="136" viewBox="0 0 540 136">
+<title>Schematic fields of Virtual address   •   32 bits.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="270" y="31.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Virtual address   •   32 bits</text>
+<rect x="18" y="48" width="128.961" height="42" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="82.4804" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Level 1</text>
+<rect x="146.961" y="48" width="128.961" height="42" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="211.441" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Level 2</text>
+<rect x="275.922" y="48" width="128.961" height="42" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="340.402" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Level 3</text>
+<rect x="404.883" y="48" width="117.117" height="42" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="463.441" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Offset</text>
+<text x="270" y="118.76" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#075c92">Field widths are schematic</text>
+</svg>
