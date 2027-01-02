@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="220" viewBox="0 0 392 220">
+<title>Alternative hit and miss times.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="16" y="74" width="112" height="66" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="72" y="112.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Request</text>
+<path d="M128 107H165V57H204" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 52l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="204" y="22" width="166" height="70" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="287" y="47.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Hit</text>
+<text x="287" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">120 ns</text>
+<path d="M128 107H165V157H204" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 152l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="204" y="122" width="166" height="70" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="287" y="147.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Miss</text>
+<text x="287" y="174.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">450 ns</text>
+</svg>

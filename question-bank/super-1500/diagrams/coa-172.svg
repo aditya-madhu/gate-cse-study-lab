@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="225" viewBox="0 0 564 225">
+<title>Branch I63 jumps back to I50. Target is available at stage 4.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="16" y="20" width="76" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="54" y="47.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">I1</text>
+<rect x="92" y="20" width="76" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="130" y="47.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">…</text>
+<rect x="168" y="20" width="76" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="206" y="47.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">I50</text>
+<rect x="244" y="20" width="76" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="282" y="47.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">…</text>
+<rect x="320" y="20" width="76" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="358" y="47.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">I63</text>
+<rect x="396" y="20" width="76" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="434" y="47.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">…</text>
+<rect x="472" y="20" width="76" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="510" y="47.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">I100</text>
+<path d="M358 64V101H206V64 M201 70l5 -6 5 6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="282" y="131.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">Taken four times</text>
+<rect x="16" y="160" width="89.6" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="60.8" y="187.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">S1</text>
+<rect x="105.6" y="160" width="89.6" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="150.4" y="187.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">S2</text>
+<rect x="195.2" y="160" width="89.6" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="240" y="187.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">S3</text>
+<rect x="284.8" y="160" width="173.6" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="371.6" y="187.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">S4 • target</text>
+<rect x="458.4" y="160" width="89.6" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="503.2" y="187.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">S5</text>
+</svg>

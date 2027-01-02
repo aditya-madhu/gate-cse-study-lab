@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="368" viewBox="0 0 440 368">
+<title>Data dependencies between the five temporaries. Both t3 and t4 depend on t2.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="143" y="20" width="154" height="48" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="220" y="50.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">t1 = X + Y</text>
+<rect x="143" y="108" width="154" height="48" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="220" y="138.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">t2 = t1 + Z</text>
+<rect x="38" y="204" width="154" height="48" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="115" y="234.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">t3 = t2 + t1</text>
+<rect x="248" y="204" width="154" height="48" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="325" y="234.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">t4 = t2 + M</text>
+<rect x="143" y="300" width="154" height="48" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="220" y="330.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#18354f">t5 = t3 − t4</text>
+<path d="M220 68V108 M143 44H70V204 M220 156V178H151V204 M220 178H325V204 M115 252V276H184V300 M325 252V276H258V300" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M215 102l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M65 198l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M146 198l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320 198l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M179 294l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M253 294l5 6 5 -6" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

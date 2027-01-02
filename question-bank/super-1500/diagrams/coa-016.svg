@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="108" viewBox="0 0 560 108">
+<title>24 bits   •   50 operations — Opcode, Reg 1, Reg 2, Address (10 bits)</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">24 bits   •   50 operations</text>
+<rect x="16" y="45" width="105.068" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="68.534" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Opcode</text>
+<rect x="121.068" y="45" width="93.0982" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="167.617" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Reg 1</text>
+<rect x="214.166" y="45" width="93.0982" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="260.715" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Reg 2</text>
+<rect x="307.264" y="45" width="236.736" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="425.632" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Address (10 bits)</text>
+</svg>

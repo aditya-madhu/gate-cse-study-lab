@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="284" viewBox="0 0 560 284">
+<title>R-type   •   3,072 operations — Opcode, Register 1, Register 2. I-type   •   252 operations — Opcode, Register, Immediate (9 bits). M-type — Opcode, Memory address</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">R-type   •   3,072 operations</text>
+<rect x="16" y="45" width="134.99" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="83.4951" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Opcode</text>
+<rect x="150.99" y="45" width="196.505" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="249.243" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Register 1</text>
+<rect x="347.495" y="45" width="196.505" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="445.748" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Register 2</text>
+<text x="280" y="117.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">I-type   •   252 operations</text>
+<rect x="16" y="133" width="114.909" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="73.4545" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Opcode</text>
+<rect x="130.909" y="133" width="141.091" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="201.455" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Register</text>
+<rect x="272" y="133" width="272" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="408" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Immediate (9 bits)</text>
+<text x="280" y="205.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">M-type</text>
+<rect x="16" y="221" width="181.357" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="106.678" y="248.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Opcode</text>
+<rect x="197.357" y="221" width="346.643" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="370.678" y="248.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Memory address</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="696" height="270" viewBox="0 0 696 270">
+<title>Pipeline stages in order with individual delays in nanoseconds.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="348" y="32.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Original pipeline   •   delays in ns</text>
+<rect x="24" y="54" width="70" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="59" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S1</text>
+<text x="59" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">100</text>
+<path d="M94 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="120" y="54" width="70" height="64" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="155" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S2</text>
+<text x="155" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">150</text>
+<path d="M190 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M210 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="216" y="54" width="70" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="251" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S3</text>
+<text x="251" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">190</text>
+<path d="M286 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M306 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="54" width="70" height="64" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="347" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S4</text>
+<text x="347" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">200</text>
+<path d="M382 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M402 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="408" y="54" width="70" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="443" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S5</text>
+<text x="443" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">400</text>
+<path d="M478 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M498 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="504" y="54" width="70" height="64" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="539" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S6</text>
+<text x="539" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">250</text>
+<path d="M574 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M594 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="600" y="54" width="70" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="635" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S7</text>
+<text x="635" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">350</text>
+<text x="348" y="164.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">New pipeline   •   delays in ns</text>
+<rect x="24" y="186" width="70" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="59" y="208.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S1</text>
+<text x="59" y="236.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">100</text>
+<path d="M94 218h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114 213l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="120" y="186" width="70" height="64" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="155" y="208.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S2</text>
+<text x="155" y="236.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">150</text>
+<path d="M190 218h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M210 213l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="216" y="186" width="70" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="251" y="208.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S3</text>
+<text x="251" y="236.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">x</text>
+<path d="M286 218h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M306 213l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="186" width="70" height="64" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="347" y="208.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S4</text>
+<text x="347" y="236.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">200</text>
+<path d="M382 218h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M402 213l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="408" y="186" width="70" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="443" y="208.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S5</text>
+<text x="443" y="236.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">140</text>
+</svg>

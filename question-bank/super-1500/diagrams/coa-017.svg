@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="108" viewBox="0 0 560 108">
+<title>24 bits   •   20 operations — Opcode, Reg 1, Reg 2, Signed immediate</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">24 bits   •   20 operations</text>
+<rect x="16" y="45" width="107.505" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="69.7526" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Opcode</text>
+<rect x="123.505" y="45" width="95.2577" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="171.134" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Reg 1</text>
+<rect x="218.763" y="45" width="95.2577" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="266.392" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Reg 2</text>
+<rect x="314.021" y="45" width="229.979" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="429.01" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Signed immediate</text>
+</svg>

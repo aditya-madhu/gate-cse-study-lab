@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="196" viewBox="0 0 560 196">
+<title>2-address format   •   20 bits — Opcode, A1 (8 bits), A2 (8 bits). 1-address format   •   20 bits — Opcode, A1 (8 bits)</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">2-address format   •   20 bits</text>
+<rect x="16" y="45" width="127.56" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="79.7798" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Opcode</text>
+<rect x="143.56" y="45" width="200.22" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="243.67" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">A1 (8 bits)</text>
+<rect x="343.78" y="45" width="200.22" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="443.89" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">A2 (8 bits)</text>
+<text x="280" y="117.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">1-address format   •   20 bits</text>
+<rect x="16" y="133" width="205.478" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="118.739" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Opcode</text>
+<rect x="221.478" y="133" width="322.522" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="382.739" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">A1 (8 bits)</text>
+</svg>

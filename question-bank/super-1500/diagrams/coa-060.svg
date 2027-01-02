@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="108" viewBox="0 0 560 108">
+<title>Horizontal microinstruction — Controls (122 bits), MUX select, Next address</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Horizontal microinstruction</text>
+<rect x="16" y="45" width="233.081" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="132.541" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Controls (122 bits)</text>
+<rect x="249.081" y="45" width="136.757" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="317.459" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">MUX select</text>
+<rect x="385.838" y="45" width="158.162" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="464.919" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Next address</text>
+</svg>

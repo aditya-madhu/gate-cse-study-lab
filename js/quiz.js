@@ -330,7 +330,7 @@ function loadBank(code){
     };
     const request=(code.startsWith('GO')
       ? Promise.all([1,2,3,4,5].map(i=>read(`question-bank/aimt/${code}-${i}.json`))).then(parts=>parts.flat())
-      : read('question-bank/super-1500/'+code+'.json?v=super-os1')).then(rows=>{
+      : read('question-bank/super-1500/'+code+'.json?v=super-coa1')).then(rows=>{
       const list=bankQuestions.filter(q=>q.bank===code);
       if(!Array.isArray(rows)||rows.length!==list.length||rows.some((r,i)=>r.n!==list[i].n||!r.text||!r.answer||!r.solution))
         throw Error('The question set is incomplete. Please reload.');

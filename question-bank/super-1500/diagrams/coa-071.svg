@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="541" height="212" viewBox="0 0 541 212">
+<title>Four candidate exponent and mantissa bit patterns.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="16" y="16" width="85" height="36" rx="1" fill="#18354f" stroke="white"/>
+<text x="58.5" y="39.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="white">Choice</text>
+<rect x="101" y="16" width="120" height="36" rx="1" fill="#18354f" stroke="white"/>
+<text x="161" y="39.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="white">Exponent</text>
+<rect x="221" y="16" width="304" height="36" rx="1" fill="#18354f" stroke="white"/>
+<text x="373" y="39.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="white">Mantissa</text>
+<rect x="16" y="52" width="85" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58.5" y="75.44" font-family="monospace" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">1.</text>
+<rect x="101" y="52" width="120" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="161" y="75.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">00000001</text>
+<rect x="221" y="52" width="304" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="373" y="75.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">0000 0000 0000 0000 0000 001</text>
+<rect x="16" y="88" width="85" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58.5" y="111.44" font-family="monospace" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">2.</text>
+<rect x="101" y="88" width="120" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="161" y="111.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">00000001</text>
+<rect x="221" y="88" width="304" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="373" y="111.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">0000 0000 0000 0000 0000 000</text>
+<rect x="16" y="124" width="85" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58.5" y="147.44" font-family="monospace" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">3.</text>
+<rect x="101" y="124" width="120" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="161" y="147.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">00000000</text>
+<rect x="221" y="124" width="304" height="36" rx="1" fill="white" stroke="#b8cfe0"/>
+<text x="373" y="147.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">0000 0000 0000 0000 0000 000</text>
+<rect x="16" y="160" width="85" height="36" rx="1" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="58.5" y="183.44" font-family="monospace" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">4.</text>
+<rect x="101" y="160" width="120" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="161" y="183.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">00000000</text>
+<rect x="221" y="160" width="304" height="36" rx="1" fill="#f4f8fc" stroke="#b8cfe0"/>
+<text x="373" y="183.44" font-family="monospace" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">0000 0000 0000 0000 0000 001</text>
+</svg>

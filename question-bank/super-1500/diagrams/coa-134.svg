@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="196" viewBox="0 0 560 196">
+<title>Direct mapping   •   18-bit address — Tag, Line index, Byte offset. Input addresses   •   decimal — 15482, 10298, 9123, 2491</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Direct mapping   •   18-bit address</text>
+<rect x="16" y="45" width="111.525" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="71.7624" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Tag</text>
+<rect x="127.525" y="45" width="200.396" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="227.723" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Line index</text>
+<rect x="327.921" y="45" width="216.079" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="435.96" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Byte offset</text>
+<text x="280" y="117.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Input addresses   •   decimal</text>
+<rect x="16" y="133" width="137.91" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="84.9552" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">15482</text>
+<rect x="153.91" y="133" width="137.91" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="222.866" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">10298</text>
+<rect x="291.821" y="133" width="126.09" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="354.866" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">9123</text>
+<rect x="417.91" y="133" width="126.09" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="480.955" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">2491</text>
+</svg>

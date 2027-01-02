@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="108" viewBox="0 0 560 108">
+<title>Two words per instruction   •   I124 at byte 776 — I0, …, I124, …, I199</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Two words per instruction   •   I124 at byte 776</text>
+<rect x="16" y="45" width="105.6" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="68.8" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">I0</text>
+<rect x="121.6" y="45" width="105.6" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="174.4" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">…</text>
+<rect x="227.2" y="45" width="105.6" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="280" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">I124</text>
+<rect x="332.8" y="45" width="105.6" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="385.6" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">…</text>
+<rect x="438.4" y="45" width="105.6" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="491.2" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">I199</text>
+</svg>

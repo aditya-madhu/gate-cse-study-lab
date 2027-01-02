@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="196" viewBox="0 0 560 196">
+<title>k ways   •   32-bit address — Tag, Set index, Byte offset. Metadata per block — Tag, Modified bit, Valid bit</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">k ways   •   32-bit address</text>
+<rect x="16" y="45" width="114.939" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="73.4694" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Tag</text>
+<rect x="130.939" y="45" width="190.367" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="226.122" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Set index</text>
+<rect x="321.306" y="45" width="222.694" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="432.653" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Byte offset</text>
+<text x="280" y="117.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Metadata per block</text>
+<rect x="16" y="133" width="111.525" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="71.7624" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Tag</text>
+<rect x="127.525" y="133" width="231.762" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="243.406" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Modified bit</text>
+<rect x="359.287" y="133" width="184.713" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="451.644" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Valid bit</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="180" viewBox="0 0 580 180">
+<title>Serial memory access. CPU Request → Cache 10 ns → Main memory 60 ns</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="290" y="31.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Serial memory access</text>
+<rect x="18" y="52" width="164" height="78" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="100" y="81.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">CPU</text>
+<text x="100" y="110.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">Request</text>
+<path d="M182.0 91h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M202.0 86l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="208" y="52" width="164" height="78" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="290" y="81.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Cache</text>
+<text x="290" y="110.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">10 ns</text>
+<path d="M372.0 91h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M392.0 86l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="398" y="52" width="164" height="78" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="480" y="81.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Main memory</text>
+<text x="480" y="110.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">60 ns</text>
+<text x="290" y="161.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#086453">Average access time   18 ns</text>
+</svg>

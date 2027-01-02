@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="170" viewBox="0 0 512 170">
+<title>Pipeline stages in order with individual delays in nanoseconds.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="256" y="32.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Stage delays in ns</text>
+<rect x="24" y="54" width="96" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="72" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S1</text>
+<text x="72" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">15</text>
+<path d="M120 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M140 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="128" y="50" width="9" height="72" rx="1" fill="#086453" stroke="#086453"/>
+<rect x="146" y="54" width="96" height="64" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="194" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S2</text>
+<text x="194" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">12</text>
+<path d="M242 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M262 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="250" y="50" width="9" height="72" rx="1" fill="#086453" stroke="#086453"/>
+<rect x="268" y="54" width="96" height="64" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="316" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S3</text>
+<text x="316" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">17</text>
+<path d="M364 86h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M384 81l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="50" width="9" height="72" rx="1" fill="#086453" stroke="#086453"/>
+<rect x="390" y="54" width="96" height="64" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="438" y="76.1" font-family="Arial,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#075c92">S4</text>
+<text x="438" y="104.12" font-family="Arial,sans-serif" font-weight="400" font-size="18" text-anchor="middle" fill="#18354f">10</text>
+<text x="256" y="153.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#086453">Each interstage register adds 5 ns</text>
+</svg>

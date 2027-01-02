@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="108" viewBox="0 0 560 108">
+<title>33 bits   •   505 operations — Opcode, Address 1, Address 2, Address 3</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">33 bits   •   505 operations</text>
+<rect x="16" y="45" width="105.068" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="68.534" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Opcode</text>
+<rect x="121.068" y="45" width="140.977" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="191.557" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Address 1</text>
+<rect x="262.045" y="45" width="140.977" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="332.534" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Address 2</text>
+<rect x="403.023" y="45" width="140.977" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="473.511" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Address 3</text>
+</svg>

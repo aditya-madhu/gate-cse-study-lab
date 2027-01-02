@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="726" height="220" viewBox="0 0 726 220">
+<title>Instruction and data caches feed a shared L2 cache and main memory.</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="16" y="74" width="112" height="66" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="72" y="112.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Request</text>
+<path d="M128 107H165V57H204" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 52l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="204" y="22" width="166" height="70" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="287" y="47.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">I-cache</text>
+<text x="287" y="74.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">1 ns  •  85% hits</text>
+<text x="164" y="26.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">65%</text>
+<path d="M370 57H398V107H427" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M128 107H165V157H204" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 152l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="204" y="122" width="166" height="70" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="287" y="147.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">D-cache</text>
+<text x="287" y="174.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">1 ns  •  90% hits</text>
+<text x="164" y="198.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">35%</text>
+<path d="M370 157H398V107H427" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M421 102l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="427" y="72" width="132" height="70" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="493" y="97.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#075c92">L2  •  12 ns</text>
+<text x="493" y="124.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">95% hits</text>
+<path d="M559 107H594" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M588 102l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="594" y="72" width="112" height="70" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="650" y="97.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#086453">Memory</text>
+<text x="650" y="124.78" font-family="Arial,sans-serif" font-weight="400" font-size="17" text-anchor="middle" fill="#18354f">200 ns</text>
+</svg>

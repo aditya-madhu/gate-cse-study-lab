@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="196" viewBox="0 0 560 196">
+<title>Direct mapping   •   1K blocks — Tag, Valid bit, Dirty bit. Fully associative   •   same block count — New tag, Valid bit, Dirty bit</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Direct mapping   •   1K blocks</text>
+<rect x="16" y="45" width="122.435" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="77.2174" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Tag</text>
+<rect x="138.435" y="45" width="202.783" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="239.826" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Valid bit</text>
+<rect x="341.217" y="45" width="202.783" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="442.609" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Dirty bit</text>
+<text x="280" y="117.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Fully associative   •   same block count</text>
+<rect x="16" y="133" width="154.88" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="93.44" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">New tag</text>
+<rect x="170.88" y="133" width="186.56" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="264.16" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Valid bit</text>
+<rect x="357.44" y="133" width="186.56" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="450.72" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Dirty bit</text>
+</svg>

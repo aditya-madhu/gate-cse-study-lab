@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="148" viewBox="0 0 580 148">
+<title>Cycle-stealing DMA. Device 2 MB/s → DMA 1 byte at a time → Memory CPU blocked 5%</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="290" y="31.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Cycle-stealing DMA</text>
+<rect x="18" y="52" width="164" height="78" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="100" y="81.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Device</text>
+<text x="100" y="110.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">2 MB/s</text>
+<path d="M182.0 91h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M202.0 86l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="208" y="52" width="164" height="78" rx="5" fill="#dcf6ed" stroke="#b8cfe0"/>
+<text x="290" y="81.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">DMA</text>
+<text x="290" y="110.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">1 byte at a time</text>
+<path d="M372.0 91h26" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M392.0 86l6 5 -6 5" fill="none" stroke="#075c92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="398" y="52" width="164" height="78" rx="5" fill="#e6f3ff" stroke="#b8cfe0"/>
+<text x="480" y="81.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#18354f">Memory</text>
+<text x="480" y="110.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#075c92">CPU blocked 5%</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="626" height="120" viewBox="0 0 626 120">
+<title>One start bit, eight data bits and two stop bits.</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="313" y="31.12" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#086453">Serial frame   •   8-bit character</text>
+<rect x="16" y="52" width="54" height="48" rx="0" fill="#dcf6ed" stroke="#075c92"/>
+<text x="43" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Start</text>
+<rect x="70" y="52" width="54" height="48" rx="0" fill="#e6f3ff" stroke="#075c92"/>
+<text x="97" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">D1</text>
+<rect x="124" y="52" width="54" height="48" rx="0" fill="#e6f3ff" stroke="#075c92"/>
+<text x="151" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">D2</text>
+<rect x="178" y="52" width="54" height="48" rx="0" fill="#e6f3ff" stroke="#075c92"/>
+<text x="205" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">D3</text>
+<rect x="232" y="52" width="54" height="48" rx="0" fill="#e6f3ff" stroke="#075c92"/>
+<text x="259" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">D4</text>
+<rect x="286" y="52" width="54" height="48" rx="0" fill="#e6f3ff" stroke="#075c92"/>
+<text x="313" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">D5</text>
+<rect x="340" y="52" width="54" height="48" rx="0" fill="#e6f3ff" stroke="#075c92"/>
+<text x="367" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">D6</text>
+<rect x="394" y="52" width="54" height="48" rx="0" fill="#e6f3ff" stroke="#075c92"/>
+<text x="421" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">D7</text>
+<rect x="448" y="52" width="54" height="48" rx="0" fill="#e6f3ff" stroke="#075c92"/>
+<text x="475" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">D8</text>
+<rect x="502" y="52" width="54" height="48" rx="0" fill="#dcf6ed" stroke="#075c92"/>
+<text x="529" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Stop</text>
+<rect x="556" y="52" width="54" height="48" rx="0" fill="#dcf6ed" stroke="#075c92"/>
+<text x="583" y="81.44" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="middle" fill="#18354f">Stop</text>
+</svg>

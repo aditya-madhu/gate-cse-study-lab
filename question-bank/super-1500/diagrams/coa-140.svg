@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="284" viewBox="0 0 560 284">
+<title>Direct mapping — Tag, Line index, Block offset. Set associative   •   2, 4 or 8 ways — Tag, Set index, Block offset. Fully associative — Tag, Block offset</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="280" y="29.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Direct mapping</text>
+<rect x="16" y="45" width="108.308" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="70.1538" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Tag</text>
+<rect x="124.308" y="45" width="194.615" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="221.615" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Line index</text>
+<rect x="318.923" y="45" width="225.077" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="431.462" y="72.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Block offset</text>
+<text x="280" y="117.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Set associative   •   2, 4 or 8 ways</text>
+<rect x="16" y="133" width="111.525" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="71.7624" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Tag</text>
+<rect x="127.525" y="133" width="184.713" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="219.881" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Set index</text>
+<rect x="312.238" y="133" width="231.762" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="428.119" y="160.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Block offset</text>
+<text x="280" y="205.78" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#086453">Fully associative</text>
+<rect x="16" y="221" width="171.533" height="44" rx="1" fill="#e6f3ff" stroke="#075c92"/>
+<text x="101.766" y="248.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Tag</text>
+<rect x="187.533" y="221" width="356.467" height="44" rx="1" fill="#dcf6ed" stroke="#075c92"/>
+<text x="365.766" y="248.44" font-family="Arial,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#18354f">Block offset</text>
+</svg>
