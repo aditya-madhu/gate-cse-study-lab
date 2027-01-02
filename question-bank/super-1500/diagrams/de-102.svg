@@ -1,0 +1,49 @@
+<svg width="235px" height="127px"
+ viewBox="0.00 0.00 234.77 126.53" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 112.13)">
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-112.13 220.37,-112.13 220.37,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#e6f5ff" stroke="#18334d" stroke-width="1.6" cx="1.8" cy="-28.64" rx="1.8" ry="1.8"/>
+</g>
+<g id="node2" class="node">
+<title>a</title>
+<ellipse fill="#e6f5ff" stroke="#18334d" stroke-width="1.6" cx="71.69" cy="-28.64" rx="19.18" ry="19.18"/>
+<text text-anchor="middle" x="71.69" y="-24.54" font-family="Arial,sans-serif" font-size="17.00">0</text>
+</g>
+<g id="edge1" class="edge">
+<title>start&#45;&gt;a</title>
+<path fill="none" stroke="#18334d" stroke-width="1.5" d="M3.98,-28.64C8.9,-28.64 28.29,-28.64 44.91,-28.64"/>
+<polygon fill="#18334d" stroke="#18334d" stroke-width="1.5" points="45.29,-31.09 52.29,-28.64 45.29,-26.19 45.29,-31.09"/>
+</g>
+<g id="edge2" class="edge">
+<title>a&#45;&gt;a</title>
+<path fill="none" stroke="#18334d" stroke-width="1.5" d="M65.17,-46.71C62.09,-62.71 64.27,-79.73 71.69,-79.73 78.01,-79.73 80.53,-67.39 79.24,-53.84"/>
+<polygon fill="#18334d" stroke="#18334d" stroke-width="1.5" points="81.63,-53.29 78.22,-46.71 76.78,-53.99 81.63,-53.29"/>
+<text text-anchor="middle" x="71.69" y="-84.93" font-family="Arial,sans-serif" font-size="16.00" fill="#075e91">A=0</text>
+</g>
+<g id="node3" class="node">
+<title>b</title>
+<ellipse fill="#e6f5ff" stroke="#18334d" stroke-width="1.6" cx="186.88" cy="-28.64" rx="19.18" ry="19.18"/>
+<text text-anchor="middle" x="186.88" y="-24.54" font-family="Arial,sans-serif" font-size="17.00">1</text>
+</g>
+<g id="edge3" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#18334d" stroke-width="1.5" d="M90.88,-28.64C109.77,-28.64 139.48,-28.64 160.64,-28.64"/>
+<polygon fill="#18334d" stroke="#18334d" stroke-width="1.5" points="160.74,-31.09 167.74,-28.64 160.74,-26.19 160.74,-31.09"/>
+<text text-anchor="middle" x="129.28" y="-33.84" font-family="Arial,sans-serif" font-size="16.00" fill="#075e91">A=1</text>
+</g>
+<g id="edge5" class="edge">
+<title>b&#45;&gt;a</title>
+<path fill="none" stroke="#18334d" stroke-width="1.5" d="M171.64,-17.08C163.9,-11.54 153.86,-5.5 143.78,-2.64 131.39,0.88 127.18,0.88 114.78,-2.64 107.22,-4.79 99.69,-8.72 93.13,-12.89"/>
+<polygon fill="#18334d" stroke="#18334d" stroke-width="1.5" points="91.36,-11.13 86.93,-17.08 94.1,-15.19 91.36,-11.13"/>
+<text text-anchor="middle" x="129.28" y="-7.84" font-family="Arial,sans-serif" font-size="16.00" fill="#075e91">A=1</text>
+</g>
+<g id="edge4" class="edge">
+<title>b&#45;&gt;b</title>
+<path fill="none" stroke="#18334d" stroke-width="1.5" d="M178.39,-45.91C173.98,-62.14 176.81,-79.73 186.88,-79.73 195.52,-79.73 198.83,-66.74 196.79,-52.79"/>
+<polygon fill="#18334d" stroke="#18334d" stroke-width="1.5" points="199.19,-52.27 195.37,-45.91 194.39,-53.27 199.19,-52.27"/>
+<text text-anchor="middle" x="186.88" y="-84.93" font-family="Arial,sans-serif" font-size="16.00" fill="#075e91">A=0</text>
+</g>
+</g>
+</svg>

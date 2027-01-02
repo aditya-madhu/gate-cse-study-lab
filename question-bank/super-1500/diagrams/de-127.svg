@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="290" viewBox="0 0 460 290" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Four trial code sequences, read from left to right.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<text x="22" y="47.14" font-size="21" text-anchor="middle" fill="#00695c" stroke="none">A</text>
+<rect x="53" y="13" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="90.0" y="45.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1000</text>
+<path d="M127 40h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="157" y="13" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="194.0" y="45.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0100</text>
+<path d="M231 40h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="261" y="13" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="298.0" y="45.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0101</text>
+<path d="M335 40h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="365" y="13" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="402.0" y="45.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0101</text>
+<text x="22" y="117.14" font-size="21" text-anchor="middle" fill="#00695c" stroke="none">B</text>
+<rect x="53" y="83" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="90.0" y="115.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1000</text>
+<path d="M127 110h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="157" y="83" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="194.0" y="115.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1100</text>
+<path d="M231 110h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="261" y="83" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="298.0" y="115.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1110</text>
+<path d="M335 110h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="365" y="83" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="402.0" y="115.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1111</text>
+<text x="22" y="187.14" font-size="21" text-anchor="middle" fill="#00695c" stroke="none">C</text>
+<rect x="53" y="153" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="90.0" y="185.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1000</text>
+<path d="M127 180h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="157" y="153" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="194.0" y="185.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0100</text>
+<path d="M231 180h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="261" y="153" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="298.0" y="185.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0110</text>
+<path d="M335 180h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="365" y="153" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="402.0" y="185.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0101</text>
+<text x="22" y="257.14" font-size="21" text-anchor="middle" fill="#00695c" stroke="none">D</text>
+<rect x="53" y="223" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="90.0" y="255.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1000</text>
+<path d="M127 250h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="157" y="223" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="194.0" y="255.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0100</text>
+<path d="M231 250h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="261" y="223" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="298.0" y="255.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0110</text>
+<path d="M335 250h30l-7 -5m7 5l-7 5" stroke="#18334d" fill="none"/>
+<rect x="365" y="223" width="74" height="54" rx="4" fill="#e6f5ff"/>
+<text x="402.0" y="255.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0110</text>
+</svg>

@@ -330,7 +330,7 @@ function loadBank(code){
     };
     const request=(code.startsWith('GO')
       ? Promise.all([1,2,3,4,5].map(i=>read(`question-bank/aimt/${code}-${i}.json`))).then(parts=>parts.flat())
-      : read('question-bank/super-1500/'+code+'.json?v=super535')).then(rows=>{
+      : read('question-bank/super-1500/'+code+'.json?v=super-de1')).then(rows=>{
       const list=bankQuestions.filter(q=>q.bank===code);
       if(!Array.isArray(rows)||rows.length!==list.length||rows.some((r,i)=>r.n!==list[i].n||!r.text||!r.answer||!r.solution))
         throw Error('The question set is incomplete. Please reload.');
@@ -401,7 +401,10 @@ function bankPrompt(q){
       return '<span class="'+(table?'bank-data':'bank-line')+'">'+esc(line)+'</span>';
     }).join('');
   }
-  return `<div class="bank-prompt">${q.context?`<details open><summary>Context from Q${String(q.n-1).padStart(3,'0')}</summary>${format(q.context)}</details>`:''}${format(q.text)}${q.hint?'<strong>'+esc(q.hint)+'</strong>':''}</div>`;
+  const diagram=q.diagram
+    ? `<a class="bank-diagram" href="question-bank/super-1500/${esc(q.diagram)}" target="_blank" rel="noopener" title="Open full-size diagram"><img src="question-bank/super-1500/${esc(q.diagram)}" alt="${esc(q.diagramAlt)}"></a>`
+    : '';
+  return `<div class="bank-prompt">${diagram}${q.context?`<details open><summary>Context from Q${String(q.n-1).padStart(3,'0')}</summary>${format(q.context)}</details>`:''}${format(q.text)}${q.hint?'<strong>'+esc(q.hint)+'</strong>':''}</div>`;
 }
 
 function bankWritten(q){

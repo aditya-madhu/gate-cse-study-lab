@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="310" viewBox="0 0 580 310" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Q0 shifts toward Q3. The complemented four-bit parity signal F drives D0.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<rect x="45" y="33" width="85" height="54" rx="4" fill="#e6f5ff"/>
+<text x="87.5" y="65.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D    Q0</text>
+<path d="M130 60h43" stroke="#18334d" fill="none"/>
+<path d="M87 87v38" stroke="#18334d" fill="none"/>
+<circle cx="87" cy="125" r="3" fill="#18334d"/>
+<rect x="173" y="33" width="85" height="54" rx="4" fill="#e6f5ff"/>
+<text x="215.5" y="65.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D    Q1</text>
+<path d="M258 60h43" stroke="#18334d" fill="none"/>
+<path d="M215 87v38" stroke="#18334d" fill="none"/>
+<circle cx="215" cy="125" r="3" fill="#18334d"/>
+<rect x="301" y="33" width="85" height="54" rx="4" fill="#e6f5ff"/>
+<text x="343.5" y="65.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D    Q2</text>
+<path d="M386 60h43" stroke="#18334d" fill="none"/>
+<path d="M343 87v38" stroke="#18334d" fill="none"/>
+<circle cx="343" cy="125" r="3" fill="#18334d"/>
+<rect x="429" y="33" width="85" height="54" rx="4" fill="#e6f5ff"/>
+<text x="471.5" y="65.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D    Q3</text>
+<path d="M514 60h43" stroke="#18334d" fill="none"/>
+<path d="M471 87v38" stroke="#18334d" fill="none"/>
+<circle cx="471" cy="125" r="3" fill="#18334d"/>
+<path d="M45 60H28 M60 125H471" stroke="#18334d" fill="none"/>
+<text x="16" y="65.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">F</text>
+<text x="32" y="130.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">CLK</text>
+<text x="130" y="171.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">Q₃</text>
+<text x="130" y="207.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">Q₂</text>
+<path d="M136 166 H219 V174.0 H240" stroke="#18334d" fill="none"/>
+<path d="M136 202 H219 V194.0 H240" stroke="#18334d" fill="none"/>
+<g transform="translate(238 184)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M-12 -23 Q5 0 -12 23" stroke="#18334d" fill="none"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<text x="130" y="243.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">Q₁</text>
+<text x="130" y="279.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">Q₀</text>
+<path d="M136 238 H219 V246.0 H240" stroke="#18334d" fill="none"/>
+<path d="M136 274 H219 V266.0 H240" stroke="#18334d" fill="none"/>
+<g transform="translate(238 256)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M-12 -23 Q5 0 -12 23" stroke="#18334d" fill="none"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M298 184 H321 V210.0 H342" stroke="#18334d" fill="none"/>
+<path d="M298 256 H321 V230.0 H342" stroke="#18334d" fill="none"/>
+<g transform="translate(340 220)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M-12 -23 Q5 0 -12 23" stroke="#18334d" fill="none"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<path d="M400 220h24" stroke="#18334d" fill="none"/>
+<text x="430" y="225.78" font-size="17" text-anchor="start" fill="#00695c" stroke="none">F</text>
+</svg>

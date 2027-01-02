@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="635" height="258" viewBox="0 0 635 258" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Down counter drives three selects and active-high enable of an 8:1 MUX.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<rect x="62" y="52" width="145" height="185" rx="4" fill="#e6f5ff"/>
+<text x="119" y="135.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">4-bit down</text>
+<text x="119" y="160.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">counter</text>
+<path d="M40 144H62" stroke="#18334d" fill="none"/>
+<text x="22" y="148.76" font-size="14" text-anchor="middle" fill="#075e91" stroke="none">CLK</text>
+<rect x="333" y="52" width="240" height="185" rx="4" fill="#e6f5ff"/>
+<text x="465" y="149.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">8 : 1 MUX</text>
+<text x="185" y="97.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">A3</text>
+<path d="M207 92H333" stroke="#18334d" fill="none"/>
+<text x="355" y="97.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">S2</text>
+<text x="185" y="137.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">A2</text>
+<path d="M207 132H333" stroke="#18334d" fill="none"/>
+<text x="355" y="137.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">S1</text>
+<text x="185" y="177.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">A0</text>
+<path d="M207 172H333" stroke="#18334d" fill="none"/>
+<text x="355" y="177.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">S0</text>
+<text x="185" y="217.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">A1</text>
+<path d="M207 212H333" stroke="#18334d" fill="none"/>
+<text x="355" y="217.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">EN</text>
+<text x="348" y="22.76" font-size="14" text-anchor="middle" fill="#00695c" stroke="none">I0</text>
+<path d="M348 32V52" stroke="#18334d" fill="none"/>
+<text x="378" y="22.76" font-size="14" text-anchor="middle" fill="#00695c" stroke="none">I1</text>
+<path d="M378 32V52" stroke="#18334d" fill="none"/>
+<text x="408" y="22.76" font-size="14" text-anchor="middle" fill="#00695c" stroke="none">I2</text>
+<path d="M408 32V52" stroke="#18334d" fill="none"/>
+<text x="438" y="22.76" font-size="14" text-anchor="middle" fill="#00695c" stroke="none">I3</text>
+<path d="M438 32V52" stroke="#18334d" fill="none"/>
+<text x="468" y="22.76" font-size="14" text-anchor="middle" fill="#00695c" stroke="none">I4</text>
+<path d="M468 32V52" stroke="#18334d" fill="none"/>
+<text x="498" y="22.76" font-size="14" text-anchor="middle" fill="#00695c" stroke="none">I5</text>
+<path d="M498 32V52" stroke="#18334d" fill="none"/>
+<text x="528" y="22.76" font-size="14" text-anchor="middle" fill="#00695c" stroke="none">I6</text>
+<path d="M528 32V52" stroke="#18334d" fill="none"/>
+<text x="558" y="22.76" font-size="14" text-anchor="middle" fill="#00695c" stroke="none">I7</text>
+<path d="M558 32V52" stroke="#18334d" fill="none"/>
+<path d="M573 144h24" stroke="#18334d" fill="none"/>
+<text x="610" y="149.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Y</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="270" viewBox="0 0 350 270" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>AND with a constant, two inverters in a loop, and OR with complementary inputs.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<text x="25" y="51.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">1</text>
+<text x="25" y="141.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">2</text>
+<text x="25" y="231.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">3</text>
+<text x="97" y="32.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A</text>
+<text x="97" y="68.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M103 27 H186 V35.0 H205" stroke="#18334d" fill="none"/>
+<path d="M103 63 H186 V55.0 H205" stroke="#18334d" fill="none"/>
+<g transform="translate(205 45)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M265 45h24" stroke="#18334d" fill="none"/>
+<text x="295" y="50.78" font-size="17" text-anchor="start" fill="#00695c" stroke="none">y</text>
+<text x="97" y="212.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A</text>
+<text x="97" y="248.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A&#x27;</text>
+<path d="M103 207 H186 V215.0 H207" stroke="#18334d" fill="none"/>
+<path d="M103 243 H186 V235.0 H207" stroke="#18334d" fill="none"/>
+<g transform="translate(205 225)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M265 225h24" stroke="#18334d" fill="none"/>
+<text x="295" y="230.78" font-size="17" text-anchor="start" fill="#00695c" stroke="none">y</text>
+<path d="M114 135h30v-17l30 17 -30 17v-17 M184 135h36v-17l30 17 -30 17v-17 M260 135h20v37H114v-37" stroke="#18334d" fill="none"/>
+<circle cx="179" cy="135" r="5" fill="white"/>
+<circle cx="255" cy="135" r="5" fill="white"/>
+</svg>

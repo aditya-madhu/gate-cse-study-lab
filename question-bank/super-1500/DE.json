@@ -122,6 +122,8 @@
  },
  {
   "n": 12,
+  "diagram": "diagrams/de-012.svg",
+  "diagramAlt": "Venn diagram choices A–D. The shaded regions are described in the options.",
   "page": 4,
   "text": "Which Venn diagram represents A + A'B?\nA. Both circles including the overlap    B. Overlap only\nC. Outside both circles    D. Entire rectangle",
   "solution": "1. Shade all of A. The term A'B adds the part of B that lies outside A.\n\n2. Together these regions cover A or B, including their common area.",
@@ -133,6 +135,8 @@
  },
  {
   "n": 13,
+  "diagram": "diagrams/de-013.svg",
+  "diagramAlt": "Gate connections for F as specified in the question.",
   "page": 4,
   "text": "A three-input NAND receives X, Y' and Z. Its output is ORed with X' and Z'. Which single\ngate is equivalent?\nA. AND(X,Y,Z)    B. NAND(X,Y',Z)    C. NAND(X',Y,Z')    D. AND(X',Y,Z')",
   "solution": "1. The NAND produces (XY'Z)' = X'+Y+Z'.\n\n2. The final OR adds two terms already present. Remove them by idempotence.",
@@ -144,6 +148,8 @@
  },
  {
   "n": 14,
+  "diagram": "diagrams/de-014.svg",
+  "diagramAlt": "Gate connections for X as specified in the question.",
   "page": 4,
   "text": "An AND gate receives A⊕B, B⊙C and C. Which (A,B,C) makes X = 1?\nA. 101    B. 001    C. 111    D. 011",
   "solution": "1. C must be 1. The XNOR requires B=C, so B must also be 1.\n\n2. The XOR requires A to differ from B. Set A=0 to satisfy all three inputs.",
@@ -155,6 +161,8 @@
  },
  {
   "n": 15,
+  "diagram": "diagrams/de-015.svg",
+  "diagramAlt": "Gate connections for y as specified in the question.",
   "page": 4,
   "text": "Let N = NAND(A,B). An XOR receives A and N'. A NOR receives N and B'. Their outputs\nfeed an XNOR. When is y = 1?\nA. Both 1    B. A or B is 1    C. A and B differ    D. A is 1",
   "solution": "1. The upper output is A⊕AB = AB'. The lower is (N+B')' = ABB = AB.\n\n2. The two cannot both be high. They are both low exactly when A=0, which makes the XNOR\nhigh.",
@@ -166,6 +174,8 @@
  },
  {
   "n": 16,
+  "diagram": "diagrams/de-016.svg",
+  "diagramAlt": "Gate connections for F as specified in the question.",
   "page": 5,
   "text": "f1 = Σm(1,2,3,5) and f2 = ΠM(0,2,4,5,6). XOR f1 with AND(f1,f2), then XNOR the result\nwith f2. Find the output.\nA. Σm(0,2,4,6)    B. Σm(0,4,6)    C. Σm(0,1,2,3,4)    D. Σm(1,2,3,5,7)",
   "solution": "1. The ones of f2 are 1,3,7. The AND is high at 1,3, so XOR with f1 leaves 2,5.\n\n2. These indices never overlap the ones of f2. XNOR is true only where both are zero. Exclude\n1,2,3,5,7.",
@@ -210,6 +220,8 @@
  },
  {
   "n": 20,
+  "diagram": "diagrams/de-020.svg",
+  "diagramAlt": "First three XOR stages. A feeds the lower input of every gate.",
   "page": 5,
   "text": "In a cascade of XOR gates, gate 1 receives A' and A. Each next gate XORs the\npreceding output with A. What is the output of gate (n−1)?\nA. A' for even n    B. A for even n    C. A' for odd n    D. A for odd n",
   "solution": "1. Gate 1 gives 1, gate 2 gives 1⊕A=A', and gate 3 gives A'⊕A=1. The pattern repeats.\n\n2. For even n, n−1 is odd and gives 1. For odd n, n−1 is even and gives A'. The slide's tick\nuses gate n instead.",
@@ -243,6 +255,8 @@
  },
  {
   "n": 23,
+  "diagram": "diagrams/de-023.svg",
+  "diagramAlt": "Karnaugh map with CD rows and AB columns.",
   "page": 6,
   "text": "Minimize the K-map. Columns AB and rows CD both follow 00,01,11,10.\nCD 00    0 1 1 0     CD 01    0 1 X 0\nCD 11    1 1 X X     CD 10    1 0 X X\nA. CB+BD+CD    B. AB+CB'+BC'    C. CB'+AC+BC'    D. C'B+BD+CB'",
   "solution": "1. Group the top middle four cells for BC'. Wrap the left and right edges in the bottom half for\nB'C.\n\n2. The remaining 1 at CD=11, AB=01 joins rows 01,11 and columns 01,11, giving BD.",
@@ -254,6 +268,8 @@
  },
  {
   "n": 24,
+  "diagram": "diagrams/de-024.svg",
+  "diagramAlt": "Gate connections for y as specified in the question.",
   "page": 6,
   "text": "An XOR receives A and B. Another receives A and B'. Their outputs feed an XOR.\nInitially A=1, B=0 and y=1. What happens for A=0, B=1?\nA. Changes to 0    B. Remains at A    C. Oscillates    D. None of these",
   "solution": "1. Write y=A⊕B⊕A⊕B'. Cancel the two A inputs.\n\n2. B⊕B'=1 for both stable input pairs. Ignore propagation transients.",
@@ -265,6 +281,8 @@
  },
  {
   "n": 25,
+  "diagram": "diagrams/de-025.svg",
+  "diagramAlt": "AND with a constant, two inverters in a loop, and OR with complementary inputs.",
   "page": 6,
   "text": "Which circuit is universal? Circuit 1 is an AND with one input tied high. Circuit 2 is two\ncascaded inverters with feedback. Circuit 3 is an OR with complementary inputs.\nA. 1    B. 2    C. 3    D. None",
   "solution": "1. Circuit 1 passes its input. Two inversions preserve a bit, so the feedback loop can retain a\nstate.\n\n2. Circuit 3 always gives 1. None provides arbitrary two-input operations such as NAND.",
@@ -309,6 +327,8 @@
  },
  {
   "n": 29,
+  "diagram": "diagrams/de-029.svg",
+  "diagramAlt": "Karnaugh map with A rows and BC columns.",
   "page": 7,
   "text": "Select all valid expressions for this map with columns BC=00,01,11,10.\nA=0   1 0 0 X       A=1   1 1 X 0\nA. B'(A+C')    B. AC+B'C'    C. AC+A'B'    D. A'C'+AB'",
   "solution": "1. Required ones are 0,4,5. Pair 0 with 4 and 4 with 5 for B'C'+AB'. Alternatively pair 5 with 7\nfor AC.\n\n2. Pair 0 with 2 using wraparound and 4 with 5 for D. C incorrectly includes index 1.",
@@ -353,6 +373,8 @@
  },
  {
   "n": 33,
+  "diagram": "diagrams/de-033.svg",
+  "diagramAlt": "Circuit I above circuit II, with outputs f₁ and f₂.",
   "page": 8,
   "text": "Circuit I NANDs (x',y) and (y,z) separately, NANDs those outputs, then inverts. Circuit II\nNORs AND(y,z) with NOR(x,y'). Compare f1 and f2.\nA. Equal    B. Complements    C. f1=x·f2    D. f1=x'·f2",
   "solution": "1. The first circuit combines the complemented products into x'y+yz, then returns (x'y+yz)'.\n\n2. The inner NOR in II gives x'y. The final NOR gives (yz+x'y)', the same function.",
@@ -364,6 +386,8 @@
  },
  {
   "n": 34,
+  "diagram": "diagrams/de-034.svg",
+  "diagramAlt": "Full adder with complemented z input.",
   "page": 8,
   "text": "A full adder takes x, y and z'. Which additional output gate makes it a full subtractor?\nA. OR    B. AND    C. NOT    D. None",
   "solution": "1. Treat z as the minuend. The carry xy+xz'+yz' equals borrow for z−x−y.\n\n2. Sum x⊕y⊕z' is the inverse of the required difference. Invert only the sum. For a different\nminuend the borrow wiring would also change.",
@@ -386,6 +410,8 @@
  },
  {
   "n": 36,
+  "diagram": "diagrams/de-036.svg",
+  "diagramAlt": "Multiplexer with numbered data and select inputs.",
   "page": 8,
   "text": "A 4:1 MUX has data inputs (0,A,A,1) and selects (B,C). Which statements hold?\n(i) Two or more zeros give 0. (ii) A majority of zeros gives 1. (iii) Odd parity gives 1. (iv)\nEven parity gives 1.\nA. i only    B. ii only    C. i,iii    D. ii,iv",
   "solution": "1. BC=00 forces 0 and BC=11 forces 1. For either mixed pair, A decides the majority.\n\n2. One high bit gives 0 and zero high bits also give 0. These disprove both parity claims.",
@@ -463,6 +489,8 @@
  },
  {
   "n": 43,
+  "diagram": "diagrams/de-043.svg",
+  "diagramAlt": "Two NAND branches feed a NAND with both inputs inverted.",
   "page": 10,
   "text": "Let N denote NAND. The upper branch is u=N(N(A',B),B) and the lower is\nv=N(N(A,B'),B'). A NAND with bubbles on both inputs receives u,v. Find y.\nA. A⊕B    B. A⊙B    C. 1    D. None",
   "solution": "1. Expand to u=A'B+B'=A'+B' and v=AB'+B=A+B.\n\n2. The final gate gives (u'v')'=u+v. This contains A+A'.",
@@ -496,6 +524,8 @@
  },
  {
   "n": 46,
+  "diagram": "diagrams/de-046.svg",
+  "diagramAlt": "Karnaugh map with C rows and AB columns. Circuit options A–D below.",
   "page": 10,
   "text": "Which circuit realizes this K-map? Columns AB=00,01,11,10.\nC=0    1 1 0 0       C=1    0 1 1 0\nA. AND(A',BC)    B. OR(A',BC)    C. OR(A'C',BC)    D. OR(A'C,BC)",
   "solution": "1. The upper adjacent pair holds A=0 and C=0 while B varies, giving A'C'.\n\n2. The lower pair holds B=C=1 while A varies, giving BC. OR the groups.",
@@ -507,6 +537,8 @@
  },
  {
   "n": 47,
+  "diagram": "diagrams/de-047.svg",
+  "diagramAlt": "Output of the first MUX drives the select of the second.",
   "page": 10,
   "text": "The first 2:1 MUX has inputs (A,B), select A'B. Its output selects a second MUX with\ninputs (AB,A'+B'). Find y.\nA. A⊕B    B. A⊙B    C. A'+B    D. A+B'",
   "solution": "1. The first result is (A'B)'A+A'BB = A+A'B=A+B.\n\n2. The second chooses AB at 00 and (AB)' elsewhere. For 00,01,10,11 this yields 0,1,1,0.",
@@ -518,6 +550,8 @@
  },
  {
   "n": 48,
+  "diagram": "diagrams/de-048.svg",
+  "diagramAlt": "Multiplexer with numbered data and select inputs.",
   "page": 11,
   "text": "A 2:1 MUX has inputs (A+C,AC) and select B. What does y represent?\nA. Majority    B. Borrow for B−C−A    C. Borrow for A−B−C    D. Borrow for C−B−A",
   "solution": "1. Expand y=B'(A+C)+BAC. Since B'AC is already covered, this equals B'A+B'C+AC.\n\n2. With minuend B=0, either subtrahend bit causes borrow. With B=1, both are needed.",
@@ -551,6 +585,8 @@
  },
  {
   "n": 51,
+  "diagram": "diagrams/de-051.svg",
+  "diagramAlt": "Multiplexer with numbered data and select inputs.",
   "page": 11,
   "text": "Implement f=(A'+B')(C+D) with a 4:1 MUX selected by A,B. Put T=C+D. Choose\n(I0,I1,I2,I3).\nA. (T,T,T,0)    B. (T,T,0,1)    C. (0,T,T,0)    D. (T',T,T',T)",
   "solution": "1. For AB=00,01,10 at least one complemented input is 1. The remaining function is T.\n\n2. For AB=11 the bracket vanishes. Connect I3 to 0. The four data pins confirm the intended\nsize despite the sketch label.",
@@ -562,6 +598,8 @@
  },
  {
   "n": 52,
+  "diagram": "diagrams/de-052.svg",
+  "diagramAlt": "Karnaugh map with AB rows and CD columns.",
   "page": 11,
   "text": "How many literals are in a minimum sum of products for this map? Rows AB and\ncolumns CD follow 00,01,11,10.\n00   0 0 1 0      01   1 1 X 1      11   X 0 1 X      10   0 1 1 0",
   "solution": "1. Group row 01 for A'B and column 11 for CD. These cover all required ones except AB=10,\nCD=01.\n\n2. Pair that cell with its right neighbor for AB'D. No larger group covers it. Count each variable\noccurrence, including complements, once per term.",
@@ -573,6 +611,8 @@
  },
  {
   "n": 53,
+  "diagram": "diagrams/de-053.svg",
+  "diagramAlt": "Karnaugh map with AB rows and CD columns.",
   "page": 11,
   "text": "How many groups are needed in a minimum cover? Rows AB and columns CD follow\n00,01,11,10.\n00   0 1 X 0      01   0 1 1 1      11   1 1 X 1      10   0 1 0 0",
   "solution": "1. Group column 01 for C'D and row 11 for AB. Use the X in row 11 to complete that row.\n\n2. The remaining ones in row 01, columns 11 and 10 form a quad with row 11 for BC. No octet\nis legal and the ones at indices 9, 12 and 6 cannot share a group with each other.",
@@ -584,6 +624,8 @@
  },
  {
   "n": 54,
+  "diagram": "diagrams/de-054.svg",
+  "diagramAlt": "Four borrow maps with B rows and C columns.",
   "page": 12,
   "text": "Which K-map represents borrow out for A−B with incoming borrow C? Entries are in BC\norder 00,01,10,11.\nA. (0,A',A',1)    B. (0,A',A+C,1)    C. (0,A,A'+C',1)    D. (0,A',1,A)",
   "solution": "1. Compare A with B+C as integers. At 00 there is nothing to subtract. At 11 even A=1 cannot\nsupply two units.\n\n2. At 01 or 10 exactly one unit is needed, so borrow occurs only for A=0.",
@@ -606,6 +648,8 @@
  },
  {
   "n": 56,
+  "diagram": "diagrams/de-056.svg",
+  "diagramAlt": "MUX choices A through D with y as S1 and z as S0.",
   "page": 12,
   "text": "Which 4:1 MUX with selects y,z realizes f(x,y,z)=Σm(0,1,3,4,5,6)?\nA. (1,1,x,x')    B. (x,1,x',1)    C. (1,1,x',x)    D. (x',1,x,1)",
   "solution": "1. Pair indices differing only in x. Both 0,4 and 1,5 are included, so I0=I1=1.\n\n2. Of 2,6 only 6 is included, requiring x. Of 3,7 only 3 is included, requiring x'.",
@@ -617,6 +661,8 @@
  },
  {
   "n": 57,
+  "diagram": "diagrams/de-057.svg",
+  "diagramAlt": "Q0, Q2, Q5 and Q7 drive NOR.",
   "page": 12,
   "text": "A 3:8 decoder with inputs z,y,x drives a NOR from Q7,Q5,Q2,Q0. What function does it\nrealize?\nA. xz+x'z'    B. xz'+x'z    C. x'y'+yz    D. xy+y'z'",
   "solution": "1. The tapped outputs correspond to 111,101,010,000. In each, the two outer bits are equal.\n\n2. The NOR is high for all remaining inputs. These have different outer bits irrespective of y.",
@@ -650,6 +696,8 @@
  },
  {
   "n": 60,
+  "diagram": "diagrams/de-060.svg",
+  "diagramAlt": "Active-low decoder with a high-level indicator on each output.",
   "page": 13,
   "text": "A 3:8 active-low decoder receives ABC=110 with A as MSB. LEDs light on high outputs.\nFind the decimal sum of the lit output pin numbers 0 through 7.",
   "solution": "1. Binary 110 selects pin 6, the only low output.\n\n2. Sum 0 through 7 to get 28. Remove 6.",
@@ -683,6 +731,8 @@
  },
  {
   "n": 63,
+  "diagram": "diagrams/de-063.svg",
+  "diagramAlt": "Gate connections for y as specified in the question.",
   "page": 13,
   "text": "NAND(A,B) and NAND(B,C) feed an XOR. When is y=1?\nA. B=1, A≠C    B. B=0, A=C    C. B=1, A=C    D. B=0, A≠C",
   "solution": "1. Inverting both inputs leaves XOR unchanged, so y=AB⊕BC.\n\n2. Factor B to obtain B(A⊕C). Both factors must be high.",
@@ -694,6 +744,8 @@
  },
  {
   "n": 64,
+  "diagram": "diagrams/de-064.svg",
+  "diagramAlt": "Q2 and Q3 drive the MUX selected by Q4.",
   "page": 13,
   "text": "A 3:8 active-high decoder drives a 2:1 MUX. Inputs are Q2,Q3 and select is Q4. As xyz\nruns from 000 to 111, how often is y1 zero?",
   "solution": "1. Write y1=Q4'Q2+Q4Q3. At most one decoder output is high.\n\n2. The second product is impossible and Q2 implies Q4=0. Only address 2 produces 1.",
@@ -705,6 +757,8 @@
  },
  {
   "n": 65,
+  "diagram": "diagrams/de-065.svg",
+  "diagramAlt": "NAND and NOR drive I0 and I1 respectively.",
   "page": 14,
   "text": "A 2:1 MUX selected by C has I0=NAND(A,B) and I1=NOR(A,B). Find y.\nA. (AB+BC+AC)'    B. A'B'+B'C'+A'C    C. (AB+BC)'    D. None",
   "solution": "1. For C=0, y is low only when A=B=1. For C=1, y is low whenever either A or B is high.\n\n2. Thus y is low exactly when at least two inputs are high. Complement the majority function.\nAt ABC=011, choice B gives 1 through A'C, whereas the MUX selects NOR(0,1)=0.",
@@ -727,6 +781,8 @@
  },
  {
   "n": 67,
+  "diagram": "diagrams/de-067.svg",
+  "diagramAlt": "Multiplexer with numbered data and select inputs.",
   "page": 14,
   "text": "A 4:1 MUX has inputs (A',A',A,A) and selects B',C. Find y.\nA. A⊕B    B. A⊙B    C. (A⊕B)⊙C    D. A⊙B⊙C",
   "solution": "1. Equal input pairs eliminate C. At B=1 the selector B' is 0, so choose A'.\n\n2. At B=0 choose A. Combine to obtain A'B+AB'.",
@@ -738,6 +794,8 @@
  },
  {
   "n": 68,
+  "diagram": "diagrams/de-068.svg",
+  "diagramAlt": "Karnaugh map with A rows and BC columns.",
   "page": 14,
   "text": "For BC=00,01,11,10 the map rows are shown below. Which outputs are valid?\nA=0   X 0 1 1       A=1   0 0 1 0\n(i) A'C'+BC    (ii) A'B+BC    (iii) (B+C')(A'+C)\nA. All    B. i,ii    C. i,iii    D. ii,iii",
   "solution": "1. Pair the vertical ones for BC. The remaining top-right cell pairs either across the edge with\nX for A'C' or to its left for A'B.\n\n2. Expanding (iii) gives A'B+BC+A'C'. It combines both legal pairs, differing only at the\noptional cell from (ii).",
@@ -749,6 +807,8 @@
  },
  {
   "n": 69,
+  "diagram": "diagrams/de-069.svg",
+  "diagramAlt": "Karnaugh map with A rows and BC columns.",
   "page": 14,
   "text": "Which expressions give the minimized output? Columns BC=00,01,11,10.\nA=0   1 X 0 1       A=1   1 X 1 1\n(i) A+B'+C'    (ii) A+C'    (iii) (AC⊕C)'\nA. All    B. ii,iii    C. ii only    D. i only",
   "solution": "1. Use the lower row for A and the wraparound edge columns for C'. The extra B' of (i) is\nunnecessary on all specified cells.\n\n2. AC⊕C is high only at A=0,C=1. Its complement is A+C'. Thus (iii) reduces to the minimum,\nthough it uses more gates as written.",
@@ -760,6 +820,8 @@
  },
  {
   "n": 70,
+  "diagram": "diagrams/de-070.svg",
+  "diagramAlt": "Karnaugh map with A rows and BC columns.",
   "page": 15,
   "text": "Find all prime implicants for the map with BC=00,01,11,10.\nA=0   1 1 0 1       A=1   0 1 1 0\nA. A'B', A'C', AC    B. A'B', A'C', AC, B'C\nC. A'B', B'C, A'C'    D. A'C', B'C, AC",
   "solution": "1. The upper left pair gives A'B' and the wraparound pair A'C'. The lower middle pair gives AC.\n\n2. The second column also forms B'C. None extends to four cells. Include even the\nnonessential pairs when listing all primes.",
@@ -782,6 +844,8 @@
  },
  {
   "n": 72,
+  "diagram": "diagrams/de-072.svg",
+  "diagramAlt": "Karnaugh map with AB rows and CD columns.",
   "page": 15,
   "text": "Minimize this map with rows AB and columns CD in order 00,01,11,10.\n00   1 1 0 0      01   1 1 0 0      11   0 X 1 0      10   0 1 1 0\nA. A'C'+AD+C'D    B. (A'+D)(A+C')    C. C'(A'+D)    D. D(A+C')",
   "solution": "1. Group the top left four cells for A'C'. Use X in the lower middle quad for AD.\n\n2. Option B expands to A'C'+AD+C'D. The last term is covered by A'C' when A=0 and AD\nwhen A=1. A has this redundant term explicitly.",
@@ -793,6 +857,8 @@
  },
  {
   "n": 73,
+  "diagram": "diagrams/de-073.svg",
+  "diagramAlt": "Multiplexer with numbered data and select inputs.",
   "page": 15,
   "text": "A 4:1 MUX selected by A,B has inputs (C'+D',CD,0,1). Find the minterm indices of\nf(A,B,C,D).\nA. 0,1,2,7,11,12,13,14    B. 0,1,2,7,12,13,14,15\nC. 0,1,2,3,7,12,13,14,15    D. 1,2,3,7,12,13,14,15",
   "solution": "1. At AB=00, exclude CD=11 to obtain 0,1,2. At AB=01 only CD=11 works, giving 7.\n\n2. Address 10 contributes nothing. Address 11 contributes all four indices 12 to 15.",
@@ -804,6 +870,8 @@
  },
  {
   "n": 74,
+  "diagram": "diagrams/de-074.svg",
+  "diagramAlt": "Multiplexer with numbered data and select inputs.",
   "page": 15,
   "text": "A 4:1 MUX has inputs (A',C',A,C) and selects B',1. Find f.\nA. A⊕B    B. B⊕C    C. A⊕C    D. A⊙B",
   "solution": "1. The low select is fixed at 1, so only inputs 1 and 3 can be chosen.\n\n2. B=1 selects C' and B=0 selects C. This gives BC'+B'C.",
@@ -870,6 +938,8 @@
  },
  {
   "n": 80,
+  "diagram": "diagrams/de-080.svg",
+  "diagramAlt": "The five successive counter outputs form a repeating cycle.",
   "page": 17,
   "text": "A counter repeats 0,1,3,1,2,0,… . Which are true?\nA. MOD is 5. B. A 5 MHz input gives 1.25 MHz. C. A 5 MHz input gives 1 MHz. D. It\ncannot be designed using an asynchronous counter.",
   "solution": "1. The visible sequence repeats after five pulses. The two occurrences of 1 must correspond\nto different internal states because their successors are 3 and 2. The cycle rate is 5\nMHz/5=1 MHz.\n\n2. The lecture also marks D. A conventional ripple counter with only its raw count bits as\noutput cannot have two distinct successors for 1. Under that restriction use the lecture key.\n\n3. If output decoding is allowed, a ripple MOD-5 counter can visit internal counts 0,1,2,3,4 and\nmap them to 0,1,3,1,2. This is a counterexample to an unrestricted claim of impossibility.",
@@ -947,6 +1017,8 @@
  },
  {
   "n": 87,
+  "diagram": "diagrams/de-087.svg",
+  "diagramAlt": "Ripple counter with active-low clear driven by NAND.",
   "page": 18,
   "text": "Three JK stages with J=K=1 are positive-edge triggered and cascaded through Q to the\nnext clock. A three-input NAND of the Q outputs drives active-low clears. Identify the\nintended counter.\nA. MOD-3 ripple    B. MOD-5 ripple    C. MOD-7 ripple    D. MOD-7 synchronous",
   "solution": "1. Only the first stage receives the external clock, so this is a ripple arrangement. NAND\nasserts clear on 111.\n\n2. For the intended up count, 000 through 110 persist, giving seven states. The drawing\nshows positive edges driven by Q, which would count down and hit 111 from 000. Use\nfalling edges or complemented clocks for the intended sequence.",
@@ -958,6 +1030,8 @@
  },
  {
   "n": 88,
+  "diagram": "diagrams/de-088.svg",
+  "diagramAlt": "Four proposed clock divider circuits.",
   "page": 18,
   "text": "Obtain a symmetrical 100 µs square wave from a 10 µs square wave. Which circuit\nshould be used?\nA. Divide by 5    B. Divide by 2    C. Divide by 5 then 2    D. BCD counter",
   "solution": "1. Required period multiplication is 100/10=10. Divide by 5 first to get one event per 50 µs.\n\n2. Toggle a flip-flop at each event. Each level lasts 50 µs, ensuring 50% duty. A plain BCD\ncount does not specify a symmetric output.",
@@ -991,6 +1065,8 @@
  },
  {
   "n": 91,
+  "diagram": "diagrams/de-091.svg",
+  "diagramAlt": "Multiplexer with numbered data and select inputs. D stages share a clock.",
   "page": 19,
   "text": "A generator starts at y2 y1 y0=111. D2 is driven by a 4:1 MUX with data (0,1,1,0)\nselected by y1,y0. D1=y2 and D0=y1. Find decimal y after three common clock edges.",
   "solution": "1. The MUX gives y1⊕y0. Update all stages together to (y1⊕y0,y2,y1).\n\n2. From 111 the feedback is 0, giving 011. The next feedback is 0, giving 001. Then it is 1,\ngiving 100.",
@@ -1002,6 +1078,8 @@
  },
  {
   "n": 92,
+  "diagram": "diagrams/de-092.svg",
+  "diagramAlt": "Cascaded counters in signal flow order.",
   "page": 19,
   "text": "A 6 MHz clock drives cascaded MOD-2 and MOD-3 counters. Find the lowest frequency\nin kHz.",
   "solution": "1. After division by 2 the frequency is 3 MHz.\n\n2. Divide again by 3 to obtain 1 MHz. Convert MHz to kHz by multiplying by 1000.",
@@ -1036,6 +1114,8 @@
  },
  {
   "n": 95,
+  "diagram": "diagrams/de-095.svg",
+  "diagramAlt": "Three synchronous JK stages with feedback identified by Q labels.",
   "page": 19,
   "text": "Three synchronous JK stages have all K inputs high, J2=1, J1=Q0', J0=Q1. An AND of all\ncomplemented outputs produces z. Every N clocks z=1. Find N.\nA. 4    B. 5    C. 6    D. 7",
   "solution": "1. With K=1 the next bit is JQ'. The next state is therefore (Q2',Q0'Q1',Q1Q0').\n\n2. Trace from the detected state 000 through 110,001,100,010,101 and back to 000. Only\n000 makes z high.",
@@ -1047,6 +1127,8 @@
  },
  {
   "n": 96,
+  "diagram": "diagrams/de-096.svg",
+  "diagramAlt": "Ripple counter with Q2 routed through unknown logic to all clears.",
   "page": 20,
   "text": "Three falling-edge T stages with T=1 form a Q-clocked ripple chain. Q2 feeds logic\ndriving all active-high clears. For MOD-4, what logic is best?\nA. Three-input AND    B. Two-input AND    C. NOT    D. Wire",
   "solution": "1. The required stable count is 000,001,010,011. The first excluded count is 100.\n\n2. Q2 first goes high at 100. Connect it directly to clear so the counter returns to 000.",
@@ -1058,6 +1140,8 @@
  },
  {
   "n": 97,
+  "diagram": "diagrams/de-097.svg",
+  "diagramAlt": "Down counter drives three selects and active-high enable of an 8:1 MUX.",
   "page": 20,
   "text": "A four-bit down counter starts at 1111. An 8:1 MUX uses (A3,A2,A0) as selects and A1\nas active-high enable. Disabled output is zero. Which sequence starts at the initial\ncount?\nA. I7,0,I6,0,I5,0,…    B. I7,0,0,I6,0,0,I5,…\nC. I7,I6,I5,I4,I3,…    D. I7,I6,0,0,I5,I4,0,0,…",
   "solution": "1. 1111 and 1110 enable addresses 7 and 6. At 1101 and 1100, A1 is zero.\n\n2. 1011 and 1010 enable addresses 5 and 4. At 1001 and 1000 the output is disabled again.",
@@ -1069,6 +1153,8 @@
  },
  {
   "n": 98,
+  "diagram": "diagrams/de-098.svg",
+  "diagramAlt": "Ripple counter with control selecting Q or Q′ for the next clock.",
   "page": 20,
   "text": "A three-bit ripple counter uses positive-edge JK stages with J=K=1 and Q2 as MSB.\nEach following clock selects the preceding Q for control 0 or Q' for control 1. Which\ndirection results?\nA. Up for 0, down for 1    B. Down for 0, up for 1    C. Always up    D. Always down",
   "solution": "1. Control 0 passes rising Q edges. A low bit going from 0 to 1 triggers the next stage, as in\nborrowing during a down count.\n\n2. Control 1 passes rising Q' edges, corresponding to falling Q. This propagates carry when a\nbit goes from 1 to 0.",
@@ -1080,6 +1166,8 @@
  },
  {
   "n": 99,
+  "diagram": "diagrams/de-099.svg",
+  "diagramAlt": "MSB drives D and XOR. XOR of MSB and Q feeds the serial input.",
   "page": 20,
   "text": "An eight-bit left-shift register and an initially cleared D flip-flop share a clock. The\noutgoing MSB drives D and is XORed with Q to form the serial input. What does it\nimplement after eight shifts?\nA. Two's complement    B. One's complement    C. Excess-3    D. Gray code",
   "solution": "1. The first bit fed back is b7⊕0=b7. The flip-flop remembers b7.\n\n2. Next comes b6⊕b7, then b5⊕b6, continuing through b0⊕b1. These are precisely the\nreflected Gray bits.",
@@ -1114,6 +1202,8 @@
  },
  {
   "n": 102,
+  "diagram": "diagrams/de-102.svg",
+  "diagramAlt": "State transitions labelled by input A.",
   "page": 21,
   "text": "A two-state circuit holds state 0 or 1 on input A=0 and switches to the other state on\nA=1. Which statement is incorrect?\nA. A=0 holds. B. Q(next)=A⊕Q. C. A=1 toggles. D. Fixing A at 1 fixes the output\nregardless of clock pulses.",
   "solution": "1. The two self-loops show that zero preserves Q. The crossing transitions show that one\ncomplements it.\n\n2. This is XOR with A. With A held at 1 the sequence alternates every edge, contradicting D.",
@@ -1125,6 +1215,8 @@
  },
  {
   "n": 103,
+  "diagram": "diagrams/de-103.svg",
+  "diagramAlt": "Four T input networks. Q and Q′ feed back from the T flip-flop.",
   "page": 21,
   "text": "Which T input circuit implements a JK flip-flop? Q is the current output.\nA. (JQ'+KQ)'    B. (J+Q)(K+Q')    C. JQ+KQ'    D. (J+Q')(K+Q)",
   "solution": "1. A T stage needs 1 only for a change. When Q=0 it must toggle if J=1. When Q=1 it must\ntoggle if K=1.\n\n2. Thus T=JQ'+KQ. Test B at Q=0 to get J and at Q=1 to get K. Its extra expanded term JK is\nredundant.",
@@ -1136,6 +1228,8 @@
  },
  {
   "n": 104,
+  "diagram": "diagrams/de-104.svg",
+  "diagramAlt": "Multiplexer with numbered data and select inputs.",
   "page": 21,
   "text": "A 2:1 MUX feeds its output Q to data input 0. Input 1 receives external data D and S is\nthe select. What is its equivalent?\nA. D flip-flop    B. D latch    C. Half adder    D. Demultiplexer",
   "solution": "1. For S=0, the feedback path retains Q. For S=1, Q follows D continuously.\n\n2. The enable acts throughout a level, so no clock edge is required.",
@@ -1147,6 +1241,8 @@
  },
  {
   "n": 105,
+  "diagram": "diagrams/de-105.svg",
+  "diagramAlt": "Q₁ drives D and Q₀ drives T on the same clock.",
   "page": 21,
   "text": "A T stage Q1 receives Q0 from a D stage. The D input receives Q1. Both share the\nclock and start at 11. Find Q1 Q0 after edges 3 and 4.\nA. 11,00    B. 11,01    C. 00,01    D. 01,01",
   "solution": "1. Use old values on the common edge. The next pair is (Q1⊕Q0,Q1).\n\n2. Trace 11 → 01 → 10 → 11 → 01. Read the third and fourth results.",
@@ -1158,6 +1254,8 @@
  },
  {
   "n": 106,
+  "diagram": "diagrams/de-106.svg",
+  "diagramAlt": "Two serial streams pass through D stages. A third D stage stores the carry.",
   "page": 22,
   "text": "Two four-bit parallel-in serial-out registers contain 1011 and 0011, LSB first. Each\nfeeds a D stage before a full adder. Carry out is stored in a D stage for carry in. All D\nstages start cleared. Find the decimal value of the pair S Cout after two clock pulses.",
   "solution": "1. At edge 1 both input stages capture 1 and the carry stage captures the initial 0. Thus\n1+1+0=2 gives S=0 and carry=1.\n\n2. At edge 2 the next bits are again 1,1. The stored carry is now 1, so 1+1+1=3. Read the\npair in the requested order.",
@@ -1169,6 +1267,8 @@
  },
  {
   "n": 107,
+  "diagram": "diagrams/de-107.svg",
+  "diagramAlt": "Cascaded counters in signal flow order.",
   "page": 22,
   "text": "Counters MOD M, N and P are cascaded with input frequency f. What is the overall\nmodulus and output Y?\nA. M+N+P, f/(M+N+P)    B. MNP, f/M+f/N+f/P    C. MNP, f/(MNP)    D. Cannot count",
   "solution": "1. Each completed M-cycle advances the second counter once. One second-stage cycle\ntherefore takes MN input pulses.\n\n2. P such cycles advance the chain through all MNP states. Divide the original frequency by\nthis product.",
@@ -1180,6 +1280,8 @@
  },
  {
   "n": 108,
+  "diagram": "diagrams/de-108.svg",
+  "diagramAlt": "Gate connections for SI as specified in the question.",
   "page": 22,
   "text": "A four-bit right-shift register starts at Q3 Q2 Q1 Q0=1010. Serial feedback is OR of\nNAND(Q3,Q2) and XNOR(Q1,Q0). How many pulses first produce 1011?\nA. 2    B. 3    C. 4    D. 5",
   "solution": "1. At 1010, NAND(1,0)=1. Shift in 1 to get 1101. Now NAND(1,1)=0 and XNOR(0,1)=0.\n\n2. Shift in 0 to get 0110. Its first two bits give NAND=1. Shift in 1 to get 1011. Check each\npulse using the old register contents. The feedback bits are 1, 0, 1.",
@@ -1191,6 +1293,8 @@
  },
  {
   "n": 109,
+  "diagram": "diagrams/de-109.svg",
+  "diagramAlt": "Three synchronous JK stages with feedback identified by Q labels.",
   "page": 22,
   "text": "Three synchronous JK stages have J2=1, J1=Q0', J0=Q1 and all K inputs high. Starting\nat Q2 Q1 Q0=001, how many clocks are needed to reach 000?",
   "solution": "1. With K high, each next bit equals its J input AND its own complemented current bit. Thus\nthe next word is (Q2',Q0'Q1',Q1Q0').\n\n2. Apply the rule simultaneously. The trace is 001 → 100 → 010 → 101 → 000.",
@@ -1202,6 +1306,8 @@
  },
  {
   "n": 110,
+  "diagram": "diagrams/de-110.svg",
+  "diagramAlt": "Q0 shifts toward Q3. The complemented four-bit parity signal F drives D0.",
   "page": 22,
   "text": "Four D stages start at Q3 Q2 Q1 Q0=1010. D3=Q2, D2=Q1, D1=Q0 and D0 is the\ninverted XOR of all four bits. Which clock counts return to the initial state?\nA. 4    B. 5    C. 8    D. 10",
   "solution": "1. Insert 1 on even parity and 0 on odd parity. Shift left in the stated order.\n\n2. The successive states are 0101,1011,0110,1101,1010. The first return is after five pulses,\nso every multiple of five works.",
@@ -1312,6 +1418,8 @@
  },
  {
   "n": 120,
+  "diagram": "diagrams/de-120.svg",
+  "diagramAlt": "D flip-flop and XOR with one possible input waveform. Din transitions lag rising edges by 0.15 periods.",
   "page": 24,
   "text": "A positive-edge D flip-flop samples Din. X is the XOR of Din and Q, with levels 3.3 V\nand 0 V. The bit and clock periods are equal. A possible data transition occurs 0.15\nperiods after each rising edge with probability 0.3 per period. Assume ideal devices.\nFind the mean voltage at X to two decimal places.",
   "solution": "1. At the edge Q captures Din, making X low. If Din changes, X stays high for the remaining\n1−0.15=0.85 of that period. With no transition it stays low.\n\n2. Mean high fraction is 0.3×0.85=0.255. Multiply by 3.3 V to obtain 0.8415 V before\nrounding.",
@@ -1336,6 +1444,8 @@
  },
  {
   "n": 122,
+  "diagram": "diagrams/de-122.svg",
+  "diagramAlt": "Weighted resistor DAC with inverting op-amp and 1 kΩ feedback.",
   "page": 25,
   "text": "In an inverting weighted-resistor DAC, inputs D,C,B,A switch between 0 and 5 V\nthrough 1,2,4,8 kΩ respectively. Feedback is 1 kΩ and the noninverting input is\ngrounded. What is the weight of B in volts?",
   "solution": "1. B alone at 5 V drives 5 V/4 kΩ=1.25 mA into the virtual ground.\n\n2. Multiply by 1 kΩ feedback. The inverting amplifier gives a negative output step, while bit\nweight usually denotes its magnitude.",
@@ -1394,6 +1504,8 @@
  },
  {
   "n": 127,
+  "diagram": "diagrams/de-127.svg",
+  "diagramAlt": "Four trial code sequences, read from left to right.",
   "page": 26,
   "text": "A four-bit SAR ADC has full scale 15 V. Which sequence of trial codes occurs for 5.25\nV?\nA. 1000 → 0100 → 0101 → 0101    B. 1000 → 1100 → 1110 → 1111\nC. 1000 → 0100 → 0110 → 0101    D. 1000 → 0100 → 0110 → 0110",
   "solution": "1. With 15 V at code 15 each step is 1 V. Reject the 8 V trial and retain the 4 V trial.\n\n2. Try 4+2=6 V and reject it. Try 4+1=5 V and retain it.",
@@ -1416,6 +1528,8 @@
  },
  {
   "n": 129,
+  "diagram": "diagrams/de-129.svg",
+  "diagramAlt": "CMOS transistor network. Gate bubbles denote pMOS.",
   "page": 26,
   "text": "In static CMOS, the pull-down network has A and B in parallel, in series with C. This\npath is in parallel with transistor D. The pull-up is its dual. Find F.\nA. (A+B)C+D    B. [(AB+C)D]'    C. [(A+B)C+D]'    D. (AB+C)D",
   "solution": "1. Parallel nMOS branches conduct for OR, series for AND. The path to ground conducts for\n(A+B)C+D.\n\n2. Conduction drives F low. Complement the whole pull-down condition.",
@@ -1427,6 +1541,8 @@
  },
  {
   "n": 130,
+  "diagram": "diagrams/de-130.svg",
+  "diagramAlt": "CMOS transistor network. Gate bubbles denote pMOS. Four candidate gate networks below.",
   "page": 27,
   "text": "A CMOS pull-up has series A,B in parallel with C. The pull-down has C in series with\nparallel A,B. Choose all equivalent circuits. Let u=NOR(A,B), v=NOR(C,C).\nA. AND(u,v)    B. OR(AND(A',B'),AND(C',C'))\nC. NAND(u',v')    D. OR(NAND(A,B),v)",
   "solution": "1. Pull-down conduction is C(A+B), so Y=[C(A+B)]'=C'+A'B'. Option B implements this\ndirectly.\n\n2. u=A'B' and v=C'. By De Morgan, NAND(u',v')=u+v, so C also works. A multiplies the terms\nand D uses (AB)' instead of (A+B)'.",
@@ -1438,6 +1554,8 @@
  },
  {
   "n": 131,
+  "diagram": "diagrams/de-131.svg",
+  "diagramAlt": "CMOS transistor network. Gate bubbles denote pMOS.",
   "page": 27,
   "text": "The CMOS pull-up has parallel series paths with pMOS gates (X',Y) and (X,Y'). The\npull-down has parallel series paths with nMOS gates (X',Y') and (X,Y). Identify f(X,Y).\nA. NOR    B. AND    C. NAND    D. XOR",
   "solution": "1. pMOS conducts on low gate voltage. The first path supplies a high for X=1,Y=0 and the\nother for X=0,Y=1.\n\n2. The pull-down conducts at 00 and 11. Hence the output is high exactly for different inputs.",
@@ -1449,6 +1567,8 @@
  },
  {
   "n": 132,
+  "diagram": "diagrams/de-132.svg",
+  "diagramAlt": "State transitions labelled by input/output, starting at a.",
   "page": 27,
   "text": "Identify the detector starting at a. Entries are next state/output.\nState       a       b       c       d\nInput 0    b/0     c/0     c/0     b/1\nInput 1    a/0     a/0     d/0     a/0\nA. Overlapping 0011    B. Non-overlapping 0010\nC. Overlapping 0001    D. Overlapping 0010",
   "solution": "1. Follow the shortest path to output 1. From a, two zeros reach c, a one reaches d and a zero\ntakes d to b with output 1.\n\n2. At b a leading zero is already remembered. The final zero can therefore begin another\noccurrence.",
@@ -1460,6 +1580,8 @@
  },
  {
   "n": 133,
+  "diagram": "diagrams/de-133.svg",
+  "diagramAlt": "State transitions labelled by input/output, starting at a.",
   "page": 27,
   "text": "Starting at a, how many times does the output go high for\n101101101011011011011101011011010? Entries are next state/output.\nState       a       b       c       d\nInput 0    a/0     a/0     d/0     a/0\nInput 1    b/0     c/0     c/0     a/1",
   "solution": "1. The path a → b → c → d → a reads 1101 and pulses on its last bit. Additional ones keep the\nmachine in c. A detection resets to a.\n\n2. Read left to right, restarting after each pulse. The matches end at bit positions\n6,14,20,24,29, counting from 1.",
@@ -1471,6 +1593,8 @@
  },
  {
   "n": 134,
+  "diagram": "diagrams/de-134.svg",
+  "diagramAlt": "State transitions labelled by input/output, starting at S0.",
   "page": 28,
   "text": "An overlapping three-bit sequence detector starts at S0. For input 10101101001101,\nleftmost bit first, how many times is Out=1? Entries are next state/output.\nState       S0       S1       S2       S3\nInput 0    S0/0     S2/0     S0/0     S2/0\nInput 1    S1/0     S1/0     S3/1     S1/0",
   "solution": "1. The first pulse path reads 101. S3 keeps the last 1 available, so a following 01 can cause\nanother pulse.\n\n2. The matching windows span 1–3, 3–5, 6–8 and 12–14. The first two share a bit.",
@@ -1482,6 +1606,8 @@
  },
  {
   "n": 135,
+  "diagram": "diagrams/de-135.svg",
+  "diagramAlt": "Common-clock register paths with combinational delays in nanoseconds.",
   "page": 28,
   "text": "Two edge-triggered stages share a clock. Q1 drives D2 directly and Q2 passes through\na 1 ns AND gate with an external input back to D1. Each flip-flop has setup 2 ns, hold 0\nns and clock-to-Q 2 ns. Find the maximum frequency in MHz without setup violations.",
   "solution": "1. The direct path needs 2+0+2=4 ns. The feedback path needs 2+1+2=5 ns including\ndestination setup.\n\n2. Use the larger time with zero skew. Frequency in MHz equals 1000 divided by period in ns.",
@@ -1494,6 +1620,8 @@
  },
  {
   "n": 136,
+  "diagram": "diagrams/de-136.svg",
+  "diagramAlt": "Common-clock register paths with combinational delays in nanoseconds.",
   "page": 28,
   "text": "Find the maximum clock frequency for three common-clock registers. Times in ns are\nlisted as (clock-to-Q, setup, hold). R0=(4,2,1), R1=(5,3,2), R2=(6,1,1). A 2 ns block\nfrom Q0 drives D1 and also feeds a 3 ns block with Q1 driving D2. Q2 returns to D0\nthrough 1 ns.",
   "solution": "1. For Q0 to D1 allow 4+2+3=9 ns. From Q1 to D2 allow 5+3+1=9 ns. Q2 to D0 needs\n6+1+2=9 ns.\n\n2. The branch bypassing R1 traverses both blocks. Q0 to D2 needs 4+2+3+1=10 ns. Under\nthe fixed-delay model all arrivals also exceed hold times.",
@@ -1506,6 +1634,8 @@
  },
  {
   "n": 137,
+  "diagram": "diagrams/de-137.svg",
+  "diagramAlt": "Common-clock register paths with combinational delays in nanoseconds.",
   "page": 28,
   "text": "Find the maximum working clock frequency. Three common falling-edge stages have\n(clock-to-Q, setup, hold) in ns of (1,2,2), (2,2,2), (3,2,1). Q0 drives D1 and Q1 drives D2\ndirectly. A 2 ns NOR of Q1,Q2 drives D0.\nA. 250 MHz    B. 142.86 MHz    C. 333.33 MHz    D. Does not exist",
   "solution": "1. The longest setup path is Q2 through NOR to D0, needing 3+2+2=7 ns. This gives a\nsetup-only limit of 142.86 MHz.\n\n2. Check hold independently. Q0 can change D1 after just 1 ns, but D1 must remain stable for\n2 ns. Increasing the period cannot delay this same-edge arrival.",

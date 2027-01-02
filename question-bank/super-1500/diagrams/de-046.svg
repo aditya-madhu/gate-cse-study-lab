@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="455" viewBox="0 0 770 455" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Karnaugh map with C rows and AB columns. Circuit options A–D below.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<g transform="translate(192 5)">
+<text x="43" y="23.1" font-size="15" text-anchor="middle" fill="#00695c" stroke="none">C / AB</text>
+<text x="109.0" y="23.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">00</text>
+<text x="161.0" y="23.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">01</text>
+<text x="213.0" y="23.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">11</text>
+<text x="265.0" y="23.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">10</text>
+<text x="52" y="60.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">0</text>
+<rect x="83" y="35" width="52" height="40" rx="4" fill="#f1f7fc"/>
+<text x="109.0" y="60.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1</text>
+<rect x="135" y="35" width="52" height="40" rx="4" fill="#f1f7fc"/>
+<text x="161.0" y="60.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1</text>
+<rect x="187" y="35" width="52" height="40" rx="4" fill="#f1f7fc"/>
+<text x="213.0" y="60.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0</text>
+<rect x="239" y="35" width="52" height="40" rx="4" fill="#f1f7fc"/>
+<text x="265.0" y="60.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0</text>
+<text x="52" y="100.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">1</text>
+<rect x="83" y="75" width="52" height="40" rx="4" fill="#f1f7fc"/>
+<text x="109.0" y="100.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0</text>
+<rect x="135" y="75" width="52" height="40" rx="4" fill="#f1f7fc"/>
+<text x="161.0" y="100.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1</text>
+<rect x="187" y="75" width="52" height="40" rx="4" fill="#f1f7fc"/>
+<text x="213.0" y="100.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1</text>
+<rect x="239" y="75" width="52" height="40" rx="4" fill="#f1f7fc"/>
+<text x="265.0" y="100.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0</text>
+</g>
+<g transform="translate(0 140)">
+<text x="12" y="71.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">A</text>
+<text x="166" y="23.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A&#x27;</text>
+<text x="64" y="59.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">B</text>
+<text x="64" y="95.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">C</text>
+<path d="M70 54 H153 V62.0 H172" stroke="#18334d" fill="none"/>
+<path d="M70 90 H153 V82.0 H172" stroke="#18334d" fill="none"/>
+<g transform="translate(172 72)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M172 18 H255 V35.0 H274" stroke="#18334d" fill="none"/>
+<path d="M232 72 H255 V55.0 H274" stroke="#18334d" fill="none"/>
+<g transform="translate(274 45)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M334 45h24" stroke="#18334d" fill="none"/>
+</g>
+<g transform="translate(385 140)">
+<text x="12" y="71.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">B</text>
+<text x="166" y="23.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A&#x27;</text>
+<text x="64" y="59.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">B</text>
+<text x="64" y="95.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">C</text>
+<path d="M70 54 H153 V62.0 H172" stroke="#18334d" fill="none"/>
+<path d="M70 90 H153 V82.0 H172" stroke="#18334d" fill="none"/>
+<g transform="translate(172 72)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M172 18 H255 V35.0 H276" stroke="#18334d" fill="none"/>
+<path d="M232 72 H255 V55.0 H276" stroke="#18334d" fill="none"/>
+<g transform="translate(274 45)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M334 45h24" stroke="#18334d" fill="none"/>
+</g>
+<g transform="translate(0 300)">
+<text x="12" y="71.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">C</text>
+<text x="64" y="23.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A&#x27;</text>
+<text x="64" y="59.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">C&#x27;</text>
+<path d="M70 18 H153 V26.0 H172" stroke="#18334d" fill="none"/>
+<path d="M70 54 H153 V46.0 H172" stroke="#18334d" fill="none"/>
+<g transform="translate(172 36)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<text x="64" y="95.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">B</text>
+<text x="64" y="131.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">C</text>
+<path d="M70 90 H153 V98.0 H172" stroke="#18334d" fill="none"/>
+<path d="M70 126 H153 V118.0 H172" stroke="#18334d" fill="none"/>
+<g transform="translate(172 108)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M232 36 H255 V62.0 H276" stroke="#18334d" fill="none"/>
+<path d="M232 108 H255 V82.0 H276" stroke="#18334d" fill="none"/>
+<g transform="translate(274 72)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M334 72h24" stroke="#18334d" fill="none"/>
+</g>
+<g transform="translate(385 300)">
+<text x="12" y="71.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">D</text>
+<text x="64" y="23.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A&#x27;</text>
+<text x="64" y="59.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">C</text>
+<path d="M70 18 H153 V26.0 H172" stroke="#18334d" fill="none"/>
+<path d="M70 54 H153 V46.0 H172" stroke="#18334d" fill="none"/>
+<g transform="translate(172 36)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<text x="64" y="95.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">B</text>
+<text x="64" y="131.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">C</text>
+<path d="M70 90 H153 V98.0 H172" stroke="#18334d" fill="none"/>
+<path d="M70 126 H153 V118.0 H172" stroke="#18334d" fill="none"/>
+<g transform="translate(172 108)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M232 36 H255 V62.0 H276" stroke="#18334d" fill="none"/>
+<path d="M232 108 H255 V82.0 H276" stroke="#18334d" fill="none"/>
+<g transform="translate(274 72)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M334 72h24" stroke="#18334d" fill="none"/>
+</g>
+</svg>

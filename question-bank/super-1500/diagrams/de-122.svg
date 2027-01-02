@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="585" height="380" viewBox="0 0 585 380" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Weighted resistor DAC with inverting op-amp and 1 kΩ feedback.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<text x="37" y="111.8" font-size="20" text-anchor="middle" fill="#075e91" stroke="none">D</text>
+<path d="M55 105H120 M204 105H270" stroke="#18334d" fill="none"/>
+<path d="M120 105h12l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9h12" stroke="#18334d" fill="none"/>
+<text x="163" y="86.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">1 kΩ</text>
+<circle cx="270" cy="105" r="3" fill="#18334d"/>
+<text x="37" y="179.8" font-size="20" text-anchor="middle" fill="#075e91" stroke="none">C</text>
+<path d="M55 173H120 M204 173H270" stroke="#18334d" fill="none"/>
+<path d="M120 173h12l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9h12" stroke="#18334d" fill="none"/>
+<text x="163" y="154.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">2 kΩ</text>
+<circle cx="270" cy="173" r="3" fill="#18334d"/>
+<text x="37" y="247.8" font-size="20" text-anchor="middle" fill="#075e91" stroke="none">B</text>
+<path d="M55 241H120 M204 241H270" stroke="#18334d" fill="none"/>
+<path d="M120 241h12l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9h12" stroke="#18334d" fill="none"/>
+<text x="163" y="222.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">4 kΩ</text>
+<circle cx="270" cy="241" r="3" fill="#18334d"/>
+<text x="37" y="315.8" font-size="20" text-anchor="middle" fill="#075e91" stroke="none">A</text>
+<path d="M55 309H120 M204 309H270" stroke="#18334d" fill="none"/>
+<path d="M120 309h12l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9h12" stroke="#18334d" fill="none"/>
+<text x="163" y="290.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">8 kΩ</text>
+<circle cx="270" cy="309" r="3" fill="#18334d"/>
+<path d="M270 309V45H350 M434 45H490V190 M270 173H344 M344 135V245L450 190Z M450 190H530 M344 211H309V254m-16 0h32m-25 7h18m-12 7h6" stroke="#18334d" fill="none"/>
+<circle cx="490" cy="190" r="3" fill="#18334d"/>
+<text x="362" y="178.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">−</text>
+<text x="362" y="216.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">+</text>
+<path d="M350 45h12l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9h12" stroke="#18334d" fill="none"/>
+<text x="393" y="26.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">1 kΩ</text>
+<text x="550" y="195.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">Vo</text>
+<text x="175" y="360.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D, C, B, A switch between 0 and 5 V</text>
+</svg>

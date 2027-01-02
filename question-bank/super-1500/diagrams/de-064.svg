@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="275" viewBox="0 0 530 275" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Q2 and Q3 drive the MUX selected by Q4.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<rect x="75" y="15" width="125" height="240" rx="4" fill="#e6f5ff"/>
+<text x="135" y="117.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">3 : 8</text>
+<text x="135" y="145.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Decoder</text>
+<text x="24" y="80.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">x</text>
+<path d="M40 75H75" stroke="#18334d" fill="none"/>
+<text x="24" y="140.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">y</text>
+<path d="M40 135H75" stroke="#18334d" fill="none"/>
+<text x="24" y="200.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">z</text>
+<path d="M40 195H75" stroke="#18334d" fill="none"/>
+<text x="180" y="34.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">Q0</text>
+<path d="M200 30h35" stroke="#18334d" fill="none"/>
+<text x="180" y="64.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">Q1</text>
+<path d="M200 60h35" stroke="#18334d" fill="none"/>
+<text x="180" y="94.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">Q2</text>
+<path d="M200 90h35" stroke="#18334d" fill="none"/>
+<text x="180" y="124.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">Q3</text>
+<path d="M200 120h35" stroke="#18334d" fill="none"/>
+<text x="180" y="154.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">Q4</text>
+<path d="M200 150h35" stroke="#18334d" fill="none"/>
+<text x="180" y="184.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">Q5</text>
+<path d="M200 180h35" stroke="#18334d" fill="none"/>
+<text x="180" y="214.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">Q6</text>
+<path d="M200 210h35" stroke="#18334d" fill="none"/>
+<text x="180" y="244.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">Q7</text>
+<path d="M200 240h35" stroke="#18334d" fill="none"/>
+<g transform="translate(345 70)">
+<rect x="0" y="0" width="108" height="80" rx="4" fill="#e6f5ff"/>
+<path d="M-40 20H0" stroke="#18334d" fill="none"/>
+<text x="15" y="24.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I0</text>
+<path d="M-40 60H0" stroke="#18334d" fill="none"/>
+<text x="15" y="64.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I1</text>
+<text x="68" y="36.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">2:1</text>
+<text x="68" y="55.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">MUX</text>
+<path d="M54.0 80v23" stroke="#18334d" fill="none"/>
+<text x="54.0" y="74.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S0</text>
+<path d="M108 40.0h34" stroke="#18334d" fill="none"/>
+<text x="154" y="45.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">y</text>
+</g>
+<path d="M235 90H305 M235 120h35v10h35 M235 150h17v23H399" stroke="#18334d" fill="none"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="265" viewBox="0 0 510 265" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Two NAND branches feed a NAND with both inputs inverted.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<text x="45" y="37.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A&#x27;</text>
+<text x="45" y="73.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">B</text>
+<path d="M51 32 H134 V40.0 H153" stroke="#18334d" fill="none"/>
+<path d="M51 68 H134 V60.0 H153" stroke="#18334d" fill="none"/>
+<g transform="translate(153 50)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<text x="147" y="109.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">B</text>
+<path d="M213 50 H236 V67.0 H255" stroke="#18334d" fill="none"/>
+<path d="M153 104 H236 V87.0 H255" stroke="#18334d" fill="none"/>
+<g transform="translate(255 77)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<text x="329" y="68.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">u</text>
+<path d="M315 77H350V114H380" stroke="#18334d" fill="none"/>
+<circle cx="385" cy="114" r="5" fill="white"/>
+<text x="45" y="162.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">A</text>
+<text x="45" y="198.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">B&#x27;</text>
+<path d="M51 157 H134 V165.0 H153" stroke="#18334d" fill="none"/>
+<path d="M51 193 H134 V185.0 H153" stroke="#18334d" fill="none"/>
+<g transform="translate(153 175)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<text x="147" y="234.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">B&#x27;</text>
+<path d="M213 175 H236 V192.0 H255" stroke="#18334d" fill="none"/>
+<path d="M153 229 H236 V212.0 H255" stroke="#18334d" fill="none"/>
+<g transform="translate(255 202)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<text x="329" y="193.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">v</text>
+<path d="M315 202H350V134H380" stroke="#18334d" fill="none"/>
+<circle cx="385" cy="134" r="5" fill="white"/>
+<g transform="translate(390 124)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<path d="M450 124h22" stroke="#18334d" fill="none"/>
+<text x="485" y="129.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">y</text>
+</svg>

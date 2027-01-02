@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="150" viewBox="0 0 360 150" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Full adder with complemented z input.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<text x="38" y="40.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">x</text>
+<path d="M56 35H110" stroke="#18334d" fill="none"/>
+<text x="38" y="80.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">y</text>
+<path d="M56 75H110" stroke="#18334d" fill="none"/>
+<text x="38" y="120.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">z&#x27;</text>
+<path d="M56 115H110" stroke="#18334d" fill="none"/>
+<rect x="110" y="12" width="125" height="126" rx="4" fill="#e6f5ff"/>
+<text x="172" y="80.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Full adder</text>
+<path d="M235 45h40 M235 105h40" stroke="#18334d" fill="none"/>
+<text x="310" y="50.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Sum</text>
+<text x="310" y="110.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Carry</text>
+</svg>

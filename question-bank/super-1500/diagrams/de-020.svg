@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="0 0 420 140" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>First three XOR stages. A feeds the lower input of every gate.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<g transform="translate(65 55)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M-12 -23 Q5 0 -12 23" stroke="#18334d" fill="none"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<text x="90" y="21.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">1</text>
+<path d="M44 115V65H67" stroke="#18334d" fill="none"/>
+<circle cx="44" cy="115" r="3" fill="#18334d"/>
+<g transform="translate(182 55)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M-12 -23 Q5 0 -12 23" stroke="#18334d" fill="none"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<text x="207" y="21.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">2</text>
+<path d="M161 115V65H184" stroke="#18334d" fill="none"/>
+<circle cx="161" cy="115" r="3" fill="#18334d"/>
+<path d="M125 55h20V45H184" stroke="#18334d" fill="none"/>
+<g transform="translate(299 55)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M-12 -23 Q5 0 -12 23" stroke="#18334d" fill="none"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<text x="324" y="21.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">3</text>
+<path d="M278 115V65H301" stroke="#18334d" fill="none"/>
+<circle cx="278" cy="115" r="3" fill="#18334d"/>
+<path d="M242 55h20V45H301" stroke="#18334d" fill="none"/>
+<path d="M32 45H67 M32 115H290 M359 55H383" stroke="#18334d" fill="none"/>
+<text x="19" y="50.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">A&#x27;</text>
+<text x="19" y="120.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">A</text>
+<text x="399" y="60.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">…</text>
+</svg>

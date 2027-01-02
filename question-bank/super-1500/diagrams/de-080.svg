@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="120" viewBox="0 0 392 120" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>The five successive counter outputs form a repeating cycle.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<circle cx="40" cy="47" r="21" fill="#e6f5ff"/>
+<text x="40" y="52.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">0</text>
+<path d="M61 47h36l-8 -5m8 5l-8 5" stroke="#18334d" fill="none"/>
+<circle cx="118" cy="47" r="21" fill="#e6f5ff"/>
+<text x="118" y="52.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1</text>
+<path d="M139 47h36l-8 -5m8 5l-8 5" stroke="#18334d" fill="none"/>
+<circle cx="196" cy="47" r="21" fill="#e6f5ff"/>
+<text x="196" y="52.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">3</text>
+<path d="M217 47h36l-8 -5m8 5l-8 5" stroke="#18334d" fill="none"/>
+<circle cx="274" cy="47" r="21" fill="#e6f5ff"/>
+<text x="274" y="52.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">1</text>
+<path d="M295 47h36l-8 -5m8 5l-8 5" stroke="#18334d" fill="none"/>
+<circle cx="352" cy="47" r="21" fill="#e6f5ff"/>
+<text x="352" y="52.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">2</text>
+<path d="M352 68V98H40V68l-5 8m5 -8l5 8" stroke="#18334d" fill="none"/>
+</svg>

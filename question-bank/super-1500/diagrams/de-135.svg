@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Common-clock register paths with combinational delays in nanoseconds.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<rect x="110" y="120" width="108" height="88" rx="4" fill="#e6f5ff"/>
+<text x="164" y="146.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">FF 1</text>
+<text x="128" y="180.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D</text>
+<text x="196" y="180.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Q</text>
+<path d="M164 208V252 M155 208l9 -11 9 11" stroke="#18334d" fill="none"/>
+<circle cx="164" cy="252" r="3" fill="#18334d"/>
+<rect x="345" y="120" width="108" height="88" rx="4" fill="#e6f5ff"/>
+<text x="399" y="146.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">FF 2</text>
+<text x="363" y="180.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D</text>
+<text x="431" y="180.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Q</text>
+<path d="M399 208V252 M390 208l9 -11 9 11" stroke="#18334d" fill="none"/>
+<circle cx="399" cy="252" r="3" fill="#18334d"/>
+<path d="M218 175H345" stroke="#18334d" fill="none"/>
+<path d="M55 252H399" stroke="#18334d" fill="none"/>
+<text x="31" y="257.1" font-size="15" text-anchor="middle" fill="#075e91" stroke="none">CLK</text>
+<path d="M453 175H490V65H335 M275 55H50V175H110 M335 45H403" stroke="#18334d" fill="none"/>
+<text x="428" y="50.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">In</text>
+<g transform="translate(335 55) scale(-1 1)">
+<g transform="translate(0 0)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+</g>
+<text x="305" y="101.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">1 ns</text>
+</svg>

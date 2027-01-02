@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="330" viewBox="0 0 590 330" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Two serial streams pass through D stages. A third D stage stores the carry.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<rect x="20" y="23" width="140" height="54" rx="4" fill="#e6f5ff"/>
+<text x="90.0" y="55.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">PISO  1011</text>
+<rect x="214" y="23" width="78" height="54" rx="4" fill="#e6f5ff"/>
+<text x="253.0" y="55.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D   Q</text>
+<path d="M160 50H214 M292 50H365" stroke="#18334d" fill="none"/>
+<rect x="20" y="113" width="140" height="54" rx="4" fill="#e6f5ff"/>
+<text x="90.0" y="145.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">PISO  0011</text>
+<rect x="214" y="113" width="78" height="54" rx="4" fill="#e6f5ff"/>
+<text x="253.0" y="145.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D   Q</text>
+<path d="M160 140H214 M292 140H365" stroke="#18334d" fill="none"/>
+<rect x="365" y="22" width="136" height="200" rx="4" fill="#e6f5ff"/>
+<text x="433" y="101.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Full adder</text>
+<text x="392" y="193.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Cin</text>
+<text x="469" y="193.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Cout</text>
+<path d="M501 50h46 M501 188H547V280H420 M314 280H286V188H365" stroke="#18334d" fill="none"/>
+<text x="563" y="55.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">S</text>
+<rect x="314" y="253" width="106" height="54" rx="4" fill="#e6f5ff"/>
+<text x="367.0" y="285.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Q    FF    D</text>
+<text x="146" y="250.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">Common clock</text>
+<text x="146" y="276.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">LSB first</text>
+</svg>

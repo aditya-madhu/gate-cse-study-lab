@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="320" viewBox="0 0 460 320" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Circuit I above circuit II, with outputs f₁ and f₂.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<text x="60" y="28.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x&#x27;</text>
+<text x="60" y="64.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">y</text>
+<path d="M66 23 H149 V31.0 H168" stroke="#18334d" fill="none"/>
+<path d="M66 59 H149 V51.0 H168" stroke="#18334d" fill="none"/>
+<g transform="translate(168 41)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<text x="60" y="100.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">y</text>
+<text x="60" y="136.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">z</text>
+<path d="M66 95 H149 V103.0 H168" stroke="#18334d" fill="none"/>
+<path d="M66 131 H149 V123.0 H168" stroke="#18334d" fill="none"/>
+<g transform="translate(168 113)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<path d="M228 41 H251 V67.0 H270" stroke="#18334d" fill="none"/>
+<path d="M228 113 H251 V87.0 H270" stroke="#18334d" fill="none"/>
+<g transform="translate(270 77)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<path d="M330 77h24" stroke="#18334d" fill="none"/>
+<path d="M354 77v-17l30 17 -30 17v-17 M394 77h20" stroke="#18334d" fill="none"/>
+<circle cx="389" cy="77" r="5" fill="white"/>
+<text x="430" y="82.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">f₁</text>
+<text x="60" y="188.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">y</text>
+<text x="60" y="224.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">z</text>
+<path d="M66 183 H149 V191.0 H168" stroke="#18334d" fill="none"/>
+<path d="M66 219 H149 V211.0 H168" stroke="#18334d" fill="none"/>
+<g transform="translate(168 201)">
+<path d="M0 -23 H27 A23 23 0 0 1 27 23 H0Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<text x="60" y="260.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x</text>
+<text x="60" y="296.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">y&#x27;</text>
+<path d="M66 255 H149 V263.0 H170" stroke="#18334d" fill="none"/>
+<path d="M66 291 H149 V283.0 H170" stroke="#18334d" fill="none"/>
+<g transform="translate(168 273)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<path d="M228 201 H251 V227.0 H272" stroke="#18334d" fill="none"/>
+<path d="M228 273 H251 V247.0 H272" stroke="#18334d" fill="none"/>
+<g transform="translate(270 237)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<circle cx="55" cy="0" r="5" fill="white"/>
+</g>
+<path d="M330 237h24" stroke="#18334d" fill="none"/>
+<text x="360" y="242.78" font-size="17" text-anchor="start" fill="#00695c" stroke="none">f₂</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>D flip-flop and XOR with one possible input waveform. Din transitions lag rising edges by 0.15 periods.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<rect x="115" y="68" width="110" height="54" rx="4" fill="#e6f5ff"/>
+<text x="170.0" y="100.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">D    FF    Q</text>
+<path d="M60 95H115 M85 95V25H292V65H332 M225 95H285V85H332 M170 122v25" stroke="#18334d" fill="none"/>
+<circle cx="85" cy="95" r="3" fill="#18334d"/>
+<text x="35" y="100.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">Din</text>
+<text x="170" y="168.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">CLK</text>
+<g transform="translate(330 75)">
+<path d="M-5 -23 Q30 -23 50 0 Q30 23 -5 23 Q12 0 -5 -23Z" stroke="#18334d" fill="#e6f5ff"/>
+<path d="M-12 -23 Q5 0 -12 23" stroke="#18334d" fill="none"/>
+<path d="M50 0H60" stroke="#18334d" fill="none"/>
+</g>
+<path d="M390 75h36" stroke="#18334d" fill="none"/>
+<text x="445" y="80.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">X</text>
+<text x="48" y="224.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">CLK</text>
+<text x="48" y="289.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">Din</text>
+<path d="M86 235H116V205H196V235H276V205H356V235H436V205H475 M86 299H140V269H300V299H460V269H475" stroke="#18334d" fill="none"/>
+<path d="M116 195v120 M140 255v60" stroke="#00695c" stroke-dasharray="4 5"/>
+<path d="M276 195v120 M300 255v60" stroke="#00695c" stroke-dasharray="4 5"/>
+<path d="M436 195v120 M460 255v60" stroke="#00695c" stroke-dasharray="4 5"/>
+<text x="265" y="340.44" font-size="16" text-anchor="middle" fill="#00695c" stroke="none">Possible transition at +0.15 T after each rising edge</text>
+</svg>

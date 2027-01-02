@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="270" viewBox="0 0 375 270" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Four proposed clock divider circuits.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<text x="20" y="41.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">A</text>
+<text x="75" y="40.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">CLK</text>
+<path d="M100 35H355" stroke="#18334d" fill="none"/>
+<rect x="130" y="11" width="85" height="48" rx="4" fill="#e6f5ff"/>
+<text x="173" y="40.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">÷ 5</text>
+<text x="20" y="107.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">B</text>
+<text x="75" y="106.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">CLK</text>
+<path d="M100 101H355" stroke="#18334d" fill="none"/>
+<rect x="130" y="77" width="85" height="48" rx="4" fill="#e6f5ff"/>
+<text x="173" y="106.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">÷ 2</text>
+<text x="20" y="173.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">C</text>
+<text x="75" y="172.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">CLK</text>
+<path d="M100 167H355" stroke="#18334d" fill="none"/>
+<rect x="130" y="143" width="85" height="48" rx="4" fill="#e6f5ff"/>
+<text x="173" y="172.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">÷ 5</text>
+<rect x="245" y="143" width="85" height="48" rx="4" fill="#e6f5ff"/>
+<text x="288" y="172.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">÷ 2</text>
+<text x="20" y="239.8" font-size="20" text-anchor="middle" fill="#00695c" stroke="none">D</text>
+<text x="75" y="238.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">CLK</text>
+<path d="M100 233H355" stroke="#18334d" fill="none"/>
+<rect x="130" y="209" width="85" height="48" rx="4" fill="#e6f5ff"/>
+<text x="173" y="238.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">BCD</text>
+</svg>

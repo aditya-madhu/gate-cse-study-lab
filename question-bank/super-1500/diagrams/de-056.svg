@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="450" viewBox="0 0 570 450" font-family="Arial,sans-serif" font-weight="500" stroke="#18334d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>MUX choices A through D with y as S1 and z as S0.</title>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<g transform="translate(0 0)">
+<text x="15" y="97.48" font-size="22" text-anchor="middle" fill="#00695c" stroke="none">A</text>
+<g transform="translate(103 10)">
+<rect x="0" y="0" width="108" height="160" rx="4" fill="#e6f5ff"/>
+<text x="-47" y="25.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M-40 20H0" stroke="#18334d" fill="none"/>
+<text x="15" y="24.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I0</text>
+<text x="-47" y="65.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M-40 60H0" stroke="#18334d" fill="none"/>
+<text x="15" y="64.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I1</text>
+<text x="-47" y="105.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x</text>
+<path d="M-40 100H0" stroke="#18334d" fill="none"/>
+<text x="15" y="104.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I2</text>
+<text x="-47" y="145.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x&#x27;</text>
+<path d="M-40 140H0" stroke="#18334d" fill="none"/>
+<text x="15" y="144.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I3</text>
+<text x="68" y="76.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">4:1</text>
+<text x="68" y="95.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">MUX</text>
+<path d="M31.0 160v23" stroke="#18334d" fill="none"/>
+<text x="31.0" y="205.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">y</text>
+<text x="31.0" y="154.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S1</text>
+<path d="M77.0 160v23" stroke="#18334d" fill="none"/>
+<text x="77.0" y="205.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">z</text>
+<text x="77.0" y="154.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S0</text>
+<path d="M108 80.0h34" stroke="#18334d" fill="none"/>
+<text x="154" y="85.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">y</text>
+</g>
+</g>
+<g transform="translate(285 0)">
+<text x="15" y="97.48" font-size="22" text-anchor="middle" fill="#00695c" stroke="none">B</text>
+<g transform="translate(103 10)">
+<rect x="0" y="0" width="108" height="160" rx="4" fill="#e6f5ff"/>
+<text x="-47" y="25.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x</text>
+<path d="M-40 20H0" stroke="#18334d" fill="none"/>
+<text x="15" y="24.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I0</text>
+<text x="-47" y="65.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M-40 60H0" stroke="#18334d" fill="none"/>
+<text x="15" y="64.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I1</text>
+<text x="-47" y="105.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x&#x27;</text>
+<path d="M-40 100H0" stroke="#18334d" fill="none"/>
+<text x="15" y="104.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I2</text>
+<text x="-47" y="145.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M-40 140H0" stroke="#18334d" fill="none"/>
+<text x="15" y="144.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I3</text>
+<text x="68" y="76.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">4:1</text>
+<text x="68" y="95.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">MUX</text>
+<path d="M31.0 160v23" stroke="#18334d" fill="none"/>
+<text x="31.0" y="205.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">y</text>
+<text x="31.0" y="154.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S1</text>
+<path d="M77.0 160v23" stroke="#18334d" fill="none"/>
+<text x="77.0" y="205.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">z</text>
+<text x="77.0" y="154.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S0</text>
+<path d="M108 80.0h34" stroke="#18334d" fill="none"/>
+<text x="154" y="85.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">y</text>
+</g>
+</g>
+<g transform="translate(0 225)">
+<text x="15" y="97.48" font-size="22" text-anchor="middle" fill="#00695c" stroke="none">C</text>
+<g transform="translate(103 10)">
+<rect x="0" y="0" width="108" height="160" rx="4" fill="#e6f5ff"/>
+<text x="-47" y="25.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M-40 20H0" stroke="#18334d" fill="none"/>
+<text x="15" y="24.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I0</text>
+<text x="-47" y="65.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M-40 60H0" stroke="#18334d" fill="none"/>
+<text x="15" y="64.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I1</text>
+<text x="-47" y="105.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x&#x27;</text>
+<path d="M-40 100H0" stroke="#18334d" fill="none"/>
+<text x="15" y="104.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I2</text>
+<text x="-47" y="145.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x</text>
+<path d="M-40 140H0" stroke="#18334d" fill="none"/>
+<text x="15" y="144.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I3</text>
+<text x="68" y="76.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">4:1</text>
+<text x="68" y="95.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">MUX</text>
+<path d="M31.0 160v23" stroke="#18334d" fill="none"/>
+<text x="31.0" y="205.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">y</text>
+<text x="31.0" y="154.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S1</text>
+<path d="M77.0 160v23" stroke="#18334d" fill="none"/>
+<text x="77.0" y="205.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">z</text>
+<text x="77.0" y="154.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S0</text>
+<path d="M108 80.0h34" stroke="#18334d" fill="none"/>
+<text x="154" y="85.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">y</text>
+</g>
+</g>
+<g transform="translate(285 225)">
+<text x="15" y="97.48" font-size="22" text-anchor="middle" fill="#00695c" stroke="none">D</text>
+<g transform="translate(103 10)">
+<rect x="0" y="0" width="108" height="160" rx="4" fill="#e6f5ff"/>
+<text x="-47" y="25.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x&#x27;</text>
+<path d="M-40 20H0" stroke="#18334d" fill="none"/>
+<text x="15" y="24.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I0</text>
+<text x="-47" y="65.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M-40 60H0" stroke="#18334d" fill="none"/>
+<text x="15" y="64.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I1</text>
+<text x="-47" y="105.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">x</text>
+<path d="M-40 100H0" stroke="#18334d" fill="none"/>
+<text x="15" y="104.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I2</text>
+<text x="-47" y="145.78" font-size="17" text-anchor="end" fill="#075e91" stroke="none">1</text>
+<path d="M-40 140H0" stroke="#18334d" fill="none"/>
+<text x="15" y="144.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">I3</text>
+<text x="68" y="76.78" font-size="17" text-anchor="middle" fill="#18334d" stroke="none">4:1</text>
+<text x="68" y="95.76" font-size="14" text-anchor="middle" fill="#18334d" stroke="none">MUX</text>
+<path d="M31.0 160v23" stroke="#18334d" fill="none"/>
+<text x="31.0" y="205.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">y</text>
+<text x="31.0" y="154.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S1</text>
+<path d="M77.0 160v23" stroke="#18334d" fill="none"/>
+<text x="77.0" y="205.78" font-size="17" text-anchor="middle" fill="#075e91" stroke="none">z</text>
+<text x="77.0" y="154.08" font-size="12" text-anchor="middle" fill="#00695c" stroke="none">S0</text>
+<path d="M108 80.0h34" stroke="#18334d" fill="none"/>
+<text x="154" y="85.78" font-size="17" text-anchor="middle" fill="#00695c" stroke="none">y</text>
+</g>
+</g>
+</svg>
